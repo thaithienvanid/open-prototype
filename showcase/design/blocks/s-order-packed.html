@@ -1,0 +1,22 @@
+<div class="order-parts">
+  <section class="panel" aria-labelledby="{{at}}-where">
+    <h2 id="{{at}}-where">Being packed in Leith</h2>
+    <p>It goes to the courier about 16:00 today. Until then you can cancel it, and the £266.00 goes back to your card.</p>
+    <ol class="order-steps">
+      <li data-proto-use="s-step-done" data-proto-arg-what="Paid" data-proto-arg-when="15 Oct, 09:12"></li>
+      <li data-proto-use="s-step-now" data-proto-arg-what="Being packed" data-proto-arg-when="Since 15 Oct, 10:05"></li>
+      <li data-proto-use="s-step-later" data-proto-arg-what="With the courier" data-proto-arg-when="Due today, about 16:00"></li>
+      <li data-proto-use="s-step-later" data-proto-arg-what="At your door" data-proto-arg-when="Due Sat 17 Oct"></li>
+    </ol>
+    <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:order/cancel-asked" data-testid="{{at}}-cancel-order">Cancel this order</button>
+  </section>
+  <section class="panel" aria-labelledby="{{at}}-what">
+    <h2 id="{{at}}-what">What you bought</h2>
+    <ul class="mini-lines">
+      <li data-proto-use="s-order-line" data-proto-arg-image="pictures.bue" data-proto-arg-name="1 × Bue" data-proto-arg-what="Floor lamp" data-proto-arg-price="£248.00"></li>
+      <li data-proto-use="s-order-line" data-proto-arg-image="pictures.bulb" data-proto-arg-name="2 × E27 bulb, 7 W" data-proto-arg-what="£9.00 each" data-proto-arg-price="£18.00"></li>
+    </ul>
+    <div data-proto-use="s-sums" data-proto-arg-subtotal="£266.00" data-proto-arg-delivery-label="Delivery" data-proto-arg-delivery="Free" data-proto-arg-total="£266.00" data-proto-arg-vat="£44.33"></div>
+    <div data-proto-use="s-order-to" data-proto-arg-card="Card ending 4242"></div>
+  </section>
+</div>

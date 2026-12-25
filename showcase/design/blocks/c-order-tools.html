@@ -1,0 +1,13 @@
+<div class="stack">
+  <div class="tools">
+    <div class="field"><label for="find-{{at}}">Find in these orders</label><input id="find-{{at}}" class="input" type="search" autocomplete="off" data-testid="find-{{at}}"></div>
+    <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-toggle="filter-{{at}}" aria-controls="filter-{{at}}" aria-expanded="false" data-testid="filter-{{at}}"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>Filter</button>
+  </div>
+  <div id="filter-{{at}}" data-proto-panel="filter-{{at}}" hidden><div class="panel panel-pad">
+    <div class="tools">
+      <div class="field"><label for="place-{{at}}">Ships from</label><select id="place-{{at}}" class="input" data-testid="place-{{at}}"><option>Bristol</option><option>Leith</option></select></div>
+      <div class="field"><label for="placed-{{at}}">Placed</label><select id="placed-{{at}}" class="input" data-testid="placed-{{at}}"><option>On any day</option><option>Today</option><option>Before today</option></select></div>
+      <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list/none-match" data-testid="filter-go-{{at}}">Show these orders</button>
+    </div>
+  </div></div>
+</div>

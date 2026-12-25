@@ -1,0 +1,11 @@
+<div class="buy">
+  <p class="status status-success" data-proto-component="status" data-proto-variant="success"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>In stock in Leith</p>
+  <div class="buy-row">
+    <div class="field">
+      <label for="{{at}}-quantity">Quantity</label>
+      <select id="{{at}}-quantity" class="input" data-testid="{{at}}-quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </div>
+    <button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:product/added" data-testid="{{at}}-add">Add to cart</button>
+  </div>
+  <div data-proto-use="s-product-promises"></div>
+</div>

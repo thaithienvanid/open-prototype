@@ -1,0 +1,24 @@
+<div class="filters">
+  <button type="button" class="btn btn-secondary filters-btn" data-proto-component="button" data-proto-variant="secondary" data-proto-toggle="{{at}}-filters" aria-controls="{{at}}-filters" aria-expanded="false" data-testid="{{at}}-filters-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg>{{button}}</button>
+  <div id="{{at}}-filters" class="filter-panel" role="group" aria-label="Filters" data-proto-panel="{{at}}-filters" hidden>
+    <fieldset>
+      <legend>Where it goes</legend>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-floor" data-proto-arg-label="Floor" data-proto-arg-count="1"></div>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-table" data-proto-arg-label="Table or desk" data-proto-arg-count="2"></div>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-ceiling" data-proto-arg-label="Ceiling" data-proto-arg-count="4"></div>
+      <div data-proto-use="{{wall}}" data-proto-arg-id="{{at}}-wall" data-proto-arg-label="Wall" data-proto-arg-count="1"></div>
+    </fieldset>
+    <fieldset>
+      <legend>How it fits</legend>
+      <div data-proto-use="{{plug}}" data-proto-arg-id="{{at}}-plug" data-proto-arg-label="Plugs in" data-proto-arg-count="3"></div>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-wired" data-proto-arg-label="Wired in by an electrician" data-proto-arg-count="5"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Price</legend>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-under" data-proto-arg-label="Under £100" data-proto-arg-count="2"></div>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-middle" data-proto-arg-label="£100 to £200" data-proto-arg-count="4"></div>
+      <div data-proto-use="s-check" data-proto-arg-id="{{at}}-over" data-proto-arg-label="Over £200" data-proto-arg-count="2"></div>
+    </fieldset>
+    <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="{{go}}" data-testid="{{at}}-apply">Show matching lamps</button>
+  </div>
+</div>

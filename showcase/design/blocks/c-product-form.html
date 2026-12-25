@@ -1,0 +1,22 @@
+<div class="cols">
+  <div class="stack">
+    <section class="panel panel-pad form" aria-labelledby="shown-{{at}}">
+      <h2 id="shown-{{at}}">What the shop shows</h2>
+      <div class="field"><label for="name-{{at}}">Name</label><textarea id="name-{{at}}" class="input input-one" rows="1" data-proto-field="name" data-testid="name-{{at}}"></textarea></div>
+      <div class="field"><label for="about-{{at}}">Description</label><textarea id="about-{{at}}" class="input input-area" data-proto-field="description" data-testid="about-{{at}}"></textarea></div>
+      <div class="pair">
+        <figure><img class="thumb thumb-big" data-proto-image="image" alt=""></figure>
+        <div class="field"><label for="alt-{{at}}">Words for the picture</label><textarea id="alt-{{at}}" class="input input-area" aria-describedby="alt-hint-{{at}}" data-proto-field="alt" data-testid="alt-{{at}}"></textarea><p id="alt-hint-{{at}}" class="hint">Read aloud to a person who cannot see it.</p></div>
+      </div>
+    </section>
+    <section class="panel panel-pad form" aria-labelledby="sold-{{at}}">
+      <h2 id="sold-{{at}}">Price and parcel</h2>
+      <div class="pair">
+        <div class="field"><label for="price-{{at}}">Price with VAT, in pounds</label><textarea id="price-{{at}}" class="input input-one num" rows="1" inputmode="decimal" aria-describedby="price-hint-{{at}}" data-proto-field="{{price}}" data-testid="price-{{at}}"></textarea><p id="price-hint-{{at}}" class="hint">Of it <span data-proto-field="{{vat}}"></span> is VAT at 20%.</p></div>
+        <div class="field"><label for="weight-{{at}}">Weight, in kilograms</label><textarea id="weight-{{at}}" class="input input-one num" rows="1" inputmode="decimal" data-proto-field="weight" data-testid="weight-{{at}}"></textarea></div>
+      </div>
+      <dl class="facts facts-left"><div><dt>Spare parts that fit</dt><dd data-proto-field="parts"></dd></div></dl>
+    </section>
+  </div>
+  <div data-proto-use="c-product-side" data-proto-arg-at="{{at}}"></div>
+</div>

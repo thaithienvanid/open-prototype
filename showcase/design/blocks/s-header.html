@@ -1,0 +1,20 @@
+<header role="banner" class="site-header" data-proto-component="site-header">
+  <a class="skip" href="#{{at}}-content" data-testid="{{at}}-skip">Skip to the content</a>
+  <div class="wrap site-bar">
+    <button type="button" class="icon-btn menu-btn" data-proto-toggle="{{at}}-menu" aria-controls="{{at}}-menu" aria-expanded="false" aria-label="Menu" data-testid="{{at}}-menu-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    <a class="brand" href="#top" data-proto-go="home/ready" data-testid="{{at}}-brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brand"></use></svg><span data-proto-text="product"></span></a>
+    <!-- One menu: folded behind its button on a phone, and open in the bar where there is room. -->
+    <nav id="{{at}}-menu" class="site-nav" aria-label="Shop" data-proto-panel="{{at}}-menu" hidden>
+      <a href="#top" data-proto-go="shop:lamps/all" data-testid="{{at}}-nav-lamps">Lamps</a>
+      <a href="#top" data-proto-go="shop:parts/bue" data-testid="{{at}}-nav-parts">Spare parts</a>
+      <a href="#top" data-proto-go="promise/ready" data-testid="{{at}}-nav-repair">Repairs</a>
+      <a href="#top" data-proto-go="help/delivery" data-testid="{{at}}-nav-help">Help</a>
+    </nav>
+    <div class="site-tools">
+      <a class="icon-btn" href="#top" data-proto-go="shop:search/results" aria-label="Search" data-testid="{{at}}-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></a>
+      <a class="icon-btn" href="#top" data-proto-go="{{account}}" aria-label="Your account" data-testid="{{at}}-account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"></use></svg></a>
+      <a class="icon-btn cart-btn" href="#top" data-proto-go="{{cart}}" aria-label="Cart, {{count}} items" data-testid="{{at}}-cart"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"></use></svg><span class="cart-count" aria-hidden="true">{{count}}</span></a>
+    </div>
+  </div>
+  <span id="{{at}}-content" class="skip-target" tabindex="-1"></span>
+</header>

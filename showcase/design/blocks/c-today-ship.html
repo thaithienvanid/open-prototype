@@ -1,0 +1,14 @@
+<section class="panel" aria-labelledby="ship-{{at}}">
+  <div class="panel-head"><h2 id="ship-{{at}}">6 orders to ship by 16:00</h2><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:list/selected" data-testid="ship-all-{{at}}">Pack all 6</button></div>
+  <table class="data" data-proto-component="data-table">
+    <caption class="sr">Orders to ship, the one that has waited longest first</caption>
+    <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">To</th><th scope="col" class="end">Waiting</th></tr></thead>
+    <tbody data-proto-list="orders.to_ship"><template data-proto-item><tr>
+      <th scope="row" class="key"><button type="button" class="link" data-proto-go="orders:order" data-proto-field="id" data-testid="ship-open-{{at}}"></button></th>
+      <td class="beside second" data-proto-field="customer"></td>
+      <td data-proto-field="items"></td>
+      <td class="muted aside second" data-proto-field="town"></td>
+      <td class="end nowrap" data-proto-field="wait"></td>
+    </tr></template></tbody>
+  </table>
+</section>

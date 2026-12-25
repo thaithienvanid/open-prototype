@@ -1,0 +1,13 @@
+<li class="cart-line">
+  <div class="glow cart-picture"><img data-proto-image="{{image}}" alt="" width="400" height="400"></div>
+  <div class="cart-words">
+    <h2 class="cart-name">{{name}}</h2>
+    <p class="muted">{{what}}</p>
+    <div class="cart-tools">
+      <label for="{{at}}-quantity">Quantity<span class="sr-only"> of {{name}}</span></label>
+      <select id="{{at}}-quantity" class="input" data-testid="{{at}}-quantity"><option>{{quantity}}</option><option>3</option><option>4</option></select>
+      <button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="{{remove}}" data-testid="{{at}}-remove"><span>Remove<span class="sr-only"> {{name}}</span></span></button>
+    </div>
+  </div>
+  <p class="price cart-price">{{price}}</p>
+</li>

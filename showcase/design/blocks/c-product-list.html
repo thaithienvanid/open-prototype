@@ -1,0 +1,14 @@
+<div class="panel">
+  <table class="data" data-proto-component="data-table">
+    <caption class="sr">Lamps and spare parts</caption>
+    <thead><tr><th scope="col">Product</th><th scope="col">What it is</th><th scope="col">Product code</th><th scope="col" class="end">Price</th><th scope="col" class="fig">Left</th><th scope="col">Stock</th></tr></thead>
+    <tbody data-proto-list="catalog.items"><template data-proto-item><tr>
+      <th scope="row" class="key"><div class="item"><img class="thumb" data-proto-image="image" alt=""><button type="button" class="link" data-proto-go="catalog:product" data-proto-field="name" data-testid="product-open"></button></div></th>
+      <td class="muted" data-proto-field="what"></td>
+      <td class="nowrap num" data-proto-field="sku"></td>
+      <td class="end" data-proto-field="price"></td>
+      <td class="fig" data-label="Left"><span data-proto-field="total"></span></td>
+      <td><span data-proto-use="c-stock-status"></span> <span class="muted whole" data-proto-field="due"></span></td>
+    </tr></template></tbody>
+  </table>
+</div>

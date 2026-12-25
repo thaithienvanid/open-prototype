@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en" data-proto-format="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="platforms" content="web">
+<meta name="themes" content="light dark">
+<title>Halden Console</title>
+<style data-proto-tokens>
+/* What DESIGN.md does not give: the console's own measures, and what floats over what. */
+:root {
+  --size-side: 13rem;
+  --size-bar: 3.5rem;
+  --size-page: 88rem;
+  --size-aside: 21rem;
+  --size-big: 1.75rem;
+  --size-form: 44rem;
+  --size-dialog: 32rem;
+  /* A phone at 200% text keeps its room for words. */
+  --gutter: min(var(--spacing-4), 5vw);
+  --line: 1px solid var(--color-border);
+  --line-strong: 1px solid var(--color-border-strong);
+  --layer-head: 1;
+  --layer-bar: 2;
+  --layer-dialog: 3;
+}
+</style>
+<style>
+/* 1. The page. A phone comes first; 48em and 64em are the two steps up. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: light dark; accent-color: var(--color-accent); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-block-size: 100dvh; background: var(--color-surface); color: var(--color-text);
+  font: var(--typography-body); overflow-wrap: break-word;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-inline-size: 0; }
+legend { padding: 0; }
+h1 { font: var(--typography-title); letter-spacing: var(--tracking-title); }
+h2 { font: var(--typography-heading); }
+h3 { font: var(--typography-body); font-weight: 600; }
+b, strong, th { font-weight: 600; }
+img { display: block; max-inline-size: 100%; block-size: auto; }
+address { font-style: normal; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--color-accent); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: 0; }
+[inert] { pointer-events: none; user-select: none; }
+.sr {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--color-text-muted); }
+/* A number, a price, and a code are read whole: they never break. */
+.id, :is([data-proto-field="id"], [data-proto-field="last_id"], [data-proto-field="order"], [data-proto-field="sku"], [data-proto-field="l1_sku"], [data-proto-field="l2_sku"], [data-proto-field="amount"], [data-proto-field="total"], [data-proto-field="subtotal"], [data-proto-field="price"], [data-proto-field="price_new_shown"], [data-proto-field="price_other"], [data-proto-field="goods"], [data-proto-field="delivery"], [data-proto-field="vat"], [data-proto-field="kept"], [data-proto-field="kept_vat"], [data-proto-field="refund"], [data-proto-field="refund_vat"], [data-proto-field="refunds"], [data-proto-field="sales"], [data-proto-field="spent"], [data-proto-field="l1_price"], [data-proto-field="l1_sum"], [data-proto-field="l2_price"], [data-proto-field="l2_sum"], [data-proto-field="postcode"], [data-proto-field="wait"], [data-proto-field="l1_shelf"], [data-proto-field="l2_shelf"], [data-proto-field="o1_id"], [data-proto-field="o1_total"], [data-proto-field="o2_id"], [data-proto-field="o2_total"], [data-proto-field="o3_id"], [data-proto-field="o3_total"], [data-proto-field="o4_id"], [data-proto-field="o4_total"]):not(textarea) { white-space: nowrap; }
+/* Kept on one line while it fits there. */
+.whole, [data-proto-field="tracking"], [data-proto-field="phone"] { display: inline-block; }
+.small { font: var(--typography-caption); }
+.measure { max-inline-size: var(--spacing-measure); }
+.icon {
+  inline-size: 1.25em; block-size: 1.25em; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+[dir="rtl"] .icon-way { transform: scaleX(-1); }
+
+/* 2. The shell: the bar over everything, the navigation beside it, the page. */
+.skip {
+  position: fixed; inset-block-start: var(--spacing-2); inset-inline-start: var(--spacing-2); z-index: var(--layer-dialog);
+  padding: var(--spacing-2) var(--spacing-3); background: var(--color-action); color: var(--color-on-action);
+  border-radius: var(--radius-control);
+}
+.skip:not(:focus) { clip-path: inset(50%); }
+.bar {
+  position: sticky; inset-block-start: 0; z-index: var(--layer-bar); display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1);
+  min-block-size: var(--size-bar); padding-inline: var(--spacing-4) var(--spacing-2);
+  background: var(--color-surface-raised); border-block-end: var(--line);
+}
+.brand { margin-inline-end: auto; font: var(--typography-heading); letter-spacing: var(--tracking-title); }
+.bar-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-2);
+  min-block-size: var(--spacing-target); min-inline-size: var(--spacing-target); padding: 0 var(--spacing-2);
+  border: 1px solid transparent; border-radius: var(--radius-control); background: none; text-align: start;
+}
+.bar-btn:hover { background: var(--color-surface-sunken); }
+.bar-words, .jump kbd { display: none; }
+.initials {
+  display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: var(--radius-control);
+  background: var(--color-accent-subtle); color: var(--color-accent); font: var(--typography-caption); font-weight: 700;
+}
+.drop {
+  position: absolute; inset-block-start: calc(100% + 1px); inset-inline: 0; padding: var(--spacing-3) var(--gutter) var(--spacing-4);
+  background: var(--color-surface-raised); border-block-end: var(--line-strong);
+}
+.nav-list { display: grid; }
+.nav-list a {
+  display: flex; align-items: center; gap: var(--spacing-3); min-block-size: var(--spacing-target); padding-inline: var(--spacing-3);
+  color: var(--color-text); text-decoration: none; border-radius: var(--radius-control);
+}
+.nav-list a .icon { color: var(--color-text-muted); }
+.nav-list a:hover { background: var(--color-surface-sunken); }
+.nav-list a[aria-current], .nav-list a[data-proto-section] { background: var(--color-accent-subtle); color: var(--color-accent); font-weight: 600; }
+.nav-list a[aria-current] .icon, .nav-list a[data-proto-section] .icon { color: inherit; }
+.side { display: none; }
+main { padding: var(--spacing-4) var(--gutter) var(--spacing-7); min-inline-size: 0; }
+/* The person signed in is Noor, unless the state says it is somebody else who meets it. */
+body:not(:has([data-as])) .who:not([data-who="noor"]), body:has([data-as="callum"]) .who:not([data-who="callum"]),
+body:has([data-as="mei"]) .who:not([data-who="mei"]), body:has([data-as="sofia"]) .who:not([data-who="sofia"]) { display: none; }
+.who { display: flex; align-items: center; gap: var(--spacing-2); }
+.who-name { display: grid; line-height: 1.25; }
+
+/* 3. Parts of a page. */
+.page { display: grid; gap: var(--spacing-4); max-inline-size: var(--size-page); }
+.page > *, .tight > *, .gate > *, .stack > *, .cols > *, .panel-pad > *, .form > *, .field > * { min-inline-size: 0; }
+.stack { display: grid; gap: var(--spacing-4); align-content: start; }
+.tight { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-1); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--spacing-3); }
+.head > :first-child { flex: 1 1 18rem; min-inline-size: 0; }
+.head p { color: var(--color-text-muted); }
+.title-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1) var(--spacing-3); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); }
+.back {
+  display: inline-flex; align-items: center; gap: var(--spacing-1); min-block-size: var(--spacing-target); padding: 0; border: 0;
+  background: none; color: var(--color-accent); font-weight: 600; justify-self: start;
+}
+.back:hover, .link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.link { padding: 0; border: 0; background: none; color: var(--color-accent); font-weight: 600; text-align: start; text-decoration: none; }
+.cols { display: grid; gap: var(--spacing-4); align-items: start; }
+.panel { background: var(--color-surface-raised); border: var(--line); border-radius: var(--radius-surface); }
+.panel-pad { padding: var(--spacing-4) var(--gutter); display: grid; gap: var(--spacing-3); }
+.panel-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-1) var(--spacing-3);
+  padding: var(--spacing-3) var(--gutter); border-block-end: var(--line);
+}
+.panel-foot { padding: var(--spacing-3) var(--gutter); border-block-start: var(--line); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-2); min-block-size: var(--spacing-target);
+  padding: var(--spacing-1) var(--spacing-4); border: var(--line-strong); border-radius: var(--radius-control);
+  background: var(--color-surface-raised); font-weight: 600; text-align: center;
+  transition: background-color var(--motion-state-change-duration) var(--motion-state-change-timing-function);
+}
+.btn:hover { background: var(--color-surface-sunken); }
+.btn-primary { background: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
+.btn-primary:hover { background: var(--color-action-hover); }
+.btn-danger { background: var(--color-danger); border-color: var(--color-danger); color: var(--color-surface-raised); }
+.btn-danger:hover { background: var(--color-surface-raised); color: var(--color-danger); }
+.btn-quiet { border-color: transparent; background: none; color: var(--color-accent); padding-inline: var(--spacing-2); }
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover {
+  background: var(--color-surface-sunken); border-color: var(--color-border-strong); color: var(--color-text-muted); cursor: not-allowed;
+}
+
+.status {
+  display: inline-flex; align-items: center; gap: var(--spacing-1); padding: 0.0625rem var(--spacing-2) 0.0625rem var(--spacing-1);
+  border-radius: var(--radius-control); background: var(--color-surface-sunken); font: var(--typography-caption); font-weight: 600;
+}
+.status:has([data-proto-field]:empty) { display: none; }
+.status-progress { background: var(--color-accent-subtle); color: var(--color-accent); }
+.status-success { background: var(--color-success-subtle); color: var(--color-success); }
+.status-warning { background: var(--color-warning-subtle); color: var(--color-warning); }
+.status-danger { background: var(--color-danger-subtle); color: var(--color-danger); }
+
+.notice {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-1) var(--spacing-3); padding: var(--spacing-3) var(--gutter);
+  border: 1px solid currentColor; border-radius: var(--radius-surface);
+}
+.notice > * { grid-column: 2; color: var(--color-text); }
+.notice > .icon { grid-area: 1 / 1; color: inherit; margin-block-start: 0.125rem; }
+.notice .actions { margin-block-start: var(--spacing-1); }
+.notice-info { background: var(--color-accent-subtle); color: var(--color-accent); }
+.notice-success { background: var(--color-success-subtle); color: var(--color-success); }
+.notice-warning { background: var(--color-warning-subtle); color: var(--color-warning); }
+.notice-danger { background: var(--color-danger-subtle); color: var(--color-danger); }
+
+.empty { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--spacing-2); padding: var(--spacing-5) var(--gutter); }
+.empty > * { max-inline-size: 100%; }
+.empty > .icon { inline-size: 2rem; block-size: 2rem; color: var(--color-text-muted); }
+.empty .btn { margin-block-start: var(--spacing-2); }
+
+/* A definition list of one fact a line: a summary's sums, a person's details. */
+.facts { display: grid; gap: var(--spacing-2); }
+.facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--spacing-4); }
+.facts dt { color: var(--color-text-muted); }
+.facts dd { font-variant-numeric: tabular-nums; min-inline-size: 0; }
+.facts .sum { padding-block-start: var(--spacing-2); border-block-start: var(--line-strong); font-weight: 600; }
+.facts .sum dt { color: inherit; }
+.facts-left > div { display: grid; }
+/* The largest sum of a screen, which a phone at 200% text still holds. */
+.big { font: var(--typography-title); font-size: min(var(--size-big), 11vw); letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
+
+/* 4. The data table: on a phone each row is a block of a list; from 48em it is a table. */
+.data, .data tbody, .data tfoot { display: block; }
+.data { inline-size: 100%; border-collapse: collapse; text-align: start; }
+.data caption { text-align: start; }
+.data thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+/* A row's cells wrap: two short ones share a line while they fit, and each takes its own when the text is large. */
+.data tr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1) var(--spacing-3); position: relative; padding: var(--spacing-3) var(--gutter); border-block-end: var(--line); }
+.data tbody:last-child tr:last-child { border-block-end: 0; }
+.data :is(td, th) { display: block; flex: 1 1 100%; min-inline-size: 0; overflow-wrap: break-word; padding: 0; text-align: start; font-weight: inherit; }
+.data .key { flex: 1 1 46%; order: -4; font-weight: 600; }
+.data .beside { flex: 1 1 46%; min-inline-size: min-content; }
+.data :is(.end, .aside) { flex: 0 1 auto; margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; }
+.data .end { order: -4; white-space: nowrap; }
+.data .key:has(> .link, .item) { min-inline-size: min-content; }
+.data .half { flex: 1 1 40%; }
+.data .second { order: -3; }
+.data .fig { font-variant-numeric: tabular-nums; }
+.data td[data-label] { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--spacing-3); font-variant-numeric: tabular-nums; }
+.data td[data-label]::before { content: attr(data-label); color: var(--color-text-muted); }
+.data td:empty, .data tr:has(.row-key:empty) { display: none; }
+.data .group th { color: var(--color-text-muted); font: var(--typography-caption); font-weight: 600; }
+.data .group { background: var(--color-surface-sunken); padding-block: var(--spacing-2); }
+.data tfoot tr { font-weight: 600; border-block-start: var(--line-strong); }
+.pick { display: inline-flex; align-items: center; min-block-size: var(--spacing-target); min-inline-size: var(--spacing-target); }
+.data .link { min-block-size: var(--spacing-target); }
+.data tr > * { align-self: center; }
+.data .key > .link { margin-block: calc(var(--spacing-2) * -1); }
+.with-check tr { padding-inline-start: calc(var(--spacing-target) + var(--spacing-2)); }
+.with-check .check { position: absolute; inset-block-start: 0.125rem; inset-inline-start: var(--gutter); }
+.with-check thead { position: static; inline-size: auto; block-size: auto; clip-path: none; }
+.with-check thead tr { padding: 0 var(--gutter); }
+.with-check thead th { display: none; }
+.with-check thead .check { position: static; }
+.with-check thead .pick { gap: var(--spacing-3); font-weight: 600; }
+.thumb {
+  display: block; flex: none; inline-size: min(3rem, 15vw); aspect-ratio: 1; border-radius: var(--radius-control);
+  background: radial-gradient(circle at 50% 38%, var(--color-lamplight) 0, var(--color-lamplight-soft) 28%, transparent 62%), var(--color-surface-sunken);
+}
+.thumb-big { inline-size: min(9rem, 60vw); border-radius: var(--radius-surface); }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1) var(--spacing-3); }
+.item > :last-child { flex: 1 1 5rem; min-inline-size: min-content; }
+input[type="checkbox"], input[type="radio"] { inline-size: 1.25rem; block-size: 1.25rem; margin: 0; flex: none; accent-color: var(--color-accent); }
+
+/* 5. Views, filters, tabs, and what stands on a selection. */
+.views { display: flex; flex-wrap: wrap; gap: 0 var(--spacing-1); border-block-end: var(--line); }
+.views :is(button, a) {
+  display: inline-flex; align-items: center; min-block-size: var(--spacing-target); padding: 0 var(--spacing-2); border: 0; border-block-end: 3px solid transparent;
+  background: none; color: var(--color-text-muted); text-align: start; text-decoration: none; font-weight: 500; margin-block-end: -1px;
+}
+.views :is(button, a):hover { color: var(--color-text); }
+.views :is([aria-pressed="true"], [aria-current="page"]) { border-block-end-color: var(--color-accent); color: var(--color-text); font-weight: 600; }
+.tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--spacing-3); }
+.tools .field { flex: 1 1 11rem; }
+.chosen {
+  display: inline-flex; align-items: center; gap: var(--spacing-2); min-block-size: var(--spacing-target); padding: 0 var(--spacing-3);
+  border: 1px solid var(--color-accent); border-radius: var(--radius-control); background: var(--color-accent-subtle); color: var(--color-accent); font-weight: 600;
+}
+.selection {
+  position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4);
+  padding: var(--spacing-3) var(--gutter); border-block-start: 2px solid var(--color-accent); background: var(--color-surface-raised);
+  border-end-start-radius: var(--radius-surface); border-end-end-radius: var(--radius-surface);
+}
+/* What is not saved yet stands at the foot of the form, and stays in sight. */
+.page:not(.is-saved) .only-saved { display: none; }
+dd { min-inline-size: 0; overflow-wrap: anywhere; }
+/* A customer whose data is gone, or is about to go. */
+.is-erased .only-kept, .cols:not(.is-erased) .only-erased, .is-planned section.only-kept { display: none; }
+.save-bar { border: var(--line-strong); border-radius: var(--radius-surface); }
+/* Before a tick there is no selection, so no bar; CSS counts the ticks, as a prototype has no script. */
+.counted { counter-reset: ticked; }
+.counted .row-check:checked { counter-increment: ticked; }
+.counted:not(:has(.row-check:checked)) .selection { display: none; }
+.ticked::before { content: counter(ticked); }
+
+/* 6. Forms. */
+.form { display: grid; gap: var(--spacing-4); }
+.field { display: grid; gap: var(--spacing-1); align-content: start; }
+.field > label:not(.option), .field > legend, .label { font-weight: 600; }
+.hint { color: var(--color-text-muted); font: var(--typography-caption); }
+.input {
+  inline-size: 100%; min-block-size: var(--spacing-target); padding: var(--spacing-2) var(--spacing-3); border: var(--line-strong);
+  border-radius: var(--radius-control); background: var(--color-surface-raised); font: var(--typography-body); resize: none;
+}
+.input-one { field-sizing: content; white-space: nowrap; overflow: hidden; }
+.input-area { field-sizing: content; min-block-size: 6.5rem; resize: vertical; }
+.input[aria-invalid="true"] { border: 2px solid var(--color-danger); }
+.fault { display: flex; gap: var(--spacing-1); color: var(--color-danger); font-weight: 600; }
+.option { display: flex; align-items: start; gap: var(--spacing-3); min-block-size: var(--spacing-target); padding-block: var(--spacing-2); }
+.option input { margin-block-start: 0.125rem; }
+.pair { display: grid; gap: var(--spacing-4); }
+
+/* 7. A dialog stands over a dimmed page. Its page is written inert behind it. */
+.over { position: fixed; inset: 0; z-index: var(--layer-dialog); overflow-y: auto; padding: var(--gutter); background: var(--color-scrim); }
+dialog {
+  position: static; inline-size: 100%; max-inline-size: var(--size-dialog); margin: 0 auto; padding: var(--gutter);
+  border: var(--line-strong); border-radius: var(--radius-sheet); background: var(--color-surface-raised); color: inherit;
+}
+.dialog-foot { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--spacing-2); padding-block-start: var(--spacing-3); border-block-start: var(--line); }
+.dialog-foot .btn { flex: 1 1 auto; }
+
+/* 8. Who did what, and when. */
+.log, .log.panel-pad { display: grid; gap: 0; }
+.log li { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 0 var(--spacing-3); padding-block: var(--spacing-2); border-block-end: var(--line); }
+.log li:last-child { border-block-end: 0; }
+.log time { color: var(--color-text-muted); font: var(--typography-caption); font-variant-numeric: tabular-nums; }
+.ghost { display: grid; gap: var(--spacing-4); padding: var(--spacing-4); }
+.ghost span { display: block; block-size: 1rem; border-radius: var(--radius-control); background: var(--color-surface-sunken); }
+.ghost span:nth-child(even) { inline-size: 70%; }
+.ghost span:nth-child(3n) { inline-size: 85%; }
+
+/* 9. Today. */
+.job { display: grid; gap: var(--spacing-2) var(--spacing-4); align-items: center; padding: var(--spacing-3) var(--gutter); }
+.job + .job { border-block-start: var(--line); }
+.hours { display: grid; gap: var(--spacing-1); }
+.hours li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--spacing-2); font-variant-numeric: tabular-nums; }
+.hours li > :first-child { min-inline-size: 3.25rem; }
+.hours li > :last-child { min-inline-size: 4.5rem; text-align: end; }
+.hours svg { flex: 1 1 4rem; min-inline-size: 0; block-size: 0.75rem; fill: var(--color-accent); }
+.steps { counter-reset: step; }
+.steps .job { grid-template-columns: min(2rem, 12vw) minmax(0, 1fr); align-items: start; }
+.steps .job > .btn { grid-column: 2; justify-self: start; }
+.steps .mark { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border: var(--line-strong); border-radius: var(--radius-control); font-weight: 600; }
+.steps .done .mark { background: var(--color-success-subtle); color: var(--color-success); border-color: transparent; }
+
+/* 10. An order: the lines, then the sums. What only one state of it shows is written once and named for it. */
+.order:not(.is-held) .only-held, .order:not(.is-accepted) .only-accepted, .order:not(.is-refused) .only-refused,
+.order:not(.is-refunded) .only-refunded, .order:not(.is-sent) .only-sent, .order.is-refunded .not-refunded { display: none; }
+.lines .key { font-weight: inherit; }
+.qty { font: var(--typography-heading); font-variant-numeric: tabular-nums; }
+fieldset { min-inline-size: 0; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-3); }
+.compare > div { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--spacing-3); border: var(--line); border-radius: var(--radius-control); display: grid; gap: var(--spacing-2); }
+
+/* 11. The chart: bars and lines are SVG and stretch; the words beside them are HTML, so they stay the text's size. */
+.chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-1) var(--spacing-2); direction: ltr; }
+.chart-plot { position: relative; block-size: 14rem; }
+.chart-plot svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.chart-plot .bars { fill: var(--color-accent); }
+.chart-plot .bars .weekend { fill: var(--color-border-strong); }
+.chart-plot .grid { stroke: var(--color-border); }
+.chart-scale { display: flex; flex-direction: column; justify-content: space-between; margin-block: -0.6em; text-align: end; color: var(--color-text-muted); font: var(--typography-caption); font-variant-numeric: tabular-nums; }
+.chart-days { grid-column: 2; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); text-align: center; color: var(--color-text-muted); font: var(--typography-caption); font-variant-numeric: tabular-nums; }
+.days-15 { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+.chart-days span { display: flex; justify-content: center; white-space: nowrap; }
+.key-dot { display: inline-block; inline-size: 0.75rem; block-size: 0.75rem; border-radius: 0.125rem; background: var(--color-accent); vertical-align: -0.0625rem; }
+.chart-plot .bars .part { fill: var(--color-accent-subtle); stroke: var(--color-accent); vector-effect: non-scaling-stroke; }
+.key-dot-part { background: var(--color-accent-subtle); border: 1px solid var(--color-accent); }
+.key-dot-weekend { background: var(--color-border-strong); }
+
+/* 12. What a role may do: a table, wide enough to scroll in its own region on a phone. */
+.scroll { overflow-x: auto; }
+.matrix { border-collapse: collapse; min-inline-size: 44rem; inline-size: 100%; }
+.matrix :is(th, td) { padding: var(--spacing-2) var(--spacing-3); text-align: start; border-block-end: var(--line); vertical-align: top; }
+.matrix tbody th { font-weight: 500; position: sticky; inset-inline-start: 0; background: var(--color-surface-raised); min-inline-size: 9rem; max-inline-size: 16rem; }
+.matrix .no { color: var(--color-text-muted); }
+.matrix .yes { display: inline-flex; gap: var(--spacing-1); align-items: center; }
+.matrix .part { display: block; }
+
+/* 13. Outside the console: signing in. No bar and no navigation stand there. */
+body:has(.gate) :is(.bar, .side) { display: none; }
+.gate { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5); max-inline-size: 26rem; margin: var(--spacing-5) auto; }
+.gate .btn { inline-size: 100%; }
+.code { font: var(--typography-title); letter-spacing: min(0.3em, 2vw); }
+
+@media (max-width: 47.99em) {
+  /* On a phone the one main action of a job goes the whole width, under the thumb. */
+  .chart-days span:not(:nth-child(4n + 1)) { visibility: hidden; }
+  .head .actions { inline-size: 100%; }
+  .head .actions .btn { flex: 1 1 auto; }
+  .wide-only { display: none !important; }
+}
+@media (min-width: 30em) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dialog-foot .btn { flex: none; }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 48em) {
+  body { font: var(--typography-dense); }
+  h3 { font: var(--typography-dense); font-weight: 600; }
+  main { padding: var(--spacing-4) var(--spacing-5) var(--spacing-7); }
+  .phone-only { display: none !important; }
+  .btn, .input, .pick, .data .link, .views :is(button, a), .chosen, .back, .bar-btn, .nav-list a { min-block-size: var(--spacing-row); }
+  .btn { padding-inline: var(--spacing-3); }
+  .tools .field { flex: 0 1 16rem; }
+  .tools .field:has([type="search"]) { flex-basis: 28rem; }
+  .input { padding-block: var(--spacing-1); font: var(--typography-dense); }
+  .input-area { min-block-size: 5rem; }
+  .bar { padding-inline: var(--spacing-5); gap: var(--spacing-3); }
+  .brand { margin-inline-end: 0; }
+  .jump {
+    flex: 0 1 30rem; justify-content: start; margin-inline: auto; padding-inline: var(--spacing-3);
+    border: var(--line-strong); background: var(--color-surface); color: var(--color-text-muted);
+  }
+  .jump .bar-words { display: block; flex: 1; }
+  .jump kbd { display: block; padding-inline: var(--spacing-2); border: var(--line); border-radius: var(--radius-control); font: var(--typography-caption); }
+  .who .who-name { display: grid; }
+  .drop { inset-inline: auto var(--spacing-5); inset-block-start: calc(100% + var(--spacing-1)); min-inline-size: 18rem; border: var(--line-strong); border-radius: var(--radius-surface); }
+  .side { display: block; position: sticky; inset-block-start: var(--size-bar); z-index: var(--layer-head); padding-inline: var(--spacing-3); background: var(--color-surface-raised); border-block-end: var(--line); }
+  .side .nav-list { display: flex; flex-wrap: wrap; }
+  .side .icon, .side-foot { display: none; }
+  .over { padding-block-start: calc(var(--size-bar) + var(--spacing-5)); }
+  dialog { padding: var(--spacing-5); }
+  .notice:has(> .actions) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .notice > .actions { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .job { grid-template-columns: minmax(0, 1fr) auto; }
+  .steps .job { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+  .steps .job > .btn { grid-column: 3; }
+  .log li { grid-template-columns: 9.5rem minmax(0, 1fr); }
+  .log-short li { grid-template-columns: 3rem minmax(0, 1fr); }
+
+  .data { display: table; }
+  .data tbody { display: table-row-group; }
+  .data tfoot { display: table-footer-group; }
+  .item { flex-wrap: nowrap; }
+  .item > :last-child { flex: 0 1 auto; }
+  .data thead { position: static; display: table-header-group; clip-path: none; }
+  .data tr { display: table-row; }
+  .data tr:has(.row-key:empty) { display: none; }
+  .data :is(td, th), .data td[data-label], .data td:empty {
+    display: table-cell; overflow-wrap: break-word; padding: var(--spacing-1) var(--spacing-3); vertical-align: middle; border-block-end: var(--line);
+  }
+  .data td[data-label]::before { content: none; }
+  .data .aside { text-align: start; }
+  .with-check .check { position: static; }
+  .with-check thead { display: table-header-group; }
+  .with-check thead th { display: table-cell; }
+  .pick-all { position: absolute; inline-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .data .key > .link { margin-block: 0; }
+  .data .key > .item { flex-wrap: nowrap; }
+  .data tbody:last-child tr:last-child :is(td, th) { border-block-end: 0; }
+  .data thead th { color: var(--color-text-muted); font: var(--typography-caption); font-weight: 600; white-space: nowrap; background: var(--color-surface-raised); }
+  .data :is(.end, .fig) { text-align: end; }
+  .data :is(.nowrap, .key, .status, .end, .fig) { white-space: nowrap; }
+  .cols > .stack:last-child:not(:first-child), .order-side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; }
+  .data :is(td, th):first-child { padding-inline-start: var(--spacing-4); }
+  .data :is(td, th):last-child { padding-inline-end: var(--spacing-4); }
+  .data tbody tr:not(.group):hover { background: var(--color-surface); }
+  .data .group th { padding-block: var(--spacing-1); }
+  .data tr:not(.group) > * { block-size: 2.75rem; }
+  .data tfoot :is(td, th) { border-block-start: var(--line-strong); border-block-end: 0; }
+  .data :is(.check, .thumb-cell) { inline-size: 1%; }
+  .lines .key { white-space: normal; }
+}
+@media (min-width: 64em) {
+  body:not(:has(.gate)) { display: grid; grid-template: "bar bar" auto "side main" 1fr / var(--size-side) minmax(0, 1fr); }
+  .bar { grid-area: bar; }
+  .side { grid-area: side; inset-block-start: var(--size-bar); align-self: start; display: grid; grid-template-rows: 1fr auto; block-size: calc(100dvh - var(--size-bar)); padding: var(--spacing-3); border-block-end: 0; border-inline-end: var(--line); overflow-y: auto; }
+  .side .nav-list { display: grid; align-content: start; gap: 0.125rem; }
+  .side .icon, .side-foot { display: block; }
+  .side-foot { padding: var(--spacing-3); color: var(--color-text-muted); }
+  .brand { inline-size: calc(var(--size-side) - var(--spacing-5) - var(--spacing-3)); }
+  .jump { margin-inline: 0 auto; }
+  main { grid-area: main; }
+  body:has(.gate) main { padding-block-start: var(--spacing-7); }
+  .data thead th { position: sticky; inset-block-start: var(--size-bar); z-index: var(--layer-head); }
+  .data thead th:first-child { border-start-start-radius: var(--radius-surface); }
+  .data thead th:last-child { border-start-end-radius: var(--radius-surface); }
+  .scroll .data thead th { position: static; }
+}
+/* Side by side once a table keeps its figures whole beside the cards. */
+@media (min-width: 78em) {
+  .cols { grid-template-columns: minmax(0, 1fr) var(--size-aside); }
+  .cols > .stack:last-child:not(:first-child), .order-side { grid-template-columns: minmax(0, 1fr); }
+  .order { grid-template-rows: auto 1fr; }
+  .order-side { grid-area: 1 / 2 / span 2; }
+  .cols-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; }
+}
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12.5l1.5 1.5L8 11.5M4 19l1.5 1.5L8 18M12 6.5h8M12 12.5h8M12 19h8"/></symbol>
+  <symbol id="i-order" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 9h-3"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 4h6l4 9H5zM12 13v7M8 20h8"/></symbol>
+  <symbol id="i-stock" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 11h16M4 19h16M8 11V6h5v5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.5 16v-5M13 16V7M17.5 16v-3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3.5V17h-7"/><circle cx="7.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 4l16 16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+</svg>
+
+<a class="skip" href="#main" data-testid="skip">Skip to the page</a>
+<header class="bar">
+  <span class="brand">Halden</span>
+  <button type="button" class="bar-btn jump" data-proto-go="search" data-testid="bar-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="bar-words" aria-hidden="true">Order, person, lamp, or page</span><kbd aria-hidden="true">/</kbd><span class="sr">Search or jump to a page</span></button>
+  <button type="button" class="bar-btn" data-proto-toggle="account" aria-controls="account" aria-expanded="false" data-testid="bar-account">
+    <span class="who" data-who="noor"><span class="initials" aria-hidden="true">NH</span><span class="who-name wide-only"><b>Noor Haddad</b><span class="small muted">Owner</span></span></span>
+    <span class="who" data-who="callum"><span class="initials" aria-hidden="true">CR</span><span class="who-name wide-only"><b>Callum Reid</b><span class="small muted">Fulfilment</span></span></span>
+    <span class="who" data-who="mei"><span class="initials" aria-hidden="true">MT</span><span class="who-name wide-only"><b>Mei Tanaka</b><span class="small muted">Support</span></span></span>
+    <span class="who" data-who="sofia"><span class="initials" aria-hidden="true">SL</span><span class="who-name wide-only"><b>Sofia Lund</b><span class="small muted">Auditor, read only</span></span></span>
+    <span class="sr phone-only">Your account</span>
+  </button>
+  <button type="button" class="bar-btn phone-only" data-proto-toggle="menu" aria-controls="menu" aria-expanded="false" data-testid="bar-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+  <div id="account" class="drop" data-proto-panel="account" hidden>
+    <div class="stack">
+      <p class="who" data-who="noor"><span class="who-name"><b>Noor Haddad</b><span class="muted">Owner. Sees and changes everything.</span></span></p>
+      <p class="who" data-who="callum"><span class="who-name"><b>Callum Reid</b><span class="muted">Fulfilment, at Leith</span></span></p>
+      <p class="who" data-who="mei"><span class="who-name"><b>Mei Tanaka</b><span class="muted">Support</span></span></p>
+      <p class="who" data-who="sofia"><span class="who-name"><b>Sofia Lund</b><span class="muted">Auditor. Reads, and changes nothing.</span></span></p>
+      <div class="actions">
+        <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:security" data-testid="account-security">Sign-in and sessions</button>
+        <button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="sign-in" data-testid="account-out">Sign out</button>
+      </div>
+    </div>
+  </div>
+  <div id="menu" class="drop phone-only" data-proto-panel="menu" hidden><nav aria-label="Menu"><div data-proto-use="c-nav" data-proto-arg-at="menu"></div></nav></div>
+</header>
+<div class="side">
+  <nav aria-label="Console"><div data-proto-use="c-nav" data-proto-arg-at="side"></div></nav>
+  <footer class="side-foot small">Halden, the UK shop<br>Leith warehouse, Bristol studio</footer>
+</div>
+<main id="main" tabindex="-1">
+
+<section data-proto-screen="today" data-proto-title="Today" data-proto-initial="busy">
+  <div data-proto-state="busy" class="page" data-testid="today-busy">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Today</h1><p>Thu 15 Oct 2026, 11:40. The courier collects from Leith at 16:00.</p></div></div>
+    <div class="cols">
+      <div class="stack">
+        <div class="notice notice-warning" data-proto-component="notice" data-proto-variant="warning">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <h2>A payment of £624.00 is held</h2>
+          <p><span class="id">HL-20421</span>, Rahul Bain. The card’s bank did not match the address. It lets the money go on 22 Oct 2026 unless you accept it first.</p>
+          <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:held" data-testid="today-held">Review the payment</button></div>
+        </div>
+        <div data-proto-use="c-today-ship" data-proto-arg-at="busy"></div>
+        <div data-proto-use="c-today-returns" data-proto-arg-at="busy"></div>
+        <section class="panel" aria-labelledby="today-stock-busy">
+          <div class="panel-head"><h2 id="today-stock-busy">Stock to order</h2><button type="button" class="link" data-proto-go="catalog:stock" data-testid="today-stock-busy">All stock</button></div>
+          <div class="job"><div><b>Klokke</b> <span class="status status-warning" data-proto-component="status" data-proto-variant="warning"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Low</span><p class="muted">11 left, 9 in Leith and 2 in Bristol. The reorder point is 12, and 8 sold since 1 Oct.</p></div></div>
+          <div class="job"><div><b>Måne</b> <span class="status status-danger" data-proto-component="status" data-proto-variant="danger"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Sold out</span><p class="muted">Ordered. The delivery is due in Leith on 2 Nov 2026.</p></div></div>
+        </section>
+      </div>
+      <div class="stack">
+        <div data-proto-use="c-today-sales" data-proto-arg-at="busy"></div>
+        <div data-proto-use="c-today-log" data-proto-arg-at="busy"></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-proto-state="nothing-waiting" class="page" data-testid="today-nothing">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Today</h1><p>Thu 15 Oct 2026, 17:10. The next collection from Leith is on Fri 16 Oct at 09:00.</p></div></div>
+    <div class="cols">
+      <div class="stack">
+        <section class="panel empty" aria-labelledby="nothing-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+          <h2 id="nothing-title">Nothing waits for you</h2>
+          <p class="measure">All 7 orders left with the 16:00 collection, and both returns are checked. An order placed now ships on Fri 16 Oct.</p>
+          <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list/all" data-testid="today-nothing-orders">See today’s orders</button>
+        </section>
+        <section class="panel" aria-labelledby="done-title">
+          <div class="panel-head"><h2 id="done-title">Done today</h2></div>
+          <ul class="log log-short panel-pad">
+            <li><time datetime="2026-10-15T16:02">16:02</time><span><b>Callum Reid</b> shipped 7 orders from Leith, 12 items.</span></li>
+            <li><time datetime="2026-10-15T14:20">14:20</time><span><b>Noor Haddad</b> ordered 40 Klokke. They are due on 29 Oct 2026.</span></li>
+            <li><time datetime="2026-10-15T13:15">13:15</time><span><b>Callum Reid</b> checked <span class="id">R-1044</span> and <span class="id">R-1045</span> and refunded £281.80.</span></li>
+            <li><time datetime="2026-10-15T12:05">12:05</time><span><b>Noor Haddad</b> accepted the held payment of £624.00 for <span class="id">HL-20421</span>.</span></li>
+          </ul>
+        </section>
+      </div>
+      <section class="panel panel-pad" aria-labelledby="sales-nothing">
+        <h2 id="sales-nothing">Sales today</h2>
+        <p class="big">£2,070.60</p>
+        <p class="muted">9 paid orders, with VAT and delivery. No order has come in since 11:34.</p>
+        <button type="button" class="link" data-proto-go="reports:sales" data-testid="today-nothing-report">Sales report</button>
+      </section>
+    </div>
+  </div>
+
+  <div data-proto-state="part-failed" class="page" data-testid="today-part">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Today</h1><p>Thu 15 Oct 2026, 11:40. The courier collects from Leith at 16:00.</p></div></div>
+    <div class="cols">
+      <div class="stack">
+        <div data-proto-use="c-today-ship" data-proto-arg-at="part"></div>
+        <section class="panel" aria-labelledby="today-stock-part">
+          <div class="panel-head"><h2 id="today-stock-part">Stock to order</h2></div>
+          <div class="panel-pad" role="alert"><p><b>Stock did not load.</b> Orders and returns are up to date. Stock was last read at 11:05, when Klokke was low and Måne was sold out.</p>
+          <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="today/loading" data-testid="today-part-again">Load stock again</button></div></div>
+        </section>
+        <div data-proto-use="c-today-returns" data-proto-arg-at="part"></div>
+      </div>
+      <div class="stack">
+        <div data-proto-use="c-today-sales" data-proto-arg-at="part"></div>
+        <div data-proto-use="c-today-log" data-proto-arg-at="part"></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-proto-state="first-run" class="page" data-testid="today-first">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Today</h1><p>The shop is not open yet. 3 of 6 steps are done.</p></div></div>
+    <section class="panel" aria-labelledby="first-title">
+      <div class="panel-head"><h2 id="first-title">Before the shop opens</h2><progress max="6" value="3" aria-label="3 of 6 steps are done"></progress></div>
+      <ol class="steps">
+        <li class="job done"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Done</span></span><div><b>Name the shop and its two places</b><p class="muted">Halden, with stock in Leith and Bristol.</p></div></li>
+        <li class="job done"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Done</span></span><div><b>List the lamps and spare parts</b><p class="muted">8 lamps and 2 spare parts are listed.</p></div></li>
+        <li class="job done"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Done</span></span><div><b>Set delivery</b><p class="muted">£6.90 an order, free from £150.</p></div></li>
+        <li class="job"><span class="mark" aria-hidden="true">4</span><div><b>Say where the money goes</b><p class="muted">The shop’s bank account, which the owner confirms by a small payment. It takes 1 day.</p></div><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:payouts" data-testid="first-bank">Add the bank account</button></li>
+        <li class="job"><span class="mark" aria-hidden="true">5</span><div><b>Ask the team in</b><p class="muted">Each person gets a role, and sees only what the role needs.</p></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:team/invite" data-testid="first-team">Invite a person</button></li>
+        <li class="job"><span class="mark" aria-hidden="true">6</span><div><b>Take one order from start to end</b><p class="muted">A test order for £1.00 that you ship and then refund. This step opens when the bank account is confirmed.</p></div></li>
+      </ol>
+    </section>
+  </div>
+
+  <div data-proto-state="loading" class="page" data-testid="today-loading" aria-busy="true">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Today</h1><p>Thu 15 Oct 2026</p></div></div>
+    <div class="cols"><div data-proto-use="c-loading" data-proto-arg-label="Loading what waits for you"></div><div data-proto-use="c-loading" data-proto-arg-label="Loading today’s sales"></div></div>
+  </div>
+</section>
+
+<section data-proto-screen="search" data-proto-title="Search" data-proto-initial="recent">
+  <div data-proto-state="recent" class="page" data-testid="search-recent">
+    <h1 data-proto-slot="title">Search</h1>
+    <div class="field measure"><label for="q-recent">An order, a person, a lamp, or a page</label><input id="q-recent" class="input" type="search" autocomplete="off" aria-describedby="q-hint" data-testid="search-field-recent"><p id="q-hint" class="hint">Such as <span class="id">HL-20418</span>, EH3 8AB, or “stock”. Press / anywhere to come here.</p></div>
+    <div class="cols cols-even">
+      <section class="panel" aria-labelledby="recent-title"><div class="panel-head"><h2 id="recent-title">You opened lately</h2></div>
+        <ul>
+          <li class="job"><div><button type="button" class="link" data-proto-go="orders:order" data-testid="recent-order"><span class="id">HL-20418</span></button><p class="muted">Order, Ines Okafor, £266.00, to ship</p></div></li>
+          <li class="job"><div><button type="button" class="link" data-proto-go="orders:return" data-testid="recent-return"><span class="id">R-1045</span></button><p class="muted">Return, Aiko Lindqvist, 1 × Arm, arrived</p></div></li>
+          <li class="job"><div><button type="button" class="link" data-proto-go="reports:vat" data-testid="recent-vat">VAT, Jul to Sep 2026</button><p class="muted">Report, due by 7 Nov 2026</p></div></li>
+        </ul>
+      </section>
+      <section class="panel" aria-labelledby="try-title"><div class="panel-head"><h2 id="try-title">Try</h2></div>
+        <ul>
+          <li class="job"><div><button type="button" class="link" data-proto-go="search/results" data-testid="try-okafor">okafor</button><p class="muted">Finds a person and their orders</p></div></li>
+          <li class="job"><div><button type="button" class="link" data-proto-go="search/no-results" data-testid="try-none"><span class="id">HL-24018</span></button><p class="muted">An order number with two figures the wrong way round</p></div></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div data-proto-state="results" class="page" data-testid="search-results">
+    <h1 data-proto-slot="title">Search</h1>
+    <div class="field measure"><label for="q-results">An order, a person, a lamp, or a page</label><input id="q-results" class="input" type="search" value="okafor" autocomplete="off" data-testid="search-field-results"></div>
+    <p role="status">1 person and 4 orders for “okafor”.</p>
+    <section class="panel" aria-labelledby="people-title"><div class="panel-head"><h2 id="people-title">People</h2></div>
+      <div class="job"><div><button type="button" class="link" data-proto-go="customers:customer" data-testid="found-person">Ines Okafor</button><p class="muted">Edinburgh, 4 orders, £616.90 since 28 Aug 2026</p></div></div>
+    </section>
+    <section class="panel" aria-labelledby="orders-title"><div class="panel-head"><h2 id="orders-title">Orders</h2></div>
+      <div class="job"><div><button type="button" class="link" data-proto-go="orders:order" data-testid="found-order"><span class="id">HL-20418</span></button><p class="muted">15 Oct 2026, 1 × Bue, 2 × E27 bulb, £266.00, to ship</p></div></div>
+      <div class="job"><div><b><span class="id">HL-20371</span></b><p class="muted">13 Oct 2026, 2 × Vinge, £196.00, on its way</p></div></div>
+      <div class="job"><div><b><span class="id">HL-20216</span></b><p class="muted">30 Sep 2026, 1 × Arm, 1 × E27 bulb, £154.90, delivered 2 Oct 2026</p></div></div>
+      <div class="job"><div><b><span class="id">HL-19874</span></b><p class="muted">28 Aug 2026, 1 × Måne, £189.00, cancelled and refunded</p></div></div>
+    </section>
+  </div>
+  <div data-proto-state="no-results" class="page" data-testid="search-none">
+    <h1 data-proto-slot="title">Search</h1>
+    <div class="field measure"><label for="q-none">An order, a person, a lamp, or a page</label><input id="q-none" class="input" type="search" value="HL-24018" autocomplete="off" data-testid="search-field-none"></div>
+    <section class="panel empty" role="status">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <h2>No order has the number <span class="id">HL-24018</span></h2>
+      <p class="measure">The newest order is <span class="id">HL-20424</span>. Two figures may have changed places: <span class="id">HL-20418</span> is an order from Ines Okafor.</p>
+      <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order" data-testid="none-near">Open <span class="id">HL-20418</span></button>
+    </section>
+  </div>
+</section>
+
+<section data-proto-screen="not-allowed" data-proto-title="Not allowed" data-proto-initial="refused">
+  <div data-proto-state="refused" class="page" data-as="mei" data-testid="not-allowed-refused">
+    <section class="panel empty">
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+      <h1>Your role cannot open sales reports</h1>
+      <p class="measure">You are signed in as Mei Tanaka, in Support. Owners and auditors see sales reports. Noor Haddad, the owner, can give you the right.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="not-allowed/asked" data-testid="refused-ask">Ask Noor Haddad</button>
+        <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="today" data-testid="refused-today">Go to Today</button>
+      </div>
+    </section>
+  </div>
+  <div data-proto-state="asked" class="page" data-as="mei" data-testid="not-allowed-asked">
+    <section class="panel empty" role="status">
+      <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+      <h1>Noor Haddad has your request</h1>
+      <p class="measure">You asked to see sales reports on 15 Oct 2026 at 11:40. You get an email when she answers. Until then your role stays as it is.</p>
+      <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="today" data-testid="asked-today">Go to Today</button>
+    </section>
+  </div>
+</section>
+
+<section data-proto-screen="sign-in" data-proto-title="Sign in" data-proto-initial="signed-out">
+  <div data-proto-state="signed-out" class="gate" data-testid="sign-in-out">
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="You are signed out" data-proto-arg-body="This browser holds nothing of the shop’s now."></div>
+    <div data-proto-use="c-sign-in" data-proto-arg-at="out"></div>
+  </div>
+  <div data-proto-state="expired" class="gate" data-testid="sign-in-expired">
+    <div data-proto-use="c-notice" data-proto-arg-tone="info" data-proto-arg-icon="clock" data-proto-arg-role="status" data-proto-arg-title="You were signed out after 12 hours" data-proto-arg-body="Your changes to Bue are kept as a draft. Sign in to go on with them."></div>
+    <div data-proto-use="c-sign-in" data-proto-arg-at="expired"></div>
+  </div>
+  <div data-proto-state="two-step" class="gate" data-testid="sign-in-code">
+    <div class="tight"><span class="brand">Halden</span><h1>Enter the code</h1><p class="muted">Open your authenticator app and find Halden Console. You are signing in as noor@example.com.</p></div>
+    <div class="form">
+      <div class="field"><label for="code">Code of 6 figures</label><input id="code" class="input code num" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-testid="code-field"></div>
+      <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="today" data-testid="code-go">Sign in</button>
+    </div>
+  </div>
+  <div data-proto-state="wrong-code" class="gate" data-testid="sign-in-wrong">
+    <div class="tight"><span class="brand">Halden</span><h1>Enter the code</h1><p class="muted">Open your authenticator app and find Halden Console. You are signing in as noor@example.com.</p></div>
+    <div class="form">
+      <div class="field"><label for="code-wrong">Code of 6 figures</label><input id="code-wrong" class="input code num" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="318204" aria-invalid="true" aria-describedby="code-fault" data-testid="code-wrong-field"><p id="code-fault" class="fault"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This code is no longer valid. Each code lasts 30 seconds: enter the one that shows now.</p></div>
+      <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="today" data-testid="code-wrong-go">Sign in</button>
+      <p class="muted">4 tries are left. No phone at hand? Enter one of your 8 spare codes instead.</p>
+    </div>
+  </div>
+</section>
+
+<div data-proto-flow="orders" data-proto-title="Orders and returns"></div>
+<div data-proto-flow="catalog" data-proto-title="Products and stock"></div>
+<div data-proto-flow="customers" data-proto-title="Customers"></div>
+<div data-proto-flow="reports" data-proto-title="Reports"></div>
+<div data-proto-flow="settings" data-proto-title="Settings"></div>
+</main>
+<script type="application/json" data-proto-fixtures>
+{
+  "product": "Halden Console",
+  "orders": {
+    "to_ship": [
+      {
+        "id": "HL-20418", "customer": "Ines Okafor", "first": "Ines", "placed": "15 Oct 2026, 09:12", "when": "09:12", "email": "ines@example.com",
+        "phone": "020 7946 0121", "address": "14 Tobago Street", "town": "Edinburgh", "postcode": "EH3 8AB", "items": "1 × Bue, 2 × E27 bulb",
+        "card": "4242", "l1_image": "products/bue.svg", "l1_name": "Bue", "l1_sku": "HL-BUE-RED", "l1_shelf": "Leith, A2", "l1_qty": "1",
+        "l1_price": "£248.00", "l1_sum": "£248.00", "l2_image": "products/bulb.svg", "l2_name": "E27 bulb, 7 W", "l2_sku": "HL-SP-E27",
+        "l2_shelf": "Leith, S1", "l2_qty": "2", "l2_price": "£9.00", "l2_sum": "£18.00", "subtotal": "£266.00", "delivery": "Free",
+        "total": "£266.00", "vat": "£44.33", "wait": "2 h 28 min", "tracking": "PC 7300 20418 GB", "sent": "15 Oct 2026, 11:42",
+        "sent_by": "Noor Haddad", "weight": "7.2 kg", "refund_what": "E27 bulb, 7 W", "refund": "£9.00", "refund_vat": "£1.50",
+        "refund_over": "366.00", "refund_typed": "9.00", "kept": "£257.00", "kept_vat": "£42.83", "after_state": "To ship, refunded in part",
+        "after": "The rest of the order is still to ship.", "stock_after": "Leith stock: Bue 34 to 33; E27 bulb, 7 W 640 to 638."
+      },
+      {
+        "id": "HL-20419", "customer": "Yusuf Adeyemi", "first": "Yusuf", "placed": "15 Oct 2026, 09:38", "when": "09:38",
+        "email": "yusuf@example.com", "phone": "020 7946 0192", "address": "41 Cooper Street", "town": "Cardiff", "postcode": "CF11 5JB",
+        "items": "1 × Sopp, 1 × E27 bulb", "card": "7319", "l1_image": "products/sopp.svg", "l1_name": "Sopp", "l1_sku": "HL-SOP-BLU",
+        "l1_shelf": "Leith, A5", "l1_qty": "1", "l1_price": "£129.00", "l1_sum": "£129.00", "l2_image": "products/bulb.svg",
+        "l2_name": "E27 bulb, 7 W", "l2_sku": "HL-SP-E27", "l2_shelf": "Leith, S1", "l2_qty": "1", "l2_price": "£9.00", "l2_sum": "£9.00",
+        "subtotal": "£138.00", "delivery": "£6.90", "total": "£144.90", "vat": "£24.15", "wait": "2 h 02 min", "tracking": "PC 7300 20419 GB",
+        "sent": "15 Oct 2026, 11:42", "sent_by": "Noor Haddad", "weight": "2.8 kg", "refund_what": "E27 bulb, 7 W", "refund": "£9.00",
+        "refund_vat": "£1.50", "refund_over": "244.90", "refund_typed": "9.00", "kept": "£135.90", "kept_vat": "£22.65",
+        "after_state": "To ship, refunded in part", "after": "The rest of the order is still to ship.",
+        "stock_after": "Leith stock: Sopp 112 to 111; E27 bulb, 7 W 640 to 639."
+      },
+      {
+        "id": "HL-20420", "customer": "Beth Marlowe", "first": "Beth", "placed": "15 Oct 2026, 10:05", "when": "10:05", "email": "beth@example.com",
+        "phone": "020 7946 0183", "address": "2 Chapel Yard", "town": "Norwich", "postcode": "NR2 1TQ", "items": "1 × Papir", "card": "5556",
+        "l1_image": "products/papir.svg", "l1_name": "Papir", "l1_sku": "HL-PAP-NAT", "l1_shelf": "Leith, C2", "l1_qty": "1", "l1_price": "£72.00",
+        "l1_sum": "£72.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "", "l2_price": "", "l2_sum": "",
+        "subtotal": "£72.00", "delivery": "£6.90", "total": "£78.90", "vat": "£13.15", "wait": "1 h 35 min", "tracking": "PC 7300 20420 GB",
+        "sent": "15 Oct 2026, 11:42", "sent_by": "Noor Haddad", "weight": "1.4 kg", "refund_what": "Papir", "refund": "£78.90",
+        "refund_vat": "£13.15", "refund_over": "178.90", "refund_typed": "78.90", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed.",
+        "stock_after": "Leith stock: Papir 76 to 75."
+      },
+      {
+        "id": "HL-20422", "customer": "Freya Costa", "first": "Freya", "placed": "15 Oct 2026, 11:21", "when": "11:21", "email": "freya@example.com",
+        "phone": "020 7946 0106", "address": "19 Ferry Terrace", "town": "Glasgow", "postcode": "G3 8UL", "items": "1 × Strek", "card": "6604",
+        "l1_image": "products/strek.svg", "l1_name": "Strek", "l1_sku": "HL-STR-PET", "l1_shelf": "Leith, C6", "l1_qty": "1", "l1_price": "£312.00",
+        "l1_sum": "£312.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "", "l2_price": "", "l2_sum": "",
+        "subtotal": "£312.00", "delivery": "Free", "total": "£312.00", "vat": "£52.00", "wait": "19 min", "tracking": "PC 7300 20422 GB",
+        "sent": "15 Oct 2026, 11:42", "sent_by": "Noor Haddad", "weight": "5.5 kg", "refund_what": "Strek", "refund": "£312.00",
+        "refund_vat": "£52.00", "refund_over": "412.00", "refund_typed": "312.00", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed.",
+        "stock_after": "Leith stock: Strek 15 to 14."
+      },
+      {
+        "id": "HL-20423", "customer": "Tomasz Wren", "first": "Tomasz", "placed": "15 Oct 2026, 11:29", "when": "11:29",
+        "email": "tomasz@example.com", "phone": "020 7946 0134", "address": "27 Larch Row", "town": "Bristol", "postcode": "BS5 9XQ",
+        "items": "1 × Bue shade", "card": "1881", "l1_image": "products/shade.svg", "l1_name": "Bue shade", "l1_sku": "HL-SP-BUE",
+        "l1_shelf": "Leith, S4", "l1_qty": "1", "l1_price": "£38.00", "l1_sum": "£38.00", "l2_image": "", "l2_name": "", "l2_sku": "",
+        "l2_shelf": "", "l2_qty": "", "l2_price": "", "l2_sum": "", "subtotal": "£38.00", "delivery": "£6.90", "total": "£44.90", "vat": "£7.48",
+        "wait": "11 min", "tracking": "PC 7300 20423 GB", "sent": "15 Oct 2026, 11:42", "sent_by": "Noor Haddad", "weight": "1.7 kg",
+        "refund_what": "Bue shade", "refund": "£44.90", "refund_vat": "£7.48", "refund_over": "144.90", "refund_typed": "44.90", "kept": "£0.00",
+        "kept_vat": "£0.00", "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed.",
+        "stock_after": "Leith stock: Bue shade 27 to 26."
+      },
+      {
+        "id": "HL-20424", "customer": "Aiko Lindqvist", "first": "Aiko", "placed": "15 Oct 2026, 11:34", "when": "11:34",
+        "email": "aiko@example.com", "phone": "020 7946 0158", "address": "6 Harbour Steps, flat 3", "town": "Leith", "postcode": "EH6 7ZR",
+        "items": "2 × Sopp", "card": "0077", "l1_image": "products/sopp.svg", "l1_name": "Sopp", "l1_sku": "HL-SOP-BLU", "l1_shelf": "Leith, A5",
+        "l1_qty": "2", "l1_price": "£129.00", "l1_sum": "£258.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "",
+        "l2_price": "", "l2_sum": "", "subtotal": "£258.00", "delivery": "Free", "total": "£258.00", "vat": "£43.00", "wait": "6 min",
+        "tracking": "PC 7300 20424 GB", "sent": "15 Oct 2026, 11:42", "sent_by": "Noor Haddad", "weight": "4.8 kg", "refund_what": "Sopp",
+        "refund": "£129.00", "refund_vat": "£21.50", "refund_over": "358.00", "refund_typed": "129.00", "kept": "£129.00", "kept_vat": "£21.50",
+        "after_state": "To ship, refunded in part", "after": "The rest of the order is still to ship.",
+        "stock_after": "Leith stock: Sopp 112 to 110."
+      }
+    ],
+    "held": [
+      {
+        "id": "HL-20421", "customer": "Rahul Bain", "first": "Rahul", "placed": "15 Oct 2026, 10:47", "when": "10:47", "email": "rahul@example.com",
+        "phone": "020 7946 0177", "address": "88 Quarry Park", "town": "Leeds", "postcode": "LS4 2WN", "items": "2 × Strek", "card": "3010",
+        "l1_image": "products/strek.svg", "l1_name": "Strek", "l1_sku": "HL-STR-PET", "l1_shelf": "Leith, C6", "l1_qty": "2", "l1_price": "£312.00",
+        "l1_sum": "£624.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "", "l2_price": "", "l2_sum": "",
+        "subtotal": "£624.00", "delivery": "Free", "total": "£624.00", "vat": "£104.00", "tracking": "PC 7300 20421 GB",
+        "sent": "15 Oct 2026, 11:42", "sent_by": "Noor Haddad", "weight": "10.4 kg", "refund_what": "Strek", "refund": "£312.00",
+        "refund_vat": "£52.00", "refund_over": "724.00", "refund_typed": "312.00", "kept": "£312.00", "kept_vat": "£52.00",
+        "after_state": "To ship, refunded in part", "after": "The rest of the order is still to ship."
+      }
+    ],
+    "sent": [
+      {
+        "id": "HL-20417", "customer": "Aiko Lindqvist", "first": "Aiko", "placed": "15 Oct 2026, 08:26", "when": "08:26",
+        "email": "aiko@example.com", "phone": "020 7946 0158", "address": "6 Harbour Steps, flat 3", "town": "Leith", "postcode": "EH6 7ZR",
+        "items": "2 × Vinge", "card": "0077", "l1_image": "products/vinge.svg", "l1_name": "Vinge", "l1_sku": "HL-VIN-LIL", "l1_shelf": "Leith, B4",
+        "l1_qty": "2", "l1_price": "£98.00", "l1_sum": "£196.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "",
+        "l2_price": "", "l2_sum": "", "subtotal": "£196.00", "delivery": "Free", "total": "£196.00", "vat": "£32.67", "tracking": "PC 7300 20417 GB",
+        "sent": "15 Oct 2026, 08:50", "sent_by": "Callum Reid", "weight": "3.4 kg", "refund_what": "Vinge", "refund": "£98.00",
+        "refund_vat": "£16.33", "refund_over": "296.00", "refund_typed": "98.00", "kept": "£98.00", "kept_vat": "£16.33",
+        "after_state": "To ship, refunded in part", "after": "The rest of the order is still to ship."
+      },
+      {
+        "id": "HL-20416", "customer": "Tomasz Wren", "first": "Tomasz", "placed": "15 Oct 2026, 07:50", "when": "07:50",
+        "email": "tomasz@example.com", "phone": "020 7946 0134", "address": "27 Larch Row", "town": "Bristol", "postcode": "BS5 9XQ",
+        "items": "1 × Arm", "card": "1881", "l1_image": "products/arm.svg", "l1_name": "Arm", "l1_sku": "HL-ARM-OCH", "l1_shelf": "Leith, A7",
+        "l1_qty": "1", "l1_price": "£139.00", "l1_sum": "£139.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "",
+        "l2_price": "", "l2_sum": "", "subtotal": "£139.00", "delivery": "£6.90", "total": "£145.90", "vat": "£24.32",
+        "tracking": "PC 7300 20416 GB", "sent": "15 Oct 2026, 08:50", "sent_by": "Callum Reid", "weight": "3.6 kg", "refund_what": "Arm",
+        "refund": "£145.90", "refund_vat": "£24.32", "refund_over": "245.90", "refund_typed": "145.90", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed."
+      },
+      {
+        "id": "HL-20415", "customer": "Freya Costa", "first": "Freya", "placed": "14 Oct 2026, 19:02", "when": "14 Oct, 19:02",
+        "email": "freya@example.com", "phone": "020 7946 0106", "address": "19 Ferry Terrace", "town": "Glasgow", "postcode": "G3 8UL",
+        "items": "1 × Bue", "card": "6604", "l1_image": "products/bue.svg", "l1_name": "Bue", "l1_sku": "HL-BUE-RED", "l1_shelf": "Leith, A2",
+        "l1_qty": "1", "l1_price": "£248.00", "l1_sum": "£248.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "",
+        "l2_price": "", "l2_sum": "", "subtotal": "£248.00", "delivery": "Free", "total": "£248.00", "vat": "£41.33", "tracking": "PC 7300 20415 GB",
+        "sent": "15 Oct 2026, 08:50", "sent_by": "Callum Reid", "weight": "7.0 kg", "refund_what": "Bue", "refund": "£248.00",
+        "refund_vat": "£41.33", "refund_over": "348.00", "refund_typed": "248.00", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed."
+      },
+      {
+        "id": "HL-20414", "customer": "Rahul Bain", "first": "Rahul", "placed": "14 Oct 2026, 16:40", "when": "14 Oct, 16:40",
+        "email": "rahul@example.com", "phone": "020 7946 0177", "address": "88 Quarry Park", "town": "Leeds", "postcode": "LS4 2WN",
+        "items": "1 × Bue shade", "card": "3010", "l1_image": "products/shade.svg", "l1_name": "Bue shade", "l1_sku": "HL-SP-BUE",
+        "l1_shelf": "Leith, S4", "l1_qty": "1", "l1_price": "£38.00", "l1_sum": "£38.00", "l2_image": "", "l2_name": "", "l2_sku": "",
+        "l2_shelf": "", "l2_qty": "", "l2_price": "", "l2_sum": "", "subtotal": "£38.00", "delivery": "£6.90", "total": "£44.90", "vat": "£7.48",
+        "tracking": "PC 7300 20414 GB", "sent": "15 Oct 2026, 08:50", "sent_by": "Callum Reid", "weight": "1.7 kg", "refund_what": "Bue shade",
+        "refund": "£44.90", "refund_vat": "£7.48", "refund_over": "144.90", "refund_typed": "44.90", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed."
+      },
+      {
+        "id": "HL-20413", "customer": "Yusuf Adeyemi", "first": "Yusuf", "placed": "14 Oct 2026, 13:15", "when": "14 Oct, 13:15",
+        "email": "yusuf@example.com", "phone": "020 7946 0192", "address": "41 Cooper Street", "town": "Cardiff", "postcode": "CF11 5JB",
+        "items": "1 × Klokke", "card": "7319", "l1_image": "products/klokke.svg", "l1_name": "Klokke", "l1_sku": "HL-KLO-GRN",
+        "l1_shelf": "Leith, B1", "l1_qty": "1", "l1_price": "£164.00", "l1_sum": "£164.00", "l2_image": "", "l2_name": "", "l2_sku": "",
+        "l2_shelf": "", "l2_qty": "", "l2_price": "", "l2_sum": "", "subtotal": "£164.00", "delivery": "Free", "total": "£164.00", "vat": "£27.33",
+        "tracking": "PC 7300 20413 GB", "sent": "14 Oct 2026, 15:50", "sent_by": "Callum Reid", "weight": "3.4 kg", "refund_what": "Klokke",
+        "refund": "£164.00", "refund_vat": "£27.33", "refund_over": "264.00", "refund_typed": "164.00", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed."
+      },
+      {
+        "id": "HL-20412", "customer": "Aiko Lindqvist", "first": "Aiko", "placed": "14 Oct 2026, 11:08", "when": "14 Oct, 11:08",
+        "email": "aiko@example.com", "phone": "020 7946 0158", "address": "6 Harbour Steps, flat 3", "town": "Leith", "postcode": "EH6 7ZR",
+        "items": "1 × Sopp", "card": "0077", "l1_image": "products/sopp.svg", "l1_name": "Sopp", "l1_sku": "HL-SOP-BLU", "l1_shelf": "Leith, A5",
+        "l1_qty": "1", "l1_price": "£129.00", "l1_sum": "£129.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "",
+        "l2_price": "", "l2_sum": "", "subtotal": "£129.00", "delivery": "£6.90", "total": "£135.90", "vat": "£22.65",
+        "tracking": "PC 7300 20412 GB", "sent": "14 Oct 2026, 15:50", "sent_by": "Callum Reid", "weight": "2.7 kg", "refund_what": "Sopp",
+        "refund": "£135.90", "refund_vat": "£22.65", "refund_over": "235.90", "refund_typed": "135.90", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed."
+      },
+      {
+        "id": "HL-20411", "customer": "Tomasz Wren", "first": "Tomasz", "placed": "14 Oct 2026, 09:55", "when": "14 Oct, 09:55",
+        "email": "tomasz@example.com", "phone": "020 7946 0134", "address": "27 Larch Row", "town": "Bristol", "postcode": "BS5 9XQ",
+        "items": "3 × E27 bulb", "card": "1881", "l1_image": "products/bulb.svg", "l1_name": "E27 bulb, 7 W", "l1_sku": "HL-SP-E27",
+        "l1_shelf": "Leith, S1", "l1_qty": "3", "l1_price": "£9.00", "l1_sum": "£27.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "",
+        "l2_qty": "", "l2_price": "", "l2_sum": "", "subtotal": "£27.00", "delivery": "£6.90", "total": "£33.90", "vat": "£5.65",
+        "tracking": "PC 7300 20411 GB", "sent": "14 Oct 2026, 15:50", "sent_by": "Callum Reid", "weight": "0.9 kg", "refund_what": "E27 bulb, 7 W",
+        "refund": "£9.00", "refund_vat": "£1.50", "refund_over": "133.90", "refund_typed": "9.00", "kept": "£24.90", "kept_vat": "£4.15",
+        "after_state": "To ship, refunded in part", "after": "The rest of the order is still to ship."
+      },
+      {
+        "id": "HL-20410", "customer": "Beth Marlowe", "first": "Beth", "placed": "14 Oct 2026, 08:31", "when": "14 Oct, 08:31",
+        "email": "beth@example.com", "phone": "020 7946 0183", "address": "2 Chapel Yard", "town": "Norwich", "postcode": "NR2 1TQ",
+        "items": "1 × Vinge", "card": "5556", "l1_image": "products/vinge.svg", "l1_name": "Vinge", "l1_sku": "HL-VIN-LIL", "l1_shelf": "Leith, B4",
+        "l1_qty": "1", "l1_price": "£98.00", "l1_sum": "£98.00", "l2_image": "", "l2_name": "", "l2_sku": "", "l2_shelf": "", "l2_qty": "",
+        "l2_price": "", "l2_sum": "", "subtotal": "£98.00", "delivery": "£6.90", "total": "£104.90", "vat": "£17.48", "tracking": "PC 7300 20410 GB",
+        "sent": "14 Oct 2026, 08:50", "sent_by": "Callum Reid", "weight": "2.0 kg", "refund_what": "Vinge", "refund": "£104.90",
+        "refund_vat": "£17.48", "refund_over": "204.90", "refund_typed": "104.90", "kept": "£0.00", "kept_vat": "£0.00",
+        "after_state": "Refunded, closed", "after": "Nothing is left to ship, so the order is closed."
+      },
+      {
+        "id": "HL-20409", "customer": "Freya Costa", "first": "Freya", "placed": "14 Oct 2026, 07:44", "when": "14 Oct, 07:44",
+        "email": "freya@example.com", "phone": "020 7946 0106", "address": "19 Ferry Terrace", "town": "Glasgow", "postcode": "G3 8UL",
+        "items": "1 × Papir, 1 × E27 bulb", "card": "6604", "l1_image": "products/papir.svg", "l1_name": "Papir", "l1_sku": "HL-PAP-NAT",
+        "l1_shelf": "Leith, C2", "l1_qty": "1", "l1_price": "£72.00", "l1_sum": "£72.00", "l2_image": "products/bulb.svg",
+        "l2_name": "E27 bulb, 7 W", "l2_sku": "HL-SP-E27", "l2_shelf": "Leith, S1", "l2_qty": "1", "l2_price": "£9.00", "l2_sum": "£9.00",
+        "subtotal": "£81.00", "delivery": "£6.90", "total": "£87.90", "vat": "£14.65", "tracking": "PC 7300 20409 GB", "sent": "14 Oct 2026, 08:50",
+        "sent_by": "Callum Reid", "weight": "1.5 kg", "refund_what": "E27 bulb, 7 W", "refund": "£9.00", "refund_vat": "£1.50",
+        "refund_over": "187.90", "refund_typed": "9.00", "kept": "£78.90", "kept_vat": "£13.15", "after_state": "To ship, refunded in part",
+        "after": "The rest of the order is still to ship."
+      }
+    ]
+  },
+  "returns": {
+    "arrived": [
+      {
+        "id": "R-1045", "order": "HL-20263", "customer": "Aiko Lindqvist", "first": "Aiko", "image": "products/arm.svg", "item": "1 × Arm",
+        "name": "Arm", "sku": "HL-ARM-OCH", "reason": "The arm drops under the lamp’s weight.", "goods": "£139.00", "delivery": "£6.90",
+        "amount": "£145.90", "vat": "£24.32", "placed": "5 Oct 2026", "card": "0077", "asked": "12 Oct 2026", "arrived": "15 Oct 2026, 08:55",
+        "until": "6 Nov 2026"
+      },
+      {
+        "id": "R-1044", "order": "HL-20252", "customer": "Beth Marlowe", "first": "Beth", "image": "products/sopp.svg", "item": "1 × Sopp",
+        "name": "Sopp", "sku": "HL-SOP-BLU", "reason": "Too bright beside the bed.", "goods": "£129.00", "delivery": "£6.90", "amount": "£135.90",
+        "vat": "£22.65", "placed": "4 Oct 2026", "card": "5556", "asked": "11 Oct 2026", "arrived": "15 Oct 2026, 08:55", "until": "5 Nov 2026"
+      }
+    ],
+    "coming": [
+      {
+        "id": "R-1047", "order": "HL-20216", "customer": "Ines Okafor", "first": "Ines", "image": "products/arm.svg", "item": "1 × Arm",
+        "name": "Arm", "sku": "HL-ARM-OCH", "reason": "Too large for the desk.", "goods": "£139.00", "delivery": "None", "amount": "£139.00",
+        "vat": "£23.17", "placed": "30 Sep 2026", "card": "4242", "asked": "15 Oct 2026"
+      },
+      {
+        "id": "R-1046", "order": "HL-20413", "customer": "Yusuf Adeyemi", "first": "Yusuf", "image": "products/klokke.svg", "item": "1 × Klokke",
+        "name": "Klokke", "sku": "HL-KLO-GRN", "reason": "Too large for the hall.", "goods": "£164.00", "delivery": "£0.00", "amount": "£164.00",
+        "vat": "£27.33", "placed": "14 Oct 2026", "card": "7319", "asked": "15 Oct 2026"
+      }
+    ],
+    "closed": [
+      {
+        "id": "R-1043", "order": "HL-20290", "customer": "Yusuf Adeyemi", "first": "Yusuf", "image": "products/papir.svg", "item": "1 × Papir",
+        "name": "Papir", "sku": "HL-PAP-NAT", "reason": "A rib was broken.", "goods": "£72.00", "delivery": "£6.90", "amount": "£78.90",
+        "vat": "£13.15", "placed": "7 Oct 2026", "card": "7319", "done": "14 Oct 2026", "by": "Callum Reid"
+      },
+      {
+        "id": "R-1042", "order": "HL-20240", "customer": "Tomasz Wren", "first": "Tomasz", "image": "products/vinge.svg", "item": "1 × Vinge",
+        "name": "Vinge", "sku": "HL-VIN-LIL", "reason": "Ordered one too many.", "goods": "£98.00", "delivery": "None", "amount": "£98.00",
+        "vat": "£16.33", "placed": "3 Oct 2026", "card": "1881", "done": "12 Oct 2026", "by": "Callum Reid"
+      },
+      {
+        "id": "R-1041", "order": "HL-20231", "customer": "Freya Costa", "first": "Freya", "image": "products/sopp.svg", "item": "1 × Sopp",
+        "name": "Sopp", "sku": "HL-SOP-BLU", "reason": "The wrong colour for the room.", "goods": "£129.00", "delivery": "£6.90",
+        "amount": "£135.90", "vat": "£22.65", "placed": "2 Oct 2026", "card": "6604", "done": "9 Oct 2026", "by": "Mei Tanaka"
+      }
+    ]
+  },
+  "catalog": {
+    "items": [
+      {
+        "name": "Bue", "what": "Floor lamp, steel and enamel", "image": "products/bue.svg", "sku": "HL-BUE-RED", "price": "£248.00",
+        "price_typed": "248.00", "price_new": "258.00", "price_new_shown": "£258.00", "price_other": "£252.00", "price_net": "£206.67",
+        "price_new_vat": "£43.00", "price_vat": "£41.33", "leith": "34", "bristol": "6", "total": "40", "promised": "1", "free": "39",
+        "reorder": "15", "shelf": "Leith, A2", "weight": "6.4",
+        "description": "An arched floor lamp with a red enamelled shade. The shade, the bulb, and the cable each come off with one screw.",
+        "alt": "A floor lamp with a tall steel arch and a red enamelled shade.", "parts": "E27 bulb, 7 W; Bue shade", "sold": "12", "ok": "In stock",
+        "out": "", "due": "", "low": "", "changed_on": "14 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Changed the price from £239 to £248"
+      },
+      {
+        "name": "Sopp", "what": "Table lamp, spun aluminium", "image": "products/sopp.svg", "sku": "HL-SOP-BLU", "price": "£129.00",
+        "price_typed": "129.00", "price_new": "139.00", "price_new_shown": "£139.00", "price_other": "£133.00", "price_net": "£107.50",
+        "price_new_vat": "£23.17", "price_vat": "£21.50", "leith": "112", "bristol": "18", "total": "130", "promised": "3", "free": "127",
+        "reorder": "30", "shelf": "Leith, A5", "weight": "2.1",
+        "description": "A low table lamp with a wide blue shade, spun from one sheet of aluminium.",
+        "alt": "A table lamp with a wide blue shade on a short stem.", "parts": "E27 bulb, 7 W", "sold": "19", "ok": "In stock", "out": "",
+        "due": "", "low": "", "changed_on": "1 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Put it on sale"
+      },
+      {
+        "name": "Klokke", "what": "Pendant, enamelled steel", "image": "products/klokke.svg", "sku": "HL-KLO-GRN", "price": "£164.00",
+        "price_typed": "164.00", "price_new": "174.00", "price_new_shown": "£174.00", "price_other": "£168.00", "price_net": "£136.67",
+        "price_new_vat": "£29.00", "price_vat": "£27.33", "leith": "9", "bristol": "2", "total": "11", "promised": "0", "free": "11",
+        "reorder": "12", "shelf": "Leith, B1", "weight": "2.8",
+        "description": "A green enamelled bell for one bulb, on a cable that a person can shorten by hand.",
+        "alt": "A green bell-shaped pendant on a cable.", "parts": "E27 bulb, 7 W", "sold": "8", "low": "Low", "out": "", "due": "", "ok": "",
+        "changed_on": "14 Oct 2026", "changed_by": "Noor Haddad", "changed_what": "Moved the reorder point from 10 to 12"
+      },
+      {
+        "name": "Arm", "what": "Task lamp, sprung arm", "image": "products/arm.svg", "sku": "HL-ARM-OCH", "price": "£139.00",
+        "price_typed": "139.00", "price_new": "149.00", "price_new_shown": "£149.00", "price_other": "£143.00", "price_net": "£115.83",
+        "price_new_vat": "£24.83", "price_vat": "£23.17", "leith": "58", "bristol": "11", "total": "69", "promised": "0", "free": "69",
+        "reorder": "20", "shelf": "Leith, A7", "weight": "3.0",
+        "description": "A task lamp with an ochre head on a sprung arm. The springs and both joints can be replaced.",
+        "alt": "A task lamp with an ochre head on a jointed arm.", "parts": "E27 bulb, 7 W", "sold": "14", "ok": "In stock", "out": "", "due": "",
+        "low": "", "changed_on": "1 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Put it on sale"
+      },
+      {
+        "name": "Måne", "what": "Pendant, opal glass", "image": "products/maane.svg", "sku": "HL-MAA-OPL", "price": "£189.00",
+        "price_typed": "189.00", "price_new": "199.00", "price_new_shown": "£199.00", "price_other": "£193.00", "price_net": "£157.50",
+        "price_new_vat": "£33.17", "price_vat": "£31.50", "leith": "0", "bristol": "0", "total": "0", "promised": "0", "free": "0", "reorder": "12",
+        "shelf": "Leith, B3", "weight": "3.6", "description": "A round pendant in opal glass that spreads an even light over a table.",
+        "alt": "A round white glass pendant on a cable.", "parts": "E27 bulb, 7 W", "sold": "5", "out": "Sold out", "due": "Due 2 Nov 2026",
+        "low": "", "ok": "", "changed_on": "15 Oct 2026", "changed_by": "Joe Eze", "changed_what": "Moved the due date from 26 Oct to 2 Nov 2026"
+      },
+      {
+        "name": "Vinge", "what": "Wall light, folded steel", "image": "products/vinge.svg", "sku": "HL-VIN-LIL", "price": "£98.00",
+        "price_typed": "98.00", "price_new": "108.00", "price_new_shown": "£108.00", "price_other": "£102.00", "price_net": "£81.67",
+        "price_new_vat": "£18.00", "price_vat": "£16.33", "leith": "41", "bristol": "7", "total": "48", "promised": "0", "free": "48",
+        "reorder": "15", "shelf": "Leith, B4", "weight": "1.4",
+        "description": "A wall light folded from one sheet of steel, with the bulb hidden behind the fold.",
+        "alt": "A lilac wall light folded like a wing.", "parts": "E27 bulb, 7 W", "sold": "13", "ok": "In stock", "out": "", "due": "", "low": "",
+        "changed_on": "1 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Put it on sale"
+      },
+      {
+        "name": "Papir", "what": "Pendant, paper and ash", "image": "products/papir.svg", "sku": "HL-PAP-NAT", "price": "£72.00",
+        "price_typed": "72.00", "price_new": "82.00", "price_new_shown": "£82.00", "price_other": "£76.00", "price_net": "£60.00",
+        "price_new_vat": "£13.67", "price_vat": "£12.00", "leith": "76", "bristol": "20", "total": "96", "promised": "1", "free": "95",
+        "reorder": "25", "shelf": "Leith, C2", "weight": "0.8",
+        "description": "A paper pendant on thin ash ribs. It ships flat and opens in the hand.", "alt": "A ribbed oval paper pendant.",
+        "parts": "E27 bulb, 7 W", "sold": "17", "ok": "In stock", "out": "", "due": "", "low": "", "changed_on": "1 Sep 2026",
+        "changed_by": "Joe Eze", "changed_what": "Put it on sale"
+      },
+      {
+        "name": "Strek", "what": "Linear pendant, aluminium", "image": "products/strek.svg", "sku": "HL-STR-PET", "price": "£312.00",
+        "price_typed": "312.00", "price_new": "322.00", "price_new_shown": "£322.00", "price_other": "£316.00", "price_net": "£260.00",
+        "price_new_vat": "£53.67", "price_vat": "£52.00", "leith": "15", "bristol": "3", "total": "18", "promised": "3", "free": "15",
+        "reorder": "8", "shelf": "Leith, C6", "weight": "4.9",
+        "description": "A straight aluminium pendant for a long table, 120 cm wide, hung from two cables.",
+        "alt": "A long straight pendant hung from two cables.", "parts": "None: Halden repairs its light strip", "sold": "4", "ok": "In stock",
+        "out": "", "due": "", "low": "", "changed_on": "1 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Put it on sale"
+      },
+      {
+        "name": "E27 bulb, 7 W", "what": "Spare part, fits every lamp but Strek", "image": "products/bulb.svg", "sku": "HL-SP-E27", "price": "£9.00",
+        "price_typed": "9.00", "price_new": "19.00", "price_new_shown": "£19.00", "price_other": "£13.00", "price_net": "£7.50",
+        "price_new_vat": "£3.17", "price_vat": "£1.50", "leith": "640", "bristol": "80", "total": "720", "promised": "3", "free": "717",
+        "reorder": "150", "shelf": "Leith, S1", "weight": "0.1", "description": "A warm white bulb, 7 W, that fits every Halden lamp but Strek.",
+        "alt": "A round bulb with a screw cap.", "parts": "Is a spare part", "sold": "41", "ok": "In stock", "out": "", "due": "", "low": "",
+        "changed_on": "1 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Listed it as a spare part"
+      },
+      {
+        "name": "Bue shade", "what": "Spare part, fits Bue", "image": "products/shade.svg", "sku": "HL-SP-BUE", "price": "£38.00",
+        "price_typed": "38.00", "price_new": "48.00", "price_new_shown": "£48.00", "price_other": "£42.00", "price_net": "£31.67",
+        "price_new_vat": "£8.00", "price_vat": "£6.33", "leith": "27", "bristol": "0", "total": "27", "promised": "1", "free": "26", "reorder": "10",
+        "shelf": "Leith, S4", "weight": "1.1", "description": "The red enamelled shade of Bue, with its screw.",
+        "alt": "A red enamelled lamp shade.", "parts": "Is a spare part", "sold": "6", "ok": "In stock", "out": "", "due": "", "low": "",
+        "changed_on": "1 Sep 2026", "changed_by": "Joe Eze", "changed_what": "Listed it as a spare part"
+      }
+    ]
+  },
+  "customers": {
+    "items": [
+      {
+        "name": "Ines Okafor", "initials": "IO", "email": "ines@example.com", "phone": "020 7946 0121", "address": "14 Tobago Street",
+        "town": "Edinburgh", "postcode": "EH3 8AB", "since": "28 Aug 2026", "orders": "4", "spent": "£616.90", "last": "15 Oct 2026",
+        "last_id": "HL-20418", "masked": "i•••@example.com", "outward": "EH3", "o1_id": "HL-20418", "o1_on": "15 Oct 2026",
+        "o1_items": "1 × Bue, 2 × E27 bulb", "o1_total": "£266.00", "o1_state": "To ship", "o2_id": "HL-20371", "o2_on": "13 Oct 2026",
+        "o2_items": "2 × Vinge", "o2_total": "£196.00", "o2_state": "On its way", "o3_id": "HL-20216", "o3_on": "30 Sep 2026",
+        "o3_items": "1 × Arm, 1 × E27 bulb", "o3_total": "£154.90", "o3_state": "Return asked for, Arm", "o4_id": "HL-19874", "o4_on": "28 Aug 2026",
+        "o4_items": "1 × Måne", "o4_total": "£189.00", "o4_state": "Cancelled, £189.00 refunded"
+      },
+      {
+        "name": "Tomasz Wren", "initials": "TW", "email": "tomasz@example.com", "phone": "020 7946 0134", "address": "27 Larch Row",
+        "town": "Bristol", "postcode": "BS5 9XQ", "since": "3 Oct 2026", "orders": "4", "spent": "£296.70", "last": "15 Oct 2026",
+        "last_id": "HL-20423", "masked": "t•••@example.com", "outward": "BS5", "o1_id": "HL-20423", "o1_on": "15 Oct 2026",
+        "o1_items": "1 × Bue shade", "o1_total": "£44.90", "o1_state": "To ship", "o2_id": "HL-20416", "o2_on": "15 Oct 2026", "o2_items": "1 × Arm",
+        "o2_total": "£145.90", "o2_state": "On its way", "o3_id": "HL-20411", "o3_on": "14 Oct 2026", "o3_items": "3 × E27 bulb",
+        "o3_total": "£33.90", "o3_state": "Shipped", "o4_id": "HL-20240", "o4_on": "3 Oct 2026", "o4_items": "1 × Vinge, 1 × Papir",
+        "o4_total": "£170.00", "o4_state": "£98.00 refunded"
+      },
+      {
+        "name": "Aiko Lindqvist", "initials": "AL", "email": "aiko@example.com", "phone": "020 7946 0158", "address": "6 Harbour Steps, flat 3",
+        "town": "Leith", "postcode": "EH6 7ZR", "since": "5 Oct 2026", "orders": "4", "spent": "£735.80", "last": "15 Oct 2026",
+        "last_id": "HL-20424", "masked": "a•••@example.com", "outward": "EH6", "o1_id": "HL-20424", "o1_on": "15 Oct 2026", "o1_items": "2 × Sopp",
+        "o1_total": "£258.00", "o1_state": "To ship", "o2_id": "HL-20417", "o2_on": "15 Oct 2026", "o2_items": "2 × Vinge", "o2_total": "£196.00",
+        "o2_state": "On its way", "o3_id": "HL-20412", "o3_on": "14 Oct 2026", "o3_items": "1 × Sopp", "o3_total": "£135.90", "o3_state": "Shipped",
+        "o4_id": "HL-20263", "o4_on": "5 Oct 2026", "o4_items": "1 × Arm", "o4_total": "£145.90", "o4_state": "Returned, to check"
+      },
+      {
+        "name": "Rahul Bain", "initials": "RB", "email": "rahul@example.com", "phone": "020 7946 0177", "address": "88 Quarry Park", "town": "Leeds",
+        "postcode": "LS4 2WN", "since": "14 Oct 2026", "orders": "2", "spent": "£44.90", "last": "15 Oct 2026", "last_id": "HL-20421",
+        "masked": "r•••@example.com", "outward": "LS4", "o1_id": "HL-20421", "o1_on": "15 Oct 2026", "o1_items": "2 × Strek", "o1_total": "£624.00",
+        "o1_state": "Payment held", "o2_id": "HL-20414", "o2_on": "14 Oct 2026", "o2_items": "1 × Bue shade", "o2_total": "£44.90",
+        "o2_state": "On its way", "o3_id": "", "o3_on": "", "o3_items": "", "o3_total": "", "o3_state": "", "o4_id": "", "o4_on": "", "o4_items": "",
+        "o4_total": "", "o4_state": ""
+      },
+      {
+        "name": "Beth Marlowe", "initials": "BM", "email": "beth@example.com", "phone": "020 7946 0183", "address": "2 Chapel Yard",
+        "town": "Norwich", "postcode": "NR2 1TQ", "since": "4 Oct 2026", "orders": "3", "spent": "£319.70", "last": "15 Oct 2026",
+        "last_id": "HL-20420", "masked": "b•••@example.com", "outward": "NR2", "o1_id": "HL-20420", "o1_on": "15 Oct 2026", "o1_items": "1 × Papir",
+        "o1_total": "£78.90", "o1_state": "To ship", "o2_id": "HL-20410", "o2_on": "14 Oct 2026", "o2_items": "1 × Vinge", "o2_total": "£104.90",
+        "o2_state": "Shipped", "o3_id": "HL-20252", "o3_on": "4 Oct 2026", "o3_items": "1 × Sopp", "o3_total": "£135.90",
+        "o3_state": "Returned, to check", "o4_id": "", "o4_on": "", "o4_items": "", "o4_total": "", "o4_state": ""
+      },
+      {
+        "name": "Yusuf Adeyemi", "initials": "YA", "email": "yusuf@example.com", "phone": "020 7946 0192", "address": "41 Cooper Street",
+        "town": "Cardiff", "postcode": "CF11 5JB", "since": "7 Oct 2026", "orders": "3", "spent": "£308.90", "last": "15 Oct 2026",
+        "last_id": "HL-20419", "masked": "y•••@example.com", "outward": "CF11", "o1_id": "HL-20419", "o1_on": "15 Oct 2026",
+        "o1_items": "1 × Sopp, 1 × E27 bulb", "o1_total": "£144.90", "o1_state": "To ship", "o2_id": "HL-20413", "o2_on": "14 Oct 2026",
+        "o2_items": "1 × Klokke", "o2_total": "£164.00", "o2_state": "Return asked for", "o3_id": "HL-20290", "o3_on": "7 Oct 2026",
+        "o3_items": "1 × Papir", "o3_total": "£78.90", "o3_state": "£78.90 refunded", "o4_id": "", "o4_on": "", "o4_items": "", "o4_total": "",
+        "o4_state": ""
+      },
+      {
+        "name": "Freya Costa", "initials": "FC", "email": "freya@example.com", "phone": "020 7946 0106", "address": "19 Ferry Terrace",
+        "town": "Glasgow", "postcode": "G3 8UL", "since": "2 Oct 2026", "orders": "4", "spent": "£647.90", "last": "15 Oct 2026",
+        "last_id": "HL-20422", "masked": "f•••@example.com", "outward": "G3", "o1_id": "HL-20422", "o1_on": "15 Oct 2026", "o1_items": "1 × Strek",
+        "o1_total": "£312.00", "o1_state": "To ship", "o2_id": "HL-20415", "o2_on": "14 Oct 2026", "o2_items": "1 × Bue", "o2_total": "£248.00",
+        "o2_state": "On its way", "o3_id": "HL-20409", "o3_on": "14 Oct 2026", "o3_items": "1 × Papir, 1 × E27 bulb", "o3_total": "£87.90",
+        "o3_state": "Shipped", "o4_id": "HL-20231", "o4_on": "2 Oct 2026", "o4_items": "1 × Sopp", "o4_total": "£135.90",
+        "o4_state": "£135.90 refunded"
+      }
+    ]
+  },
+  "team": [
+    { "name": "Noor Haddad", "email": "noor@example.com", "role": "Owner", "step": "Security key", "seen": "Here now" },
+    { "name": "Callum Reid", "email": "callum@example.com", "role": "Fulfilment", "step": "Authenticator app", "seen": "11:38 today" },
+    { "name": "Mei Tanaka", "email": "mei@example.com", "role": "Support", "step": "Authenticator app", "seen": "11:36 today" },
+    { "name": "Joe Eze", "email": "joe@example.com", "role": "Catalogue", "step": "Authenticator app", "seen": "11:38 today" },
+    { "name": "Sofia Lund", "email": "sofia@example.com", "role": "Auditor, read only", "step": "Security key", "seen": "13 Oct 2026" }
+  ],
+  "audit": {
+    "today": [
+      {
+        "at": "11:31", "who": "Mei Tanaka", "did": "Opened personal data", "on": "Ines Okafor",
+        "more": "Reason given: delivery question on HL-20418"
+      },
+      { "at": "10:47", "who": "Halden", "did": "Held a payment", "on": "HL-20421", "more": "£624.00. The card's bank did not match the address" },
+      { "at": "09:40", "who": "Joe Eze", "did": "Changed a product", "on": "Måne", "more": "Due date from 26 Oct to 2 Nov 2026" },
+      { "at": "08:55", "who": "Callum Reid", "did": "Recorded arrivals", "on": "R-1044, R-1045", "more": "2 returns at Leith" },
+      { "at": "08:50", "who": "Callum Reid", "did": "Shipped orders", "on": "HL-20414 to HL-20417", "more": "4 orders from Leith, 5 items" }
+    ],
+    "yesterday": [
+      { "at": "16:20", "who": "Callum Reid", "did": "Refunded a return", "on": "R-1043", "more": "HL-20290, £78.90 to Yusuf Adeyemi" },
+      { "at": "15:50", "who": "Callum Reid", "did": "Shipped orders", "on": "HL-20371, HL-20411 to HL-20413", "more": "4 orders from Leith, 7 items" },
+      { "at": "15:05", "who": "Noor Haddad", "did": "Changed a reorder point", "on": "Klokke", "more": "From 10 to 12" },
+      { "at": "10:12", "who": "Noor Haddad", "did": "Exported VAT figures", "on": "Jul to Sep 2026", "more": "CSV, 3 months" },
+      { "at": "08:50", "who": "Callum Reid", "did": "Shipped orders", "on": "HL-20409, HL-20410", "more": "2 orders from Leith, 3 items" }
+    ]
+  },
+  "sales": {
+    "by_product": [
+      { "name": "Bue", "sku": "HL-BUE-RED", "units": "12", "sales": "£2,976.00", "share": "21.3%" },
+      { "name": "Sopp", "sku": "HL-SOP-BLU", "units": "19", "sales": "£2,451.00", "share": "17.5%" },
+      { "name": "Arm", "sku": "HL-ARM-OCH", "units": "14", "sales": "£1,946.00", "share": "13.9%" },
+      { "name": "Klokke", "sku": "HL-KLO-GRN", "units": "8", "sales": "£1,312.00", "share": "9.4%" },
+      { "name": "Vinge", "sku": "HL-VIN-LIL", "units": "13", "sales": "£1,274.00", "share": "9.1%" },
+      { "name": "Strek", "sku": "HL-STR-PET", "units": "4", "sales": "£1,248.00", "share": "8.9%" },
+      { "name": "Papir", "sku": "HL-PAP-NAT", "units": "17", "sales": "£1,224.00", "share": "8.8%" },
+      { "name": "Måne", "sku": "HL-MAA-OPL", "units": "5", "sales": "£945.00", "share": "6.8%" },
+      { "name": "E27 bulb, 7 W", "sku": "HL-SP-E27", "units": "41", "sales": "£369.00", "share": "2.6%" },
+      { "name": "Bue shade", "sku": "HL-SP-BUE", "units": "6", "sales": "£228.00", "share": "1.6%" }
+    ],
+    "by_day": [
+      { "day": "Wed 14 Oct", "orders": "7", "sales": "£819.50", "refunds": "£78.90", "net": "£740.60" },
+      { "day": "Tue 13 Oct", "orders": "5", "sales": "£901.70", "refunds": "£0.00", "net": "£901.70" },
+      { "day": "Mon 12 Oct", "orders": "5", "sales": "£862.70", "refunds": "£98.00", "net": "£764.70" },
+      { "day": "Sun 11 Oct", "orders": "6", "sales": "£1,129.70", "refunds": "£0.00", "net": "£1,129.70" },
+      { "day": "Sat 10 Oct", "orders": "7", "sales": "£1,270.50", "refunds": "£0.00", "net": "£1,270.50" },
+      { "day": "Fri 9 Oct", "orders": "5", "sales": "£818.70", "refunds": "£135.90", "net": "£682.80" },
+      { "day": "Thu 8 Oct", "orders": "6", "sales": "£1,054.60", "refunds": "£0.00", "net": "£1,054.60" },
+      { "day": "Wed 7 Oct", "orders": "4", "sales": "£580.70", "refunds": "£0.00", "net": "£580.70" },
+      { "day": "Tue 6 Oct", "orders": "5", "sales": "£961.70", "refunds": "£0.00", "net": "£961.70" },
+      { "day": "Mon 5 Oct", "orders": "5", "sales": "£886.70", "refunds": "£0.00", "net": "£886.70" },
+      { "day": "Sun 4 Oct", "orders": "7", "sales": "£1,202.60", "refunds": "£0.00", "net": "£1,202.60" },
+      { "day": "Sat 3 Oct", "orders": "8", "sales": "£1,532.50", "refunds": "£0.00", "net": "£1,532.50" },
+      { "day": "Fri 2 Oct", "orders": "7", "sales": "£1,270.60", "refunds": "£0.00", "net": "£1,270.60" },
+      { "day": "Thu 1 Oct", "orders": "6", "sales": "£1,039.60", "refunds": "£0.00", "net": "£1,039.60" }
+    ]
+  }
+}
+</script>
+</body>
+</html>

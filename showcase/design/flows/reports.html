@@ -1,0 +1,127 @@
+<!-- Reports. The chart's bars and its table hold the same sums, and the week's payout in Settings adds up from them. -->
+<section data-proto-screen="sales" data-proto-title="Sales" data-proto-initial="ready">
+  <div data-proto-state="ready" class="page" data-testid="sales-ready">
+    <h1 data-proto-slot="title">Sales</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-ready">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-ready">VAT</a></nav>
+    <div class="tools"><div class="field"><label for="from-ready">From</label><input id="from-ready" class="input" type="text" value="1 Oct 2026" data-testid="from-ready"></div><div class="field"><label for="to-ready">To, that day included</label><input id="to-ready" class="input" type="text" value="14 Oct 2026" data-testid="to-ready"></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="reports:sales/counting" data-testid="range-ready">Show these days</button></div>
+    <div class="cols">
+      <section class="panel panel-pad" aria-labelledby="chart-ready">
+        <h2 id="chart-ready">£14,331.80 from 83 orders, 1 to 14 Oct 2026</h2>
+        <p class="muted">Saturday 3 Oct sold most, £1,532.50. The second week sold £617.00 less than the first, and Måne has been sold out since 6 Oct.</p>
+      <div class="chart" role="img" aria-label="Bar chart of sales a day from 1 to 14 Oct 2026. The most is £1,532.50 on Saturday 3 Oct, the least £580.70 on Wednesday 7 Oct. Every figure is in the table By day.">
+        <div class="chart-scale" aria-hidden="true"><span>£1,600</span><span>£1,200</span><span>£800</span><span>£400</span><span>£0</span></div>
+        <div class="chart-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 0H100M0 25H100M0 50H100M0 75H100M0 100H100" vector-effect="non-scaling-stroke"/><g class="bars"><rect x="1.07" y="35.03" width="5.00" height="64.97"><title>1 Oct: £1,039.60</title></rect><rect x="8.21" y="20.59" width="5.00" height="79.41"><title>2 Oct: £1,270.60</title></rect><rect class="weekend" x="15.36" y="4.22" width="5.00" height="95.78"><title>3 Oct: £1,532.50</title></rect><rect class="weekend" x="22.50" y="24.84" width="5.00" height="75.16"><title>4 Oct: £1,202.60</title></rect><rect x="29.64" y="44.58" width="5.00" height="55.42"><title>5 Oct: £886.70</title></rect><rect x="36.79" y="39.89" width="5.00" height="60.11"><title>6 Oct: £961.70</title></rect><rect x="43.93" y="63.71" width="5.00" height="36.29"><title>7 Oct: £580.70</title></rect><rect x="51.07" y="34.09" width="5.00" height="65.91"><title>8 Oct: £1,054.60</title></rect><rect x="58.21" y="48.83" width="5.00" height="51.17"><title>9 Oct: £818.70</title></rect><rect class="weekend" x="65.36" y="20.59" width="5.00" height="79.41"><title>10 Oct: £1,270.50</title></rect><rect class="weekend" x="72.50" y="29.39" width="5.00" height="70.61"><title>11 Oct: £1,129.70</title></rect><rect x="79.64" y="46.08" width="5.00" height="53.92"><title>12 Oct: £862.70</title></rect><rect x="86.79" y="43.64" width="5.00" height="56.36"><title>13 Oct: £901.70</title></rect><rect x="93.93" y="48.78" width="5.00" height="51.22"><title>14 Oct: £819.50</title></rect></g></svg></div>
+        <div class="chart-days days-14" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+      </div>
+      <p class="muted small"><span class="key-dot"></span> Monday to Friday &nbsp; <span class="key-dot key-dot-weekend"></span> Saturday and Sunday. Days of October 2026, in pounds, with VAT.</p>
+      </section>
+      <section class="panel panel-pad" aria-labelledby="sums-ready"><h2 id="sums-ready">The sums</h2>
+        <dl class="facts" data-proto-component="summary">
+          <div><dt>Orders</dt><dd>83</dd></div>
+          <div><dt>Sales, with delivery</dt><dd>£14,331.80</dd></div>
+          <div><dt>Refunds, 3</dt><dd>−£312.80</dd></div>
+          <div class="sum"><dt>Kept</dt><dd>£14,019.00</dd></div>
+          <div><dt>Of it VAT at 20%</dt><dd>£2,336.50</dd></div>
+          <div><dt>Without VAT</dt><dd>£11,682.50</dd></div>
+          <div><dt>An order, on average</dt><dd>£172.67</dd></div>
+          <div><dt>The 14 days before</dt><dd>£12,904.10</dd></div>
+        </dl></section>
+    </div>
+    <div class="cols cols-even">
+      <section class="panel" aria-labelledby="by-product"><div class="panel-head"><h2 id="by-product">By product</h2><span class="muted">Without delivery, £358.80</span></div>
+        <table class="data" data-proto-component="data-table"><caption class="sr">Sales by product, 1 to 14 Oct 2026, the most first</caption>
+          <thead><tr><th scope="col">Product</th><th scope="col" class="fig">Sold</th><th scope="col" class="fig">Share</th><th scope="col" class="end">Sales</th></tr></thead>
+          <tbody data-proto-list="sales.by_product"><template data-proto-item><tr><th scope="row" class="key" data-proto-field="name"></th><td class="fig half" data-label="Sold"><span data-proto-field="units"></span></td><td class="fig half" data-label="Share"><span data-proto-field="share"></span></td><td class="end" data-proto-field="sales"></td></tr></template></tbody>
+          <tfoot><tr><th scope="row" class="key">All products</th><td class="fig half" data-label="Sold">139</td><td class="fig half" data-label="Share">100%</td><td class="end">£13,973.00</td></tr></tfoot>
+        </table>
+      </section>
+      <section class="panel" aria-labelledby="by-day"><div class="panel-head"><h2 id="by-day">By day</h2><span class="muted">With delivery</span></div>
+        <table class="data" data-proto-component="data-table"><caption class="sr">Sales by day, 1 to 14 Oct 2026, the newest first</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col" class="fig">Orders</th><th scope="col" class="fig">Refunds</th><th scope="col" class="end">Sales</th></tr></thead>
+          <tbody data-proto-list="sales.by_day"><template data-proto-item><tr><th scope="row" class="key" data-proto-field="day"></th><td class="fig half" data-label="Orders"><span data-proto-field="orders"></span></td><td class="fig half" data-label="Refunds"><span data-proto-field="refunds"></span></td><td class="end" data-proto-field="sales"></td></tr></template></tbody>
+          <tfoot><tr><th scope="row" class="key">14 days</th><td class="fig half" data-label="Orders">83</td><td class="fig half" data-label="Refunds">£312.80</td><td class="end">£14,331.80</td></tr></tfoot>
+        </table>
+      </section>
+    </div>
+  </div>
+  <div data-proto-state="counting" class="page" data-testid="sales-counting">
+    <h1 data-proto-slot="title">Sales</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-counting">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-counting">VAT</a></nav>
+    <div class="tools"><div class="field"><label for="from-counting">From</label><input id="from-counting" class="input" type="text" value="1 Oct 2026" data-testid="from-counting"></div><div class="field"><label for="to-counting">To, that day included</label><input id="to-counting" class="input" type="text" value="15 Oct 2026" data-testid="to-counting"></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="reports:sales/ready" data-testid="range-counting">Show these days</button></div>
+    <div data-proto-use="c-notice-go" data-proto-arg-tone="info" data-proto-arg-icon="clock" data-proto-arg-role="status" data-proto-arg-title="15 Oct is still being counted" data-proto-arg-body="Its sales stand as of 11:40, and £624.00 is held and not in them. The day closes at midnight, and the tables by product and by day are ready by 02:00." data-proto-arg-go="reports:sales/ready" data-proto-arg-testid="counting-closed" data-proto-arg-action="Show closed days only"></div>
+    <div class="cols">
+      <section class="panel panel-pad" aria-labelledby="chart-counting">
+        <h2 id="chart-counting">£15,778.40 from 91 orders so far, 1 to 15 Oct 2026</h2>
+      <div class="chart" role="img" aria-label="Bar chart of sales a day from 1 to 15 Oct 2026. 15 Oct is not a whole day: £1,446.60 by 11:40.">
+        <div class="chart-scale" aria-hidden="true"><span>£1,600</span><span>£1,200</span><span>£800</span><span>£400</span><span>£0</span></div>
+        <div class="chart-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 0H100M0 25H100M0 50H100M0 75H100M0 100H100" vector-effect="non-scaling-stroke"/><g class="bars"><rect x="1.00" y="35.03" width="4.67" height="64.97"><title>1 Oct: £1,039.60</title></rect><rect x="7.67" y="20.59" width="4.67" height="79.41"><title>2 Oct: £1,270.60</title></rect><rect class="weekend" x="14.33" y="4.22" width="4.67" height="95.78"><title>3 Oct: £1,532.50</title></rect><rect class="weekend" x="21.00" y="24.84" width="4.67" height="75.16"><title>4 Oct: £1,202.60</title></rect><rect x="27.67" y="44.58" width="4.67" height="55.42"><title>5 Oct: £886.70</title></rect><rect x="34.33" y="39.89" width="4.67" height="60.11"><title>6 Oct: £961.70</title></rect><rect x="41.00" y="63.71" width="4.67" height="36.29"><title>7 Oct: £580.70</title></rect><rect x="47.67" y="34.09" width="4.67" height="65.91"><title>8 Oct: £1,054.60</title></rect><rect x="54.33" y="48.83" width="4.67" height="51.17"><title>9 Oct: £818.70</title></rect><rect class="weekend" x="61.00" y="20.59" width="4.67" height="79.41"><title>10 Oct: £1,270.50</title></rect><rect class="weekend" x="67.67" y="29.39" width="4.67" height="70.61"><title>11 Oct: £1,129.70</title></rect><rect x="74.33" y="46.08" width="4.67" height="53.92"><title>12 Oct: £862.70</title></rect><rect x="81.00" y="43.64" width="4.67" height="56.36"><title>13 Oct: £901.70</title></rect><rect x="87.67" y="48.78" width="4.67" height="51.22"><title>14 Oct: £819.50</title></rect><rect class="part" x="94.33" y="9.59" width="4.67" height="90.41"><title>15 Oct: £1,446.60</title></rect></g></svg></div>
+        <div class="chart-days days-15" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>
+      </div>
+      <p class="muted small"><span class="key-dot"></span> Monday to Friday &nbsp; <span class="key-dot key-dot-weekend"></span> Saturday and Sunday &nbsp; <span class="key-dot key-dot-part"></span> Not a whole day. Days of October 2026, in pounds, with VAT.</p>
+      </section>
+      <section class="panel panel-pad" aria-labelledby="sums-counting"><h2 id="sums-counting">The sums</h2>
+        <dl class="facts" data-proto-component="summary">
+          <div><dt>Orders</dt><dd>91</dd></div>
+          <div><dt>Sales, with delivery</dt><dd>£15,778.40</dd></div>
+          <div><dt>Refunds, 3</dt><dd>−£312.80</dd></div>
+          <div class="sum"><dt>Kept so far</dt><dd>£15,465.60</dd></div>
+          <div><dt>Of it VAT at 20%</dt><dd>£2,577.60</dd></div>
+          <div><dt>Without VAT</dt><dd>£12,888.00</dd></div>
+        </dl></section>
+    </div>
+  </div>
+  <div data-proto-state="no-sales" class="page" data-testid="sales-none">
+    <h1 data-proto-slot="title">Sales</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-none">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-none">VAT</a></nav>
+    <div class="tools"><div class="field"><label for="from-none">From</label><input id="from-none" class="input" type="text" value="18 Oct 2026" data-testid="from-none"></div><div class="field"><label for="to-none">To, that day included</label><input id="to-none" class="input" type="text" value="24 Oct 2026" data-testid="to-none"></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="reports:sales/ready" data-testid="range-none">Show these days</button></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="status" data-proto-arg-icon="chart" data-proto-arg-title="No sales from 18 to 24 Oct 2026" data-proto-arg-body="These days have not come yet. The last closed day is 14 Oct 2026." data-proto-arg-go="reports:sales/ready" data-proto-arg-testid="sales-closed" data-proto-arg-action="Show 1 to 14 Oct"></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="sales-loading" aria-busy="true">
+    <h1 data-proto-slot="title">Sales</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-loading">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-loading">VAT</a></nav>
+    <div class="cols"><div data-proto-use="c-loading" data-proto-arg-label="Loading sales, 1 to 14 Oct 2026"></div><div data-proto-use="c-loading" data-proto-arg-label="Loading the sums"></div></div>
+  </div>
+  <div data-proto-state="failed" class="page" data-testid="sales-failed">
+    <h1 data-proto-slot="title">Sales</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-failed">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-failed">VAT</a></nav>
+    <div data-proto-use="c-empty" data-proto-arg-role="alert" data-proto-arg-icon="alert" data-proto-arg-title="The report did not load" data-proto-arg-body="Adding up the days took longer than 30 seconds. No figure is lost. A shorter range loads faster." data-proto-arg-go="reports:sales/loading" data-proto-arg-testid="sales-again" data-proto-arg-action="Load the report again"></div>
+  </div>
+</section>
+
+<section data-proto-screen="vat" data-proto-title="VAT" data-proto-parent="sales" data-proto-initial="ready">
+  <div data-proto-state="ready" class="page" data-testid="vat-ready">
+    <h1 data-proto-slot="title">VAT</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-vat">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-vat">VAT</a></nav>
+    <div class="cols">
+      <div data-proto-use="c-vat-table" data-proto-arg-at="ready"></div>
+      <section class="panel panel-pad form" aria-labelledby="export-title">
+        <h2 id="export-title">Export for the accountant</h2>
+        <div class="field"><label for="quarter">Quarter</label><select id="quarter" class="input" data-testid="vat-quarter"><option>Jul to Sep 2026</option><option>Apr to Jun 2026</option><option>Jan to Mar 2026</option></select></div>
+        <fieldset class="field"><legend>File</legend>
+          <label class="option"><input type="radio" name="file" checked data-testid="vat-csv"><span><b>CSV</b><br><span class="muted">One row for each sale and refund</span></span></label>
+          <label class="option"><input type="radio" name="file" data-testid="vat-pdf"><span><b>PDF</b><br><span class="muted">The table on this page, to print</span></span></label>
+        </fieldset>
+        <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="reports:vat/preparing" data-testid="vat-go"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export Jul to Sep</button>
+        <p class="muted small">No customer’s name is in the file. The audit log records the export.</p>
+      </section>
+    </div>
+  </div>
+  <div data-proto-state="preparing" class="page" data-testid="vat-preparing" aria-busy="true">
+    <h1 data-proto-slot="title">VAT</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-preparing">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-preparing">VAT</a></nav>
+    <div data-proto-use="c-notice-go" data-proto-arg-tone="info" data-proto-arg-icon="clock" data-proto-arg-role="status" data-proto-arg-title="The file is being made: 312 of 467 rows" data-proto-arg-body="It takes about 1 minute. You can go on with other work, and the file waits here for 7 days." data-proto-arg-go="reports:vat/ready" data-proto-arg-testid="vat-stop" data-proto-arg-action="Stop"></div>
+    <div data-proto-use="c-vat-table" data-proto-arg-at="preparing"></div>
+  </div>
+  <div data-proto-state="exported" class="page" data-testid="vat-exported">
+    <h1 data-proto-slot="title">VAT</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-exported">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-exported">VAT</a></nav>
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="halden-vat-2026-jul-sep.csv is ready" data-proto-arg-body="467 rows, 58 KB. Its VAT adds up to £13,224.00, the same as the table. It is kept until 22 Oct 2026, and Noor Haddad’s export is in the audit log."></div>
+    <div data-proto-use="c-vat-table" data-proto-arg-at="exported"></div>
+  </div>
+  <div data-proto-state="export-failed" class="page" data-testid="vat-failed">
+    <h1 data-proto-slot="title">VAT</h1>
+    <nav class="views" aria-label="Reports"><a href="#main" data-proto-go="reports:sales" data-testid="tab-sales-vat-failed">Sales</a><a href="#main" data-proto-go="reports:vat" data-testid="tab-vat-vat-failed">VAT</a></nav>
+    <div data-proto-use="c-notice-go" data-proto-arg-tone="danger" data-proto-arg-icon="alert" data-proto-arg-role="alert" data-proto-arg-title="The file was not made" data-proto-arg-body="Row 288, a refund of 14 Aug 2026, does not match its order, so the VAT would be £3.00 too low. Halden’s support has the row. Do not send the figures before it is put right." data-proto-arg-go="reports:vat/preparing" data-proto-arg-testid="vat-again" data-proto-arg-action="Try the export again"></div>
+    <div data-proto-use="c-vat-table" data-proto-arg-at="failed"></div>
+  </div>
+</section>

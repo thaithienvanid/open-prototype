@@ -1,0 +1,324 @@
+<!-- From the cart to the confirmed order. A guest is the default: an account is never asked for. -->
+<section data-proto-screen="cart" data-proto-title="Cart" data-proto-parent="home" data-proto-initial="items">
+  <div data-proto-state="items" data-testid="cart-items">
+    <div data-proto-use="s-header" data-proto-arg-at="cart" data-proto-arg-count="3" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div class="page-head"><h1>Your cart</h1></div>
+      <div class="cart">
+        <ul class="cart-lines">
+          <li data-proto-use="s-cart-line" data-proto-arg-at="cart-bue" data-proto-arg-image="pictures.bue" data-proto-arg-name="Bue" data-proto-arg-what="Floor lamp, steel and enamel. In stock" data-proto-arg-quantity="1" data-proto-arg-price="£248.00" data-proto-arg-remove="checkout:cart/lamp-removed"></li>
+          <li data-proto-use="s-cart-line" data-proto-arg-at="cart-bulb" data-proto-arg-image="pictures.bulb" data-proto-arg-name="E27 bulb, 7 W" data-proto-arg-what="£9.00 each. In stock" data-proto-arg-quantity="2" data-proto-arg-price="£18.00" data-proto-arg-remove="checkout:cart/bulbs-removed"></li>
+        </ul>
+        <div data-proto-use="s-cart-end" data-proto-arg-at="cart" data-proto-arg-subtotal="£266.00" data-proto-arg-delivery="Free" data-proto-arg-total="£266.00" data-proto-arg-vat="£44.33" data-proto-arg-note="Delivery is free from £150."></div>
+      </div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="cart"></div>
+  </div>
+
+  <!-- The cart is older than the shop: it says what moved, and lets the person decide. -->
+  <div data-proto-state="changed" data-testid="cart-changed">
+    <div data-proto-use="s-header" data-proto-arg-at="changed" data-proto-arg-count="3" data-proto-arg-cart="checkout:cart/changed" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div class="page-head"><h1>Your cart</h1>
+        <div class="notice notice-warning" role="status" data-proto-component="notice" data-proto-variant="warning">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><p class="notice-title">Two things changed since 2 Oct 2026</p><ul class="stack-tight"><li>Måne sold out. We took it out of the total.</li><li>The E27 bulb went from £8 to £9.</li></ul></div>
+        </div>
+      </div>
+      <div class="cart">
+        <ul class="cart-lines">
+          <li data-proto-use="s-cart-line" data-proto-arg-at="changed-klokke" data-proto-arg-image="pictures.klokke" data-proto-arg-name="Klokke" data-proto-arg-what="Pendant, enamelled steel. 11 left" data-proto-arg-quantity="1" data-proto-arg-price="£164.00" data-proto-arg-remove="checkout:cart/lamp-removed"></li>
+          <li data-proto-use="s-cart-line" data-proto-arg-at="changed-bulb" data-proto-arg-image="pictures.bulb" data-proto-arg-name="E27 bulb, 7 W" data-proto-arg-what="£9.00 each, was £8.00. In stock" data-proto-arg-quantity="2" data-proto-arg-price="£18.00" data-proto-arg-remove="checkout:cart/bulbs-removed"></li>
+          <li class="cart-line cart-gone">
+            <div class="glow cart-picture"><img data-proto-image="pictures.maane" alt="" width="400" height="400"></div>
+            <div class="cart-words">
+              <h2 class="cart-name">Måne</h2>
+              <p class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>Sold out until 2 Nov 2026</p>
+              <div class="cart-tools"><a class="link" href="#top" data-proto-go="shop:product/sold-out" data-testid="changed-notify">Hear when it is back</a> <button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="checkout:cart/items" data-testid="changed-remove-maane">Remove<span class="sr-only"> Måne</span></button></div>
+            </div>
+            <p class="muted cart-price">Not in the total</p>
+          </li>
+        </ul>
+        <div data-proto-use="s-cart-end" data-proto-arg-at="changed" data-proto-arg-subtotal="£182.00" data-proto-arg-delivery="Free" data-proto-arg-total="£182.00" data-proto-arg-vat="£30.33" data-proto-arg-note="Delivery is free from £150."></div>
+      </div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="changed"></div>
+  </div>
+
+  <div data-proto-state="lamp-removed" data-testid="cart-lamp-removed">
+    <div data-proto-use="s-header" data-proto-arg-at="no-lamp" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/lamp-removed" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div class="page-head"><h1>Your cart</h1>
+        <div class="notice notice-info" role="status" data-proto-component="notice" data-proto-variant="info">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+          <div><p class="notice-title">The lamp is out of your cart</p><button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="checkout:cart/items" data-testid="no-lamp-undo">Put it back</button></div>
+        </div>
+      </div>
+      <div class="cart">
+        <ul class="cart-lines">
+          <li data-proto-use="s-cart-line" data-proto-arg-at="no-lamp-bulb" data-proto-arg-image="pictures.bulb" data-proto-arg-name="E27 bulb, 7 W" data-proto-arg-what="£9.00 each. In stock" data-proto-arg-quantity="2" data-proto-arg-price="£18.00" data-proto-arg-remove="checkout:cart/empty"></li>
+        </ul>
+        <div data-proto-use="s-cart-end" data-proto-arg-at="no-lamp" data-proto-arg-subtotal="£18.00" data-proto-arg-delivery="£6.90" data-proto-arg-total="£24.90" data-proto-arg-vat="£4.15" data-proto-arg-note="Collect in Leith or Bristol, and delivery is free."></div>
+      </div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="no-lamp"></div>
+  </div>
+
+  <div data-proto-state="bulbs-removed" data-testid="cart-bulbs-removed">
+    <div data-proto-use="s-header" data-proto-arg-at="no-bulbs" data-proto-arg-count="1" data-proto-arg-cart="checkout:cart/bulbs-removed" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div class="page-head"><h1>Your cart</h1>
+        <div class="notice notice-info" role="status" data-proto-component="notice" data-proto-variant="info">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+          <div><p class="notice-title">2 bulbs are out of your cart</p><p>Bue comes with one in the box.</p><button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="checkout:cart/items" data-testid="no-bulbs-undo">Put them back</button></div>
+        </div>
+      </div>
+      <div class="cart">
+        <ul class="cart-lines">
+          <li data-proto-use="s-cart-line" data-proto-arg-at="no-bulbs-bue" data-proto-arg-image="pictures.bue" data-proto-arg-name="Bue" data-proto-arg-what="Floor lamp, steel and enamel. In stock" data-proto-arg-quantity="1" data-proto-arg-price="£248.00" data-proto-arg-remove="checkout:cart/empty"></li>
+        </ul>
+        <div data-proto-use="s-cart-end" data-proto-arg-at="no-bulbs" data-proto-arg-subtotal="£248.00" data-proto-arg-delivery="Free" data-proto-arg-total="£248.00" data-proto-arg-vat="£41.33" data-proto-arg-note="Delivery is free from £150."></div>
+      </div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="no-bulbs"></div>
+  </div>
+
+  <div data-proto-state="empty" data-testid="cart-empty">
+    <div data-proto-use="s-header" data-proto-arg-at="empty" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div data-proto-use="s-problem" data-proto-arg-at="empty-cart" data-proto-arg-image="pictures.shade" data-proto-arg-title="Your cart is empty" data-proto-arg-body="What you add stays here for 60 days, on this phone or computer, with no account." data-proto-arg-action="See the lamps" data-proto-arg-go="shop:lamps/all" data-proto-arg-other="Find a spare part" data-proto-arg-other-go="shop:parts/bue"></div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="empty"></div>
+  </div>
+</section>
+
+<section data-proto-screen="details" data-proto-title="Checkout: details" data-proto-parent="cart" data-proto-initial="blank">
+  <div data-proto-use="s-checkout-header" data-proto-arg-at="details"></div>
+  <main data-proto-state="blank" data-testid="details-blank">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="blank"></div>
+      <div class="checkout-form">
+        <div class="page-head-tight"><h1>Where should it go?</h1><p>No account needed. Bought here before? <a class="link" href="#top" data-proto-go="account:sign-in/ready" data-testid="blank-sign-in">Sign in and skip this</a></p></div>
+        <div class="form">
+          <div data-proto-use="s-details-fields" data-proto-arg-at="blank" data-proto-arg-email="" data-proto-arg-name="" data-proto-arg-street="" data-proto-arg-town="" data-proto-arg-postcode=""></div>
+          <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:details/invalid" data-testid="blank-go">Choose delivery</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="invalid" data-testid="details-invalid">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="errors"></div>
+      <div class="checkout-form">
+        <div class="page-head-tight"><h1>Where should it go?</h1></div>
+        <div class="notice notice-danger" role="alert" data-proto-component="notice" data-proto-variant="danger">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><p class="notice-title">Two answers need another look</p>
+            <ul class="error-list"><li><a class="link" href="#errors-email" data-testid="errors-to-email">The email address is not whole</a></li><li><a class="link" href="#errors-postcode" data-testid="errors-to-postcode">The postcode is missing its last letter</a></li></ul></div>
+        </div>
+        <div class="form">
+          <fieldset class="form-group">
+            <legend>How we reach you</legend>
+            <div class="form-grid">
+              <div data-proto-use="s-field-error" data-proto-arg-id="errors-email" data-proto-arg-label="Email address" data-proto-arg-error="Write the whole address, such as ines@example.com" data-proto-arg-type="email" data-proto-arg-autocomplete="email" data-proto-arg-value="ines@example" data-proto-arg-class="wide"></div>
+              <div data-proto-use="s-field-hint" data-proto-arg-id="errors-phone" data-proto-arg-label="Phone (optional)" data-proto-arg-hint="For the courier, on the day" data-proto-arg-type="tel" data-proto-arg-autocomplete="tel" data-proto-arg-value="" data-proto-arg-class="wide"></div>
+            </div>
+          </fieldset>
+          <fieldset class="form-group">
+            <legend>The address</legend>
+            <div class="form-grid">
+              <div data-proto-use="s-field" data-proto-arg-id="errors-name" data-proto-arg-label="Full name" data-proto-arg-type="text" data-proto-arg-autocomplete="name" data-proto-arg-value="Ines Okafor" data-proto-arg-class="wide"></div>
+              <div data-proto-use="s-field" data-proto-arg-id="errors-street" data-proto-arg-label="House and street" data-proto-arg-type="text" data-proto-arg-autocomplete="street-address" data-proto-arg-value="14 Tobago Street" data-proto-arg-class="wide"></div>
+              <div data-proto-use="s-field" data-proto-arg-id="errors-town" data-proto-arg-label="Town or city" data-proto-arg-type="text" data-proto-arg-autocomplete="address-level2" data-proto-arg-value="Edinburgh" data-proto-arg-class=""></div>
+              <div data-proto-use="s-field-error" data-proto-arg-id="errors-postcode" data-proto-arg-label="Postcode" data-proto-arg-error="Write it in full, such as EH3 8AB" data-proto-arg-type="text" data-proto-arg-autocomplete="postal-code" data-proto-arg-value="EH3 8A" data-proto-arg-class=""></div>
+            </div>
+            <p class="hint">We send to addresses in the UK.</p>
+          </fieldset>
+          <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:delivery/ready" data-testid="errors-go">Choose delivery</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="filled" data-testid="details-filled">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="filled"></div>
+      <div class="checkout-form">
+        <div class="page-head-tight"><h1>Where should it go?</h1><p>Change what you need. We write to you about this order, and nothing else.</p></div>
+        <div class="form">
+          <div data-proto-use="s-details-fields" data-proto-arg-at="filled" data-proto-arg-email="ines@example.com" data-proto-arg-name="Ines Okafor" data-proto-arg-street="14 Tobago Street" data-proto-arg-town="Edinburgh" data-proto-arg-postcode="EH3 8AB"></div>
+          <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:delivery/ready" data-testid="filled-go">Choose delivery</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-checkout-footer" data-proto-arg-at="details"></div>
+</section>
+
+<section data-proto-screen="delivery" data-proto-title="Checkout: delivery" data-proto-parent="details" data-proto-initial="ready">
+  <div data-proto-use="s-checkout-header" data-proto-arg-at="delivery"></div>
+  <main data-proto-state="ready" data-testid="delivery-ready">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="delivery"></div>
+      <div class="checkout-form">
+        <h1>When should it come?</h1>
+        <div data-proto-use="s-sent-to" data-proto-arg-at="delivery"></div>
+        <div class="form">
+          <fieldset class="form-group">
+            <legend class="sr-only">Delivery</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="delivery-way" checked data-testid="delivery-standard"><span><b>Saturday 17 Oct</b><span class="muted">Between 8:00 and 18:00. Someone needs to be in.</span></span><span class="price">Free</span></label>
+              <label class="choice"><input type="radio" name="delivery-way" data-testid="delivery-day"><span><b>A day you choose</b><span class="muted">From Mon 19 Oct, in a 2-hour slot</span></span><span class="price">£12.50</span></label>
+              <label class="choice"><input type="radio" name="delivery-way" data-testid="delivery-leith"><span><b>Collect in Leith</b><span class="muted">22 Salamander Yard, 1.9 miles from you. Ready Fri 16 Oct from 10:00.</span></span><span class="price">Free</span></label>
+              <label class="choice"><input type="radio" name="delivery-way" data-testid="delivery-bristol"><span><b>Collect in Bristol</b><span class="muted">5 Cooper's Row. Ready Fri 16 Oct from 11:00.</span></span><span class="price">Free</span></label>
+            </div>
+          </fieldset>
+          <div data-proto-use="s-field-hint" data-proto-arg-id="delivery-note" data-proto-arg-label="Note for the courier (optional)" data-proto-arg-hint="Such as a floor, a buzzer, or a neighbour who is in" data-proto-arg-type="text" data-proto-arg-autocomplete="off" data-proto-arg-value="" data-proto-arg-class=""></div>
+          <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:payment/ready" data-testid="delivery-go">Go to payment</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="no-dates" data-testid="delivery-no-dates">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="no-dates"></div>
+      <div class="checkout-form">
+        <h1>When should it come?</h1>
+        <div data-proto-use="s-sent-to" data-proto-arg-at="no-dates"></div>
+        <div class="notice notice-warning" role="alert" data-proto-component="notice" data-proto-variant="warning">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><p class="notice-title">The courier's calendar is not answering</p><p>We cannot promise a day just now. Standard delivery still takes 2 working days, and we email you the day once we know it.</p><button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="checkout:delivery/ready" data-testid="no-dates-retry">Ask the courier again</button></div>
+        </div>
+        <div class="form">
+          <fieldset class="form-group">
+            <legend class="sr-only">Delivery</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="no-dates-way" checked data-testid="no-dates-standard"><span><b>Standard</b><span class="muted">About 2 working days. We email you the day.</span></span><span class="price">Free</span></label>
+              <label class="choice"><input type="radio" name="no-dates-way" data-testid="no-dates-leith"><span><b>Collect in Leith</b><span class="muted">22 Salamander Yard. Ready Fri 16 Oct from 10:00.</span></span><span class="price">Free</span></label>
+              <label class="choice"><input type="radio" name="no-dates-way" data-testid="no-dates-bristol"><span><b>Collect in Bristol</b><span class="muted">5 Cooper's Row. Ready Fri 16 Oct from 11:00.</span></span><span class="price">Free</span></label>
+            </div>
+          </fieldset>
+          <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:payment/ready" data-testid="no-dates-go">Go to payment</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-checkout-footer" data-proto-arg-at="delivery"></div>
+</section>
+
+<section data-proto-screen="payment" data-proto-title="Checkout: payment" data-proto-parent="delivery" data-proto-initial="ready">
+  <div data-proto-use="s-checkout-header" data-proto-arg-at="payment"></div>
+  <main data-proto-state="ready" data-testid="payment-ready">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="pay"></div>
+      <div class="checkout-form">
+        <h1>How will you pay?</h1>
+        <div data-proto-use="s-sent-to" data-proto-arg-at="pay"></div>
+        <div class="form">
+          <fieldset class="form-group">
+            <legend class="sr-only">Way to pay</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="pay-way" checked data-testid="pay-card"><span><b>Card</b><span class="muted">Credit or debit</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg></label>
+              <div data-proto-use="s-card-fields" data-proto-arg-at="pay" data-proto-arg-number="" data-proto-arg-expiry="" data-proto-arg-name=""></div>
+              <label class="choice"><input type="radio" name="pay-way" data-testid="pay-bank"><span><b>From your bank's app</b><span class="muted">You approve it there. No card number needed.</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg></label>
+            </div>
+          </fieldset>
+          <div data-proto-use="s-pay-button" data-proto-arg-at="pay" data-proto-arg-go="checkout:payment/bank-approval"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="paying" data-testid="payment-paying" aria-busy="true">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="paying"></div>
+      <div class="waiting">
+        <h1>Paying £266.00</h1>
+        <div class="bank-card" role="status">
+          <p class="status status-progress" data-proto-component="status" data-proto-variant="progress"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>Waiting for your bank</p>
+          <p>This takes about 10 seconds. If this page closes, look at your email before you pay again: a paid order is always confirmed there.</p>
+        </div>
+        <p class="muted">Card ending 4242, to Halden Lamps Ltd</p>
+        <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" disabled data-testid="paying-wait">Paying £266.00</button></div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="declined" data-testid="payment-declined">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="declined"></div>
+      <div class="checkout-form">
+        <h1>How will you pay?</h1>
+        <div class="notice notice-danger" role="alert" data-proto-component="notice" data-proto-variant="danger">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><p class="notice-title">Your bank declined the card ending 4242</p><p>No money was taken, and your cart is safe. Banks do not tell us why. Check the date and the code, use another card, or call the number on the back.</p></div>
+        </div>
+        <div class="form">
+          <fieldset class="form-group">
+            <legend class="sr-only">Way to pay</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="declined-way" checked data-testid="declined-card"><span><b>Card</b><span class="muted">Credit or debit</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg></label>
+              <div data-proto-use="s-card-fields" data-proto-arg-at="declined" data-proto-arg-number="4242 4242 4242 4242" data-proto-arg-expiry="08/29" data-proto-arg-name="Ines Okafor"></div>
+              <label class="choice"><input type="radio" name="declined-way" data-testid="declined-bank"><span><b>From your bank's app</b><span class="muted">You approve it there. No card number needed.</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg></label>
+            </div>
+          </fieldset>
+          <div data-proto-use="s-pay-button" data-proto-arg-at="declined" data-proto-arg-go="checkout:payment/paying"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="bank-approval" data-testid="payment-bank-approval">
+    <div class="wrap checkout">
+      <div data-proto-use="s-order-summary" data-proto-arg-at="approval"></div>
+      <div class="waiting">
+        <h1>Approve it with your bank</h1>
+        <div class="bank-card">
+          <p role="status"><b>Waiting for you.</b> Your bank sent a message to the phone it knows, about the card ending 4242.</p>
+          <dl class="facts">
+            <div><dt>To</dt><dd data-proto-text="shop.company"></dd></div>
+            <div><dt>Amount</dt><dd>£266.00</dd></div>
+            <div><dt>Asked at</dt><dd>15 Oct 2026, 09:11</dd></div>
+          </dl>
+          <p>If the message names another shop or another amount, refuse it.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:confirmed/placed" data-testid="approval-done">I have approved it</button>
+          <button type="button" class="btn btn-secondary btn-large" data-proto-component="button" data-proto-variant="secondary" data-proto-go="checkout:payment/declined" data-testid="approval-refused">I refused it</button>
+          <a class="link" href="#top" data-proto-go="checkout:payment/ready" data-testid="approval-other">Pay another way</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-checkout-footer" data-proto-arg-at="payment"></div>
+</section>
+
+<section data-proto-screen="confirmed" data-proto-title="Order confirmed" data-proto-parent="home">
+  <div data-proto-use="s-header" data-proto-arg-at="confirmed" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+  <main data-proto-state="placed" data-testid="confirmed-placed">
+    <div class="wrap done">
+      <div class="stack-loose">
+        <div class="page-head-tight"><h1 class="display">Thank you, Ines</h1><p class="lead">Your order is paid. Bue leaves Leith today and reaches you on Saturday 17 Oct 2026.</p></div>
+        <dl class="facts">
+          <div><dt>Order</dt><dd>HL-20418, 15 Oct 2026, 09:12</dd></div>
+          <div><dt>Going to</dt><dd><span data-proto-text="ines.name"></span>, <span data-proto-text="ines.address"></span></dd></div>
+          <div><dt>Receipt</dt><dd>Sent to <span data-proto-text="ines.email"></span></dd></div>
+          <div><dt>Paid with</dt><dd>Card ending 4242</dd></div>
+        </dl>
+        <section class="stack-tight" aria-labelledby="confirmed-next">
+          <h2 id="confirmed-next">Until it arrives</h2>
+          <p>You can change the address or cancel until we hand it to the courier, about 16:00 today. To open this order later, sign in with your email and the code we send. There is no password.</p>
+        </section>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:order/being-packed" data-testid="confirmed-open-order">Follow the order</button>
+          <a class="link" href="#top" data-proto-go="home/ready" data-testid="confirmed-home">Back to the shop</a>
+        </div>
+      </div>
+      <div class="cart-end">
+        <h2>What you bought</h2>
+        <ul class="mini-lines">
+          <li data-proto-use="s-order-line" data-proto-arg-image="pictures.bue" data-proto-arg-name="1 × Bue" data-proto-arg-what="Floor lamp" data-proto-arg-price="£248.00"></li>
+          <li data-proto-use="s-order-line" data-proto-arg-image="pictures.bulb" data-proto-arg-name="2 × E27 bulb, 7 W" data-proto-arg-what="£9.00 each" data-proto-arg-price="£18.00"></li>
+        </ul>
+        <div data-proto-use="s-sums" data-proto-arg-subtotal="£266.00" data-proto-arg-delivery-label="Delivery" data-proto-arg-delivery="Free" data-proto-arg-total="£266.00" data-proto-arg-vat="£44.33"></div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="confirmed"></div>
+</section>

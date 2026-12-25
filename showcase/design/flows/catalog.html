@@ -1,0 +1,154 @@
+<!-- Products and stock. The product form fills a name and a price into one-line textareas: a prototype fills an element's text, not an input's value. The product uses inputs. -->
+<section data-proto-screen="products" data-proto-title="Products" data-proto-initial="all">
+  <div data-proto-state="all" class="page" data-testid="products-all">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Products</h1><p>8 lamps and 2 spare parts</p></div></div>
+    <div class="tools"><div class="field"><label for="find-products">Find a product by its name or code</label><input id="find-products" class="input" type="search" autocomplete="off" data-testid="find-products"></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock" data-testid="products-low">Low or sold out, 2</button></div>
+    <div data-proto-use="c-product-list"></div>
+  </div>
+  <div data-proto-state="none-match" class="page" data-testid="products-none">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Products</h1><p>8 lamps and 2 spare parts</p></div></div>
+    <div class="tools"><div class="field"><label for="find-none">Find a product by its name or code</label><input id="find-none" class="input" type="search" value="HL-SOP-RED" autocomplete="off" data-testid="find-none"></div></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="status" data-proto-arg-icon="lamp" data-proto-arg-title="No product has that code" data-proto-arg-body="Sopp is sold in one colour, blue, with the code HL-SOP-BLU." data-proto-arg-go="catalog:products/all" data-proto-arg-testid="products-clear" data-proto-arg-action="Show all 10 products"></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="products-loading" aria-busy="true">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Products</h1><p>8 lamps and 2 spare parts</p></div></div>
+    <div data-proto-use="c-loading" data-proto-arg-label="Loading the products"></div>
+  </div>
+  <div data-proto-state="failed" class="page" data-testid="products-failed">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Products</h1><p>8 lamps and 2 spare parts</p></div></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="alert" data-proto-arg-icon="alert" data-proto-arg-title="The products did not load" data-proto-arg-body="The console could not reach the catalogue at 11:40. The shop still shows every lamp at its last price." data-proto-arg-go="catalog:products/loading" data-proto-arg-testid="products-again" data-proto-arg-action="Load the products again"></div>
+  </div>
+</section>
+
+<section data-proto-screen="product" data-proto-title="Product" data-proto-parent="products" data-proto-initial="editing" data-proto-source="catalog.items">
+  <div data-proto-state="editing" class="page" data-testid="product-editing">
+    <div data-proto-use="c-product-head" data-proto-arg-at="editing"></div>
+    <div data-proto-use="c-product-form" data-proto-arg-at="editing" data-proto-arg-price="price_typed" data-proto-arg-vat="price_vat"></div>
+    <div class="selection save-bar"><p class="muted">Nothing has changed yet.</p><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:product/unsaved" data-testid="save-editing" aria-disabled="true">Save</button></div>
+  </div>
+  <div data-proto-state="faulty" class="page" data-testid="product-faulty">
+    <div data-proto-use="c-product-head" data-proto-arg-at="faulty"></div>
+    <div class="notice notice-danger" role="alert" data-proto-component="notice" data-proto-variant="danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><h2>Not saved: 2 fields need a change</h2><ul><li><a href="#name-faulty" data-testid="to-name">Name</a>: enter a name.</li><li><a href="#price-faulty" data-testid="to-price">Price</a>: write it in figures.</li></ul></div>
+    <div data-proto-use="c-product-form-faulty" data-proto-arg-at="faulty"></div>
+    <div class="selection save-bar"><p><b>2 changes are not saved</b></p><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:product/editing" data-testid="drop-faulty">Drop the changes</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:product/saved" data-testid="save-faulty">Save</button></div></div>
+  </div>
+  <div data-proto-state="unsaved" class="page" data-testid="product-unsaved">
+    <div data-proto-use="c-product-head" data-proto-arg-at="unsaved"></div>
+    <div data-proto-use="c-product-form" data-proto-arg-at="unsaved" data-proto-arg-price="price_new" data-proto-arg-vat="price_new_vat"></div>
+    <div class="selection save-bar"><p><b>1 change is not saved:</b> the price, from <span data-proto-field="price"></span> to <span data-proto-field="price_new_shown"></span>.</p><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:product/dropping" data-testid="drop-unsaved">Drop the change</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:product/saved" data-testid="save-unsaved">Save</button></div></div>
+  </div>
+  <div data-proto-state="dropping" data-testid="product-leaving">
+    <div class="page" inert><div data-proto-use="c-product-head" data-proto-arg-at="behind-leave"></div><div data-proto-use="c-product-form" data-proto-arg-at="behind-leave" data-proto-arg-price="price_new" data-proto-arg-vat="price_new_vat"></div></div>
+    <div class="over"><h1 class="sr">Product</h1><dialog open aria-labelledby="leave-title"><div class="form">
+      <h2 id="leave-title">Drop the change to <span data-proto-field="name"></span>?</h2>
+      <p>The price goes back from <span data-proto-field="price_new_shown"></span> to <span data-proto-field="price"></span>. The shop never showed the new one.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:product/unsaved" data-testid="leave-no">Go on editing</button><button type="button" class="btn btn-danger" data-proto-component="button" data-proto-variant="danger" data-proto-go="catalog:products" data-testid="leave-go">Drop the change</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="saved" class="page is-saved" data-testid="product-saved">
+    <div data-proto-use="c-product-head" data-proto-arg-at="saved"></div>
+    <div class="notice notice-success" role="status" data-proto-component="notice" data-proto-variant="success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><b>Saved at 11:42. The shop now sells <span data-proto-field="name"></span> for <span data-proto-field="price_new_shown"></span>.</b></p><p>An order placed before keeps <span data-proto-field="price"></span>. A cart that holds it shows the new price, and says that it changed.</p></div>
+    <div data-proto-use="c-product-form" data-proto-arg-at="saved" data-proto-arg-price="price_new" data-proto-arg-vat="price_new_vat"></div>
+  </div>
+  <div data-proto-state="not-saved" class="page" data-testid="product-not-saved">
+    <div data-proto-use="c-product-head" data-proto-arg-at="not-saved"></div>
+    <div class="notice notice-danger" role="alert" data-proto-component="notice" data-proto-variant="danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><b>The change did not save</b></p><p>The connection dropped at 11:42. The new price is kept in this page, and the shop still sells it for <span data-proto-field="price"></span>.</p></div>
+    <div data-proto-use="c-product-form" data-proto-arg-at="not-saved" data-proto-arg-price="price_new" data-proto-arg-vat="price_new_vat"></div>
+    <div class="selection save-bar"><p><b>1 change is not saved:</b> the price, from <span data-proto-field="price"></span> to <span data-proto-field="price_new_shown"></span>.</p><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:product/saved" data-testid="save-again">Save again</button></div>
+  </div>
+  <div data-proto-state="changed-by-another" class="page" data-testid="product-conflict">
+    <div data-proto-use="c-product-head" data-proto-arg-at="conflict"></div>
+    <div class="notice notice-warning" role="alert" data-proto-component="notice" data-proto-variant="warning"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><b>Joe Eze saved this product at 11:38, while you had it open</b></p><p>You both changed the price. Nothing of yours is lost: choose the one to keep.</p></div>
+    <section class="panel panel-pad" aria-labelledby="choose-title">
+      <h2 id="choose-title">Which price is right?</h2>
+      <fieldset><legend class="sr">The price to keep</legend>
+        <div class="compare">
+          <div><label class="option"><input type="radio" name="keep" checked data-testid="keep-his"><span><b>Joe’s, in the shop now</b><br><span class="big" data-proto-field="price_other"></span></span></label><p class="muted">Saved by Joe Eze on 15 Oct 2026, 11:38</p></div>
+          <div><label class="option"><input type="radio" name="keep" data-testid="keep-mine"><span><b>Yours, not saved</b><br><span class="big" data-proto-field="price_new_shown"></span></span></label><p class="muted">Before you both, it was <span data-proto-field="price"></span></p></div>
+        </div>
+      </fieldset>
+      <p class="muted">The name, the description, and the parcel are the same in both.</p>
+      <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:product/saved" data-testid="keep-go">Keep this price</button><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:product/unsaved" data-testid="keep-back">Go back to editing</button></div>
+    </section>
+  </div>
+</section>
+
+<section data-proto-screen="stock" data-proto-title="Stock" data-proto-initial="by-place">
+  <div data-proto-state="by-place" class="page" data-testid="stock-by-place">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Stock</h1><p>Leith warehouse and Bristol studio, 15 Oct 2026, 11:40. A count goes down when a parcel is scanned out.</p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock/reorder-point" data-testid="point-ready">Change a reorder point</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move" data-testid="move-ready">Move stock</button></div></div>
+    <div data-proto-use="c-stock-table" data-proto-arg-at="ready"></div>
+  </div>
+  <div data-proto-state="move" data-testid="stock-move">
+    <div class="page" inert>
+      <div class="head"><div class="tight"><h1>Stock</h1><p>Leith warehouse and Bristol studio, 15 Oct 2026, 11:40. A count goes down when a parcel is scanned out.</p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock/reorder-point" data-testid="point-behind-move">Change a reorder point</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move" data-testid="move-behind-move">Move stock</button></div></div>
+      <div data-proto-use="c-stock-table" data-proto-arg-at="behind-move"></div>
+    </div>
+    <div class="over"><h1 class="sr">Stock</h1><dialog open aria-labelledby="move-title-move"><div class="form">
+      <h2 id="move-title-move">Move stock between places</h2>
+      <div class="field"><label for="what-move">Product</label><select id="what-move" class="input" data-testid="what-move"><option>Bue shade, HL-SP-BUE</option></select></div>
+      <div class="pair">
+        <div class="field"><label for="from-move">From</label><select id="from-move" class="input" data-testid="from-move"><option>Leith, 27</option><option>Bristol, 0</option></select></div>
+        <div class="field"><label for="to-move">To</label><select id="to-move" class="input" data-testid="to-move"><option>Bristol, 0</option><option>Leith, 27</option></select></div>
+      </div>
+      <div class="field"><label for="count-move">How many</label><input id="count-move" class="input num" type="text" inputmode="numeric" value="5" aria-describedby="count-hint" data-testid="count-move"><p id="count-hint" class="hint">Leith has 27, and 1 of them is promised to an order.</p></div>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock" data-testid="move-no-move">Leave it where it is</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move-asked" data-testid="move-go-move">Ask Leith to send 5</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="move-too-many" data-testid="stock-move-many">
+    <div class="page" inert>
+      <div class="head"><div class="tight"><h1>Stock</h1><p>Leith warehouse and Bristol studio, 15 Oct 2026, 11:40. A count goes down when a parcel is scanned out.</p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock/reorder-point" data-testid="point-behind-many">Change a reorder point</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move" data-testid="move-behind-many">Move stock</button></div></div>
+      <div data-proto-use="c-stock-table" data-proto-arg-at="behind-many"></div>
+    </div>
+    <div class="over"><h1 class="sr">Stock</h1><dialog open aria-labelledby="move-title-many"><div class="form">
+      <h2 id="move-title-many">Move stock between places</h2>
+      <div class="field"><label for="what-many">Product</label><select id="what-many" class="input" data-testid="what-many"><option>Bue shade, HL-SP-BUE</option></select></div>
+      <div class="pair">
+        <div class="field"><label for="from-many">From</label><select id="from-many" class="input" data-testid="from-many"><option>Leith, 27</option><option>Bristol, 0</option></select></div>
+        <div class="field"><label for="to-many">To</label><select id="to-many" class="input" data-testid="to-many"><option>Bristol, 0</option><option>Leith, 27</option></select></div>
+      </div>
+      <div class="field"><label for="count-many">How many</label><input id="count-many" class="input num" type="text" inputmode="numeric" value="40" aria-invalid="true" aria-describedby="count-fault" data-testid="count-many"><p id="count-fault" class="fault"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Leith has 27, and 1 of them is promised to <span class="id">HL-20423</span>. Move 26 or fewer.</span></p></div>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock" data-testid="move-no-many">Leave it where it is</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move-too-many" data-testid="move-go-many">Ask Leith to send them</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="move-asked" class="page" data-testid="stock-moved">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Stock</h1><p>Leith warehouse and Bristol studio, 15 Oct 2026, 11:40. A count goes down when a parcel is scanned out.</p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock/reorder-point" data-testid="point-moved">Change a reorder point</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move" data-testid="move-moved">Move stock</button></div></div>
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="move" data-proto-arg-role="status" data-proto-arg-title="Leith is asked to send 5 Bue shade to Bristol" data-proto-arg-body="Callum Reid has the job. Both counts change when he scans the shades out of S4, so Leith still shows 27."></div>
+    <div data-proto-use="c-stock-table" data-proto-arg-at="moved"></div>
+  </div>
+  <div data-proto-state="reorder-point" data-testid="stock-point">
+    <div class="page" inert>
+      <div class="head"><div class="tight"><h1>Stock</h1><p>Leith warehouse and Bristol studio, 15 Oct 2026, 11:40. A count goes down when a parcel is scanned out.</p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock/reorder-point" data-testid="point-behind-point">Change a reorder point</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move" data-testid="move-behind-point">Move stock</button></div></div>
+      <div data-proto-use="c-stock-table" data-proto-arg-at="behind-point"></div>
+    </div>
+    <div class="over"><h1 class="sr">Stock</h1><dialog open aria-labelledby="point-title"><div class="form">
+      <h2 id="point-title">Reorder point of Klokke</h2>
+      <p>11 are left, and 8 sold from 1 to 14 Oct. A new delivery takes 14 days, so 12 is enough for 3 weeks.</p>
+      <div class="field"><label for="point">Say it is low when this many are left</label><input id="point" class="input num" type="text" inputmode="numeric" value="15" aria-describedby="point-hint" data-testid="point-field"><p id="point-hint" class="hint">Now 12. Noor Haddad set it on 14 Oct 2026.</p></div>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock" data-testid="point-no">Keep 12</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/point-set" data-testid="point-go">Set it to 15</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="point-set" class="page" data-testid="stock-point-set">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Stock</h1></div></div>
+    <section class="panel panel-pad" role="status">
+      <h2>Klokke is now low from 15 left</h2>
+      <p class="measure">11 are left, so it is still low. Today shows it to you and to Callum Reid until more are ordered.</p>
+      <dl class="facts measure"><div><dt>Reorder point</dt><dd>15, before 12</dd></div><div><dt>Changed by</dt><dd>Noor Haddad, 15 Oct 2026, 11:46</dd></div></dl>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock" data-testid="point-back">Back to all stock</button></div>
+    </section>
+  </div>
+  <div data-proto-state="part-old" class="page" data-testid="stock-part-old">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Stock</h1><p>Leith warehouse and Bristol studio, 15 Oct 2026, 11:40. A count goes down when a parcel is scanned out.</p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="catalog:stock/reorder-point" data-testid="point-old">Change a reorder point</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="catalog:stock/move" data-testid="move-old">Move stock</button></div></div>
+    <div data-proto-use="c-notice-go" data-proto-arg-tone="warning" data-proto-arg-icon="clock" data-proto-arg-role="status" data-proto-arg-title="Bristol’s counts are from 09:02" data-proto-arg-body="The Bristol studio has not answered since. Leith is up to date. Move nothing out of Bristol until it answers." data-proto-arg-go="catalog:stock/loading" data-proto-arg-testid="old-again" data-proto-arg-action="Ask Bristol again"></div>
+    <div data-proto-use="c-stock-table" data-proto-arg-at="old"></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="stock-loading" aria-busy="true">
+    <h1 data-proto-slot="title">Stock</h1>
+    <div data-proto-use="c-loading" data-proto-arg-label="Loading stock in both places"></div>
+  </div>
+</section>

@@ -1,0 +1,373 @@
+<!-- Orders and returns. A row opens its own order: the screen names the list its fields come from. -->
+<section data-proto-screen="list" data-proto-title="Orders" data-proto-initial="to-ship">
+  <div data-proto-state="to-ship" class="page" data-testid="orders-to-ship">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="ship" data-proto-arg-ship="true" data-proto-arg-held="false" data-proto-arg-all="false"></div>
+    <div data-proto-use="c-order-tools" data-proto-arg-at="ship"></div>
+    <div class="panel counted">
+      <table class="data with-check" data-proto-component="data-table">
+        <caption class="sr">Orders to ship, the one that has waited longest first</caption>
+        <thead><tr><td class="check"><label class="pick"><input type="checkbox" data-proto-go="orders:list/selected" data-testid="tick-all-ship"><span class="pick-all">Select all 6</span></label></td><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">To</th><th scope="col">Placed</th><th scope="col" class="end">Total</th><th scope="col">Status</th></tr></thead>
+        <tbody data-proto-list="orders.to_ship"><template data-proto-item><tr data-proto-use="c-order-row-tick" data-proto-arg-at="ship" data-proto-arg-go="orders:order" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></tr></template></tbody>
+      </table>
+      <div class="selection"><p><b class="ticked"></b> <b>selected</b></p><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list/selected" data-testid="more-ship">Select all 6</button></div>
+    </div>
+  </div>
+  <div data-proto-state="selected" class="page" data-testid="orders-selected">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="selected" data-proto-arg-ship="true" data-proto-arg-held="false" data-proto-arg-all="false"></div>
+    <div class="panel counted">
+      <table class="data with-check" data-proto-component="data-table">
+        <caption class="sr">Orders to ship, the one that has waited longest first</caption>
+        <thead><tr><td class="check"><label class="pick"><input type="checkbox" checked data-proto-go="orders:list/to-ship" data-testid="tick-all-selected"><span class="pick-all">Select all 6</span></label></td><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">To</th><th scope="col">Placed</th><th scope="col" class="end">Total</th><th scope="col">Status</th></tr></thead>
+        <tbody data-proto-list="orders.to_ship"><template data-proto-item><tr data-proto-use="c-order-row-ticked" data-proto-arg-at="selected" data-proto-arg-go="orders:order" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></tr></template></tbody>
+      </table>
+      <div class="selection"><p><b>All 6 orders selected</b>, £1,104.70. One parcel each.</p><div class="actions"><button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="orders:list/to-ship" data-testid="clear-selected">Clear</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:list/part-labelled" data-testid="print-selected">Print 6 labels</button></div></div>
+    </div>
+  </div>
+  <div data-proto-state="part-labelled" class="page" data-testid="orders-part-labelled">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="part" data-proto-arg-ship="true" data-proto-arg-held="false" data-proto-arg-all="false"></div>
+    <div class="notice notice-warning" role="alert" data-proto-component="notice" data-proto-variant="warning">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <h2>5 of 6 labels are ready</h2>
+      <p><span class="id">HL-20422</span> has no label: a Strek is 120 cm long, and the courier needs its length. The other 5 orders are ready to pack, and each stays here until its parcel is scanned.</p>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list/to-ship" data-testid="part-print">Print 5 labels</button></div>
+    </div>
+    <div class="panel counted">
+      <table class="data with-check" data-proto-component="data-table">
+        <caption class="sr">Orders to ship, the one that has waited longest first</caption>
+        <thead><tr><td class="check"><label class="pick"><input type="checkbox" data-proto-go="orders:list/selected" data-testid="tick-all-part"><span class="pick-all">Select all 6</span></label></td><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">To</th><th scope="col">Placed</th><th scope="col" class="end">Total</th><th scope="col">Status</th></tr></thead>
+        <tbody data-proto-list="orders.to_ship"><template data-proto-item><tr data-proto-use="c-order-row-tick" data-proto-arg-at="part" data-proto-arg-go="orders:order" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></tr></template></tbody>
+      </table>
+      <div class="selection"><p><b class="ticked"></b> <b>selected</b></p><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list/selected" data-testid="more-part">Select all 6</button></div>
+    </div>
+  </div>
+  <div data-proto-state="held" class="page" data-testid="orders-held">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="held" data-proto-arg-ship="false" data-proto-arg-held="true" data-proto-arg-all="false"></div>
+    <div class="panel">
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">Orders whose payment is held</caption>
+        <thead data-proto-use="c-order-head"></thead>
+        <tbody data-proto-list="orders.held"><template data-proto-item><tr data-proto-use="c-order-row" data-proto-arg-at="held" data-proto-arg-go="orders:held" data-proto-arg-tone="warning" data-proto-arg-icon="alert" data-proto-arg-word="Payment held"></tr></template></tbody>
+      </table>
+    </div>
+    <p class="muted measure">Halden holds a payment when the card’s bank and the order do not agree. Nothing ships until an owner accepts it.</p>
+  </div>
+  <div data-proto-state="all" class="page" data-testid="orders-all">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="all" data-proto-arg-ship="false" data-proto-arg-held="false" data-proto-arg-all="true"></div>
+    <div data-proto-use="c-order-tools" data-proto-arg-at="all"></div>
+    <div class="panel">
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">All orders since 14 Oct 2026, by where they stand</caption>
+        <thead data-proto-use="c-order-head"></thead>
+        <tbody><tr class="group"><th scope="rowgroup" colspan="7">Payment held, 1 order, £624.00</th></tr></tbody>
+        <tbody data-proto-list="orders.held"><template data-proto-item><tr data-proto-use="c-order-row" data-proto-arg-at="all-held" data-proto-arg-go="orders:held" data-proto-arg-tone="warning" data-proto-arg-icon="alert" data-proto-arg-word="Payment held"></tr></template></tbody>
+        <tbody><tr class="group"><th scope="rowgroup" colspan="7">To ship, 6 orders, £1,104.70</th></tr></tbody>
+        <tbody data-proto-list="orders.to_ship"><template data-proto-item><tr data-proto-use="c-order-row" data-proto-arg-at="all-ship" data-proto-arg-go="orders:order" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></tr></template></tbody>
+        <tbody><tr class="group"><th scope="rowgroup" colspan="7">Shipped, 9 orders, £1,161.40</th></tr></tbody>
+        <tbody data-proto-list="orders.sent"><template data-proto-item><tr data-proto-use="c-order-row" data-proto-arg-at="all-sent" data-proto-arg-go="orders:past" data-proto-arg-tone="success" data-proto-arg-icon="truck" data-proto-arg-word="Shipped"></tr></template></tbody>
+      </table>
+    </div>
+    <p class="muted">16 orders, 14 and 15 Oct 2026. Use Search for an older one.</p>
+  </div>
+  <div data-proto-state="none-match" class="page" data-testid="orders-none">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="none" data-proto-arg-ship="true" data-proto-arg-held="false" data-proto-arg-all="false"></div>
+    <div class="actions"><span class="label">Filtered by</span><button type="button" class="chosen" data-proto-go="orders:list/to-ship" data-testid="none-chosen">Ships from Bristol<svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr">, remove this filter</span></button></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="status" data-proto-arg-icon="order" data-proto-arg-title="No order ships from Bristol now" data-proto-arg-body="All 6 orders to ship leave from Leith. Bristol sends an order only when Leith has none of a lamp left." data-proto-arg-go="orders:list/to-ship" data-proto-arg-testid="none-clear" data-proto-arg-action="Show all 6 orders"></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="orders-loading" aria-busy="true">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="loading" data-proto-arg-ship="true" data-proto-arg-held="false" data-proto-arg-all="false"></div>
+    <div data-proto-use="c-loading" data-proto-arg-label="Loading the orders to ship"></div>
+  </div>
+  <div data-proto-state="failed" class="page" data-testid="orders-failed">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Orders</h1></div></div>
+    <div data-proto-use="c-order-views" data-proto-arg-at="failed" data-proto-arg-ship="true" data-proto-arg-held="false" data-proto-arg-all="false"></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="alert" data-proto-arg-icon="alert" data-proto-arg-title="The orders did not load" data-proto-arg-body="The console could not reach the order service at 11:40. The shop still takes orders, and none is lost." data-proto-arg-go="orders:list/loading" data-proto-arg-testid="orders-again" data-proto-arg-action="Load the orders again"></div>
+  </div>
+</section>
+
+<section data-proto-screen="order" data-proto-title="Order" data-proto-parent="list" data-proto-initial="to-ship" data-proto-source="orders.to_ship">
+  <div data-proto-state="to-ship" class="page" data-testid="order-to-ship">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-open"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span>, waiting for <span data-proto-field="wait"></span></p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/refund" data-testid="refund-open">Refund</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order/ship" data-testid="ship-open">Ship this order</button></div>
+    </div>
+    <div data-proto-use="c-order" data-proto-arg-at="open" data-proto-arg-mode="is-open" data-proto-arg-payment="Paid in full."></div>
+  </div>
+  <div data-proto-state="ship" data-testid="order-ship">
+    <div class="page" inert>
+      <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-behind-ship"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1>Order <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/refund" data-testid="refund-behind-ship">Refund</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order/ship" data-testid="ship-behind-ship">Ship this order</button></div>
+    </div>
+      <div data-proto-use="c-order" data-proto-arg-at="behind-ship" data-proto-arg-mode="is-open" data-proto-arg-payment="Paid in full."></div>
+    </div>
+    <div class="over"><h1 class="sr">Order <span data-proto-field="id"></span></h1><dialog open aria-labelledby="ship-title"><div class="form">
+      <h2 id="ship-title">Ship <span data-proto-field="id"></span></h2>
+      <div class="facts-left facts"><div><b>To</b><address><span data-proto-field="customer"></span>, <span data-proto-field="address"></span>, <span data-proto-field="town"></span> <span data-proto-field="postcode"></span></address></div><div><b>In the parcel</b><span data-proto-field="items"></span></div></div>
+      <div class="field"><label for="tracking">Tracking number</label><textarea id="tracking" class="input input-one num" rows="1" data-proto-field="tracking" aria-describedby="tracking-hint" data-testid="ship-tracking"></textarea><p id="tracking-hint" class="hint">Read from the label. Scan again if the parcel has another one.</p></div>
+      <p class="muted"><span data-proto-field="first"></span> gets an email with the tracking number. Leith’s stock goes down by what is in the parcel.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/to-ship" data-testid="ship-no">Not yet</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order/shipped" data-testid="ship-go">Mark as shipped</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="shipped" class="page" data-testid="order-shipped">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-shipped"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="truck" data-proto-arg-word="Shipped"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:list" data-testid="next-shipped">Next order to ship</button></div>
+    </div>
+    <div class="notice notice-success" role="status" data-proto-component="notice" data-proto-variant="success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><b>Shipped from Leith at 11:42.</b> <span data-proto-field="first"></span> has the tracking number <span data-proto-field="tracking"></span>.</p><p data-proto-field="stock_after"></p></div>
+    <div data-proto-use="c-order" data-proto-arg-at="shipped" data-proto-arg-mode="is-sent" data-proto-arg-payment="Paid in full."></div>
+  </div>
+  <div data-proto-state="refund" data-testid="order-refund">
+    <div class="page" inert>
+      <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-behind-refund"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1>Order <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/refund" data-testid="refund-behind-refund">Refund</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order/ship" data-testid="ship-behind-refund">Ship this order</button></div>
+    </div>
+      <div data-proto-use="c-order" data-proto-arg-at="behind-refund" data-proto-arg-mode="is-open" data-proto-arg-payment="Paid in full."></div>
+    </div>
+    <div class="over"><h1 class="sr">Order <span data-proto-field="id"></span></h1><dialog open aria-labelledby="refund-title-refund"><div class="form">
+      <h2 id="refund-title-refund">Refund part of <span data-proto-field="id"></span></h2>
+      <div class="field"><label for="what-refund">What it is for</label><select id="what-refund" class="input" data-testid="what-refund"><option data-proto-field="refund_what"></option><option>The whole order</option><option>Goodwill, no item</option></select></div>
+      <div class="field"><label for="amount-refund">Amount to refund, in pounds</label><textarea id="amount-refund" class="input input-one num" rows="1" inputmode="decimal" aria-describedby="amount-hint" data-proto-field="refund_typed" data-testid="amount-refund"></textarea><p id="amount-hint" class="hint">Paid: <span data-proto-field="total"></span>. This refund holds <span data-proto-field="refund_vat"></span> of VAT.</p></div>
+      <div class="field"><label for="why-refund">Reason, for the order’s history</label><select id="why-refund" class="input" data-testid="why-refund"><option>They changed their mind</option><option>Damaged on the way</option><option>Sent the wrong item</option></select></div>
+      <p class="muted">The money goes back to the card ending <span data-proto-field="card"></span> in 3 to 5 working days, and <span data-proto-field="first"></span> gets an email. A refund cannot be taken back.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/to-ship" data-testid="refund-no-refund">Keep the order as it is</button><button type="button" class="btn btn-danger" data-proto-component="button" data-proto-variant="danger" data-proto-go="orders:order/refunded" data-testid="refund-go-refund"><span>Refund <span data-proto-field="refund"></span></span></button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="refund-too-much" data-testid="order-refund-error">
+    <div class="page" inert>
+      <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-behind-over"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1>Order <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/refund" data-testid="refund-behind-over">Refund</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order/ship" data-testid="ship-behind-over">Ship this order</button></div>
+    </div>
+      <div data-proto-use="c-order" data-proto-arg-at="behind-over" data-proto-arg-mode="is-open" data-proto-arg-payment="Paid in full."></div>
+    </div>
+    <div class="over"><h1 class="sr">Order <span data-proto-field="id"></span></h1><dialog open aria-labelledby="refund-title-over"><div class="form">
+      <h2 id="refund-title-over">Refund part of <span data-proto-field="id"></span></h2>
+      <div class="field"><label for="what-over">What it is for</label><select id="what-over" class="input" data-testid="what-over"><option data-proto-field="refund_what"></option><option>The whole order</option><option>Goodwill, no item</option></select></div>
+      <div class="field"><label for="amount-over">Amount to refund, in pounds</label><input id="amount-over" class="input num" type="text" inputmode="decimal" value="900.00" aria-invalid="true" aria-describedby="amount-fault" data-testid="amount-over"><p id="amount-fault" class="fault"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>This is more than was paid. Enter <span data-proto-field="total"></span> or less.</span></p></div>
+      <div class="field"><label for="why-over">Reason, for the order’s history</label><select id="why-over" class="input" data-testid="why-over"><option>They changed their mind</option><option>Damaged on the way</option><option>Sent the wrong item</option></select></div>
+      <p class="muted">The money goes back to the card ending <span data-proto-field="card"></span> in 3 to 5 working days, and <span data-proto-field="first"></span> gets an email. A refund cannot be taken back.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/to-ship" data-testid="refund-no-over">Keep the order as it is</button><button type="button" class="btn btn-danger" data-proto-component="button" data-proto-variant="danger" data-proto-go="orders:order/refund-too-much" data-testid="refund-go-over">Refund the amount</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="refunded" class="page" data-testid="order-refunded">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-refunded"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg><span data-proto-field="after_state"></span></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list" data-testid="next-refunded">Back to the orders</button></div>
+    </div>
+    <div class="notice notice-success" role="status" data-proto-component="notice" data-proto-variant="success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><b><span data-proto-field="refund"></span> is on its way to the card ending <span data-proto-field="card"></span>.</b></p><p><span data-proto-field="after"></span> <span data-proto-field="first"></span> has an email that says so.</p></div>
+    <div data-proto-use="c-order" data-proto-arg-at="refunded" data-proto-arg-mode="is-refunded" data-proto-arg-payment="Paid, with a refund since."></div>
+  </div>
+  <div data-proto-state="someone-editing" class="page" data-testid="order-editing">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-editing"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:order/someone-editing" data-testid="ship-locked" aria-disabled="true" aria-describedby="locked">Ship this order</button></div>
+    </div>
+    <div class="notice notice-warning" role="status" data-proto-component="notice" data-proto-variant="warning"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg><p><b>Mei Tanaka is changing the address of this order</b></p><p id="locked">She started at 11:36. Shipping waits until she saves, so the parcel does not go to the old address. You can read everything.</p><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:order/to-ship" data-testid="take-over">Take over from Mei</button></div></div>
+    <div data-proto-use="c-order" data-proto-arg-at="editing" data-proto-arg-mode="is-open" data-proto-arg-payment="Paid in full."></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="order-loading" aria-busy="true">
+    <h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1>
+    <div class="cols"><div data-proto-use="c-loading" data-proto-arg-label="Loading the order"></div><div data-proto-use="c-loading" data-proto-arg-label="Loading the customer"></div></div>
+  </div>
+  <div data-proto-state="failed" class="page" data-testid="order-failed">
+    <h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1>
+    <div data-proto-use="c-empty" data-proto-arg-role="alert" data-proto-arg-icon="alert" data-proto-arg-title="This order did not load" data-proto-arg-body="The order service did not answer within 10 seconds. The order is safe, and nothing about it has changed." data-proto-arg-go="orders:order/loading" data-proto-arg-testid="order-again" data-proto-arg-action="Load the order again"></div>
+  </div>
+</section>
+
+<section data-proto-screen="held" data-proto-title="Order" data-proto-parent="list" data-proto-initial="review" data-proto-source="orders.held">
+  <div data-proto-state="review" class="page" data-testid="held-review">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-held"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="warning" data-proto-arg-icon="alert" data-proto-arg-word="Payment held"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"></div>
+    </div>
+    <section class="panel" aria-labelledby="held-title">
+      <div class="panel-head"><h2 id="held-title">Accept or refuse £624.00</h2><span class="muted">Answer by 22 Oct 2026, or the bank lets the money go</span></div>
+      <div class="panel-pad">
+        <div class="compare">
+          <div><h3>Speaks against it</h3><ul class="stack tight"><li>The card’s bank says the postcode does not match the one it holds.</li><li>It is 14 times his last order, <span class="id">HL-20414</span>, for £44.90.</li></ul></div>
+          <div><h3>Speaks for it</h3><ul class="stack tight"><li>The bank confirmed the card’s security code.</li><li><span class="id">HL-20414</span> went to the same address in Leeds, with another card.</li></ul></div>
+        </div>
+        <p class="muted">Call him on <span data-proto-field="phone"></span> when you are not sure. No money has moved yet, and 2 Strek are kept for this order.</p>
+        <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:held/accepted" data-testid="held-accept">Accept £624.00</button><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:held/refuse" data-testid="held-refuse-ask">Refuse it</button></div>
+      </div>
+    </section>
+    <div data-proto-use="c-order" data-proto-arg-at="held" data-proto-arg-mode="is-held" data-proto-arg-payment="Held, not paid yet."></div>
+  </div>
+  <div data-proto-state="refuse" data-testid="held-refuse">
+    <div class="page" inert>
+      <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-behind-refuse"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1>Order <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="warning" data-proto-arg-icon="alert" data-proto-arg-word="Payment held"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"></div>
+    </div>
+      <div data-proto-use="c-order" data-proto-arg-at="behind-refuse" data-proto-arg-mode="is-held" data-proto-arg-payment="Held, not paid yet."></div>
+    </div>
+    <div class="over"><h1 class="sr">Order <span data-proto-field="id"></span></h1><dialog open aria-labelledby="refuse-title"><div class="form">
+      <h2 id="refuse-title">Refuse the payment and cancel <span class="id">HL-20421</span>?</h2>
+      <p>Rahul Bain is not charged. He gets an email that says the bank could not confirm the payment, and that he can order again with another card. The 2 Strek go back on sale.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:held/review" data-testid="refuse-no">Keep it held</button><button type="button" class="btn btn-danger" data-proto-component="button" data-proto-variant="danger" data-proto-go="orders:held/refused" data-testid="refuse-go">Refuse and cancel the order</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="accepted" class="page" data-testid="held-accepted">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-accepted"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To ship"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:list" data-testid="accepted-next">Go to the orders to ship</button></div>
+    </div>
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="You accepted £624.00 at 11:43" data-proto-arg-body="The card is charged, and the order is now the last of 7 to ship from Leith today. Your decision is in the audit log."></div>
+    <div data-proto-use="c-order" data-proto-arg-at="accepted" data-proto-arg-mode="is-held is-accepted" data-proto-arg-payment="Paid in full, accepted by Noor Haddad on 15 Oct 2026, 11:43."></div>
+  </div>
+  <div data-proto-state="refused" class="page" data-testid="held-refused">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-refused"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="neutral" data-proto-arg-icon="close" data-proto-arg-word="Cancelled"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:list" data-testid="refused-next">Back to the orders</button></div>
+    </div>
+    <div data-proto-use="c-notice" data-proto-arg-tone="info" data-proto-arg-icon="info" data-proto-arg-role="status" data-proto-arg-title="You refused £624.00 and cancelled the order at 11:43" data-proto-arg-body="Rahul Bain was not charged and has an email about it. 2 Strek are on sale again, so 17 are free. Your decision is in the audit log."></div>
+    <div data-proto-use="c-order" data-proto-arg-at="refused" data-proto-arg-mode="is-held is-refused" data-proto-arg-payment="Refused. No money was taken."></div>
+  </div>
+</section>
+
+<section data-proto-screen="past" data-proto-title="Order" data-proto-parent="list" data-proto-initial="shipped" data-proto-source="orders.sent">
+  <div data-proto-state="shipped" class="page" data-testid="past-shipped">
+    <div class="head">
+      <div class="tight"><button type="button" class="back" data-proto-go="orders:list" data-testid="back-past"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Orders</button><div class="title-line"><h1><span data-proto-slot="title">Order</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="truck" data-proto-arg-word="Shipped"></span></div><p>Placed <span data-proto-field="placed"></span>, <span data-proto-field="total"></span></p></div>
+      <div class="actions"></div>
+    </div>
+    <div data-proto-use="c-order" data-proto-arg-at="past" data-proto-arg-mode="is-sent" data-proto-arg-payment="Paid in full."></div>
+    <p class="muted measure">The parcel is with the courier, so nothing here can change. A refund comes with a return, which the customer asks for within 30 days.</p>
+  </div>
+</section>
+
+<section data-proto-screen="returns" data-proto-title="Returns" data-proto-initial="waiting">
+  <div data-proto-state="waiting" class="page" data-testid="returns-waiting">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Returns</h1><p class="measure">Each lamp can come back within 30 days. Check what arrived, then the refund goes out.</p></div></div>
+    <section class="panel" aria-labelledby="arrived-title">
+      <div class="panel-head"><h2 id="arrived-title">Arrived, to check</h2></div>
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">Arrived, to check</caption>
+        <thead><tr><th scope="col">Return</th><th scope="col">Item</th><th scope="col">Customer</th><th scope="col">Reason given</th><th scope="col">Arrived</th><th scope="col" class="end">Refund</th></tr></thead>
+        <tbody data-proto-list="returns.arrived"><template data-proto-item><tr>
+          <th scope="row" class="key"><button type="button" class="link" data-proto-go="orders:return" data-proto-field="id" data-testid="return-open"></button></th>
+          <td data-proto-field="item"></td><td data-proto-field="customer"></td><td data-proto-field="reason"></td><td data-label="Arrived"><span data-proto-field="arrived"></span></td><td class="end" data-proto-field="amount"></td>
+        </tr></template></tbody>
+      </table>
+    </section>
+    <section class="panel" aria-labelledby="coming-w-title">
+      <div class="panel-head"><h2 id="coming-w-title">On the way to us</h2></div>
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">On the way to us</caption>
+        <thead><tr><th scope="col">Return</th><th scope="col">Item</th><th scope="col">Customer</th><th scope="col">Reason given</th><th scope="col">Asked for</th><th scope="col" class="end">Refund</th></tr></thead>
+        <tbody data-proto-list="returns.coming"><template data-proto-item><tr>
+          <th scope="row" class="key"><span data-proto-field="id"></span></th>
+          <td data-proto-field="item"></td><td data-proto-field="customer"></td><td data-proto-field="reason"></td><td data-label="Asked for"><span data-proto-field="asked"></span></td><td class="end" data-proto-field="amount"></td>
+        </tr></template></tbody>
+      </table>
+    </section>
+    <section class="panel" aria-labelledby="closed-w-title">
+      <div class="panel-head"><h2 id="closed-w-title">Checked and refunded in October</h2></div>
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">Checked and refunded in October</caption>
+        <thead><tr><th scope="col">Return</th><th scope="col">Item</th><th scope="col">Customer</th><th scope="col">Reason given</th><th scope="col">Refunded</th><th scope="col" class="end">Refund</th></tr></thead>
+        <tbody data-proto-list="returns.closed"><template data-proto-item><tr>
+          <th scope="row" class="key"><span data-proto-field="id"></span></th>
+          <td data-proto-field="item"></td><td data-proto-field="customer"></td><td data-proto-field="reason"></td><td data-label="Refunded"><span data-proto-field="done"></span></td><td class="end" data-proto-field="amount"></td>
+        </tr></template></tbody>
+      </table>
+    </section>
+  </div>
+  <div data-proto-state="none-to-check" class="page" data-testid="returns-none">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Returns</h1><p class="measure">Each lamp can come back within 30 days. Check what arrived, then the refund goes out.</p></div></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="status" data-proto-arg-icon="check" data-proto-arg-title="Every return that arrived is checked" data-proto-arg-body="R-1044 and R-1045 were checked on 15 Oct 2026 at 13:15, and £281.80 was refunded. R-1046 and R-1047 are still on their way." data-proto-arg-go="orders:list" data-proto-arg-testid="returns-orders" data-proto-arg-action="Go to the orders to ship"></div>
+    <section class="panel" aria-labelledby="coming-n-title">
+      <div class="panel-head"><h2 id="coming-n-title">On the way to us</h2></div>
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">On the way to us</caption>
+        <thead><tr><th scope="col">Return</th><th scope="col">Item</th><th scope="col">Customer</th><th scope="col">Reason given</th><th scope="col">Asked for</th><th scope="col" class="end">Refund</th></tr></thead>
+        <tbody data-proto-list="returns.coming"><template data-proto-item><tr>
+          <th scope="row" class="key"><span data-proto-field="id"></span></th>
+          <td data-proto-field="item"></td><td data-proto-field="customer"></td><td data-proto-field="reason"></td><td data-label="Asked for"><span data-proto-field="asked"></span></td><td class="end" data-proto-field="amount"></td>
+        </tr></template></tbody>
+      </table>
+    </section>
+  </div>
+</section>
+
+<section data-proto-screen="return" data-proto-title="Return" data-proto-parent="returns" data-proto-initial="check-in" data-proto-source="returns.arrived">
+  <div data-proto-state="check-in" class="page" data-testid="return-check-in">
+    <div class="head"><div class="tight"><button type="button" class="back" data-proto-go="orders:returns" data-testid="back-check-in"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Returns</button><div class="title-line"><h1><span data-proto-slot="title">Return</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To check"></span></div><p><span data-proto-field="customer"></span>, from order <span data-proto-field="order"></span> of <span data-proto-field="placed"></span></p></div></div>
+    <p class="muted">Asked for on <span data-proto-field="asked"></span>. Arrived in Leith on <span data-proto-field="arrived"></span>.</p>
+    <div class="cols">
+      <section class="panel panel-pad form" aria-labelledby="check-in">
+        <h2 id="check-in">What came back</h2>
+        <div class="item"><img class="thumb" data-proto-image="image" alt=""><div><b data-proto-field="item"></b><p class="muted"><span data-proto-field="sku"></span></p></div></div>
+        <p>The customer wrote: <q data-proto-field="reason"></q></p>
+        <fieldset class="field"><legend>Its condition</legend>
+          
+          <label class="option"><input type="radio" name="condition-in" data-testid="condition-new-in"><span><b>As new</b><br><span class="muted">Back to stock in Leith, to be sold again.</span></span></label>
+          <label class="option"><input type="radio" name="condition-in" data-testid="condition-repair-in"><span><b>Needs a repair</b><br><span class="muted">To the workshop. Stock does not change.</span></span></label>
+          <label class="option"><input type="radio" name="condition-in" data-testid="condition-parts-in"><span><b>Something is missing</b><br><span class="muted">Refund it, and tell the customer what was missing.</span></span></label>
+        </fieldset>
+        <div class="field"><label for="note-in">Note for the workshop, if it needs one</label><textarea id="note-in" class="input input-area" data-testid="note-in"></textarea></div>
+      </section>
+      <section class="panel panel-pad" aria-labelledby="refund-in">
+        <h2 id="refund-in">The refund</h2>
+        <dl class="facts" data-proto-component="summary">
+          <div><dt data-proto-field="item"></dt><dd data-proto-field="goods"></dd></div>
+          <div><dt>Delivery</dt><dd data-proto-field="delivery"></dd></div>
+          <div class="sum"><dt>To refund</dt><dd data-proto-field="amount"></dd></div>
+          <div><dt>Of it VAT at 20%</dt><dd data-proto-field="vat"></dd></div>
+        </dl>
+        <p class="muted">To the card ending <span data-proto-field="card"></span>. The law gives us until <span data-proto-field="until"></span>.</p>
+        <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:return/no-condition" data-testid="return-go-in"><span>Refund <span data-proto-field="amount"></span> and finish</span></button>
+      </section>
+    </div>
+  </div>
+  <div data-proto-state="no-condition" class="page" data-testid="return-no-condition">
+    <div class="head"><div class="tight"><button type="button" class="back" data-proto-go="orders:returns" data-testid="back-no-condition"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Returns</button><div class="title-line"><h1><span data-proto-slot="title">Return</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-word="To check"></span></div><p><span data-proto-field="customer"></span>, from order <span data-proto-field="order"></span> of <span data-proto-field="placed"></span></p></div></div>
+    <div data-proto-use="c-notice" data-proto-arg-tone="danger" data-proto-arg-icon="alert" data-proto-arg-role="alert" data-proto-arg-title="The refund did not go out" data-proto-arg-body="The condition is missing. Nothing has changed yet."></div>
+    <div class="cols">
+      <section class="panel panel-pad form" aria-labelledby="check-bad">
+        <h2 id="check-bad">What came back</h2>
+        <div class="item"><img class="thumb" data-proto-image="image" alt=""><div><b data-proto-field="item"></b><p class="muted"><span data-proto-field="sku"></span></p></div></div>
+        <p>The customer wrote: <q data-proto-field="reason"></q></p>
+        <fieldset class="field" aria-invalid="true" aria-describedby="condition-fault"><legend>Its condition</legend>
+          <p id="condition-fault" class="fault"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Choose a condition. It decides whether the lamp goes back on sale.</span></p>
+          <label class="option"><input type="radio" name="condition-bad" data-testid="condition-new-bad"><span><b>As new</b><br><span class="muted">Back to stock in Leith, to be sold again.</span></span></label>
+          <label class="option"><input type="radio" name="condition-bad" data-testid="condition-repair-bad"><span><b>Needs a repair</b><br><span class="muted">To the workshop. Stock does not change.</span></span></label>
+          <label class="option"><input type="radio" name="condition-bad" data-testid="condition-parts-bad"><span><b>Something is missing</b><br><span class="muted">Refund it, and tell the customer what was missing.</span></span></label>
+        </fieldset>
+        <div class="field"><label for="note-bad">Note for the workshop, if it needs one</label><textarea id="note-bad" class="input input-area" data-testid="note-bad"></textarea></div>
+      </section>
+      <section class="panel panel-pad" aria-labelledby="refund-bad">
+        <h2 id="refund-bad">The refund</h2>
+        <dl class="facts" data-proto-component="summary">
+          <div><dt data-proto-field="item"></dt><dd data-proto-field="goods"></dd></div>
+          <div><dt>Delivery</dt><dd data-proto-field="delivery"></dd></div>
+          <div class="sum"><dt>To refund</dt><dd data-proto-field="amount"></dd></div>
+          <div><dt>Of it VAT at 20%</dt><dd data-proto-field="vat"></dd></div>
+        </dl>
+        <p class="muted">To the card ending <span data-proto-field="card"></span>. The law gives us until <span data-proto-field="until"></span>.</p>
+        <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="orders:return/done" data-testid="return-go-bad"><span>Refund <span data-proto-field="amount"></span> and finish</span></button>
+      </section>
+    </div>
+  </div>
+  <div data-proto-state="done" class="page" data-testid="return-done">
+    <div class="head"><div class="tight"><button type="button" class="back" data-proto-go="orders:returns" data-testid="back-done"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Returns</button><div class="title-line"><h1><span data-proto-slot="title">Return</span> <span data-proto-field="id"></span></h1><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="Refunded"></span></div><p><span data-proto-field="customer"></span>, from order <span data-proto-field="order"></span> of <span data-proto-field="placed"></span></p></div></div>
+    <div class="notice notice-success" role="status" data-proto-component="notice" data-proto-variant="success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><b><span data-proto-field="amount"></span> is on its way to the card ending <span data-proto-field="card"></span>.</b></p><p>1 return is left to check.</p><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:returns" data-testid="done-next">Back to the returns</button></div></div>
+    <section class="panel" aria-labelledby="done-log"><div class="panel-head"><h2 id="done-log">What happened</h2></div>
+      <ol class="log panel-pad">
+        <li><time>15 Oct 2026, 11:45</time><span><b>Noor Haddad</b> refunded <span data-proto-field="amount"></span>, of it <span data-proto-field="vat"></span> VAT.</span></li>
+        <li><time>15 Oct 2026, 11:45</time><span><b>Noor Haddad</b> checked <span data-proto-field="item"></span>: it needs a repair, and went to the workshop. Leith’s stock did not change.</span></li>
+        <li><time data-proto-field="arrived"></time><span><b>Callum Reid</b> recorded that it arrived in Leith.</span></li>
+        <li><time data-proto-field="asked"></time><span><b data-proto-field="customer"></b> asked to return it: <q data-proto-field="reason"></q></span></li>
+      </ol>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,296 @@
+<!-- The shop: the lamps, one lamp, the spare parts, and the search. -->
+<section data-proto-screen="lamps" data-proto-title="Lamps" data-proto-parent="home" data-proto-initial="all">
+  <div data-proto-use="s-header" data-proto-arg-at="lamps" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+
+  <main data-proto-state="all" data-testid="lamps-all">
+    <div class="wrap">
+      <div class="shop-head"><h1 class="display">Lamps</h1><p class="lead">Eight of them, each made in Leith and sold with its spare parts.</p></div>
+      <div class="shop">
+        <div data-proto-use="s-filters" data-proto-arg-at="all" data-proto-arg-button="Filters" data-proto-arg-wall="s-check" data-proto-arg-plug="s-check" data-proto-arg-go="shop:lamps/filtered"></div>
+        <div>
+          <div class="shop-bar"><p>8 lamps</p><div data-proto-use="s-sort" data-proto-arg-at="all"></div></div>
+          <h2 class="sr-only">All lamps</h2>
+          <!-- Three lists, one grid: what is in stock comes first, and what is sold out last. -->
+          <div class="lamp-grid">
+            <ul class="lamp-group" aria-label="In stock" data-proto-list="lamps"><template data-proto-item><li data-proto-use="s-lamp-card" data-proto-arg-at="all" data-proto-arg-go="shop:product/ready"></li></template></ul>
+            <ul class="lamp-group" aria-label="Few left" data-proto-list="few"><template data-proto-item><li data-proto-use="s-lamp-card-status" data-proto-arg-at="all" data-proto-arg-go="shop:product/low" data-proto-arg-tone="warning" data-proto-arg-icon="clock"></li></template></ul>
+            <ul class="lamp-group" aria-label="Sold out" data-proto-list="out"><template data-proto-item><li data-proto-use="s-lamp-card-status" data-proto-arg-at="all" data-proto-arg-go="shop:product/sold-out" data-proto-arg-tone="neutral" data-proto-arg-icon="clock"></li></template></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main data-proto-state="filtered" data-testid="lamps-filtered">
+    <div class="wrap">
+      <div class="shop-head"><h1 class="display">Lamps</h1><p class="lead">Eight of them, each made in Leith and sold with its spare parts.</p></div>
+      <div class="shop">
+        <div data-proto-use="s-filters" data-proto-arg-at="filtered" data-proto-arg-button="Filters, 1 on" data-proto-arg-wall="s-check" data-proto-arg-plug="s-check-on" data-proto-arg-go="shop:lamps/no-match"></div>
+        <div>
+          <div class="shop-bar">
+            <div class="picked"><p role="status">3 of 8 lamps</p>
+              <button type="button" class="btn btn-secondary btn-picked" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:lamps/all" data-testid="filtered-remove-plug" aria-label="Remove the filter Plugs in">Plugs in<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+            </div>
+            <div data-proto-use="s-sort" data-proto-arg-at="filtered"></div>
+          </div>
+          <h2 class="sr-only">Lamps that plug in</h2>
+          <ul class="lamp-grid" data-proto-list="lamps" data-proto-limit="3"><template data-proto-item><li data-proto-use="s-lamp-card" data-proto-arg-at="filtered" data-proto-arg-go="shop:product/ready"></li></template></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main data-proto-state="no-match" data-testid="lamps-no-match">
+    <div class="wrap">
+      <div class="shop-head"><h1 class="display">Lamps</h1><p class="lead">Eight of them, each made in Leith and sold with its spare parts.</p></div>
+      <div class="shop">
+        <div data-proto-use="s-filters" data-proto-arg-at="none" data-proto-arg-button="Filters, 2 on" data-proto-arg-wall="s-check-on" data-proto-arg-plug="s-check-on" data-proto-arg-go="shop:lamps/no-match"></div>
+        <div>
+          <div class="shop-bar">
+            <div class="picked"><p role="status">0 of 8 lamps</p>
+              <button type="button" class="btn btn-secondary btn-picked" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:lamps/filtered" data-testid="none-remove-wall" aria-label="Remove the filter Wall">Wall<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+              <button type="button" class="btn btn-secondary btn-picked" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:lamps/all" data-testid="none-remove-plug" aria-label="Remove the filter Plugs in">Plugs in<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+            </div>
+          </div>
+          <div class="empty">
+            <h2>No wall light plugs in</h2>
+            <p>Vinge, our one wall light, joins the cable in your wall, so an electrician fits it. Arm plugs in, and throws its light sideways from a shelf.</p>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:lamps/filtered" data-testid="none-show-plug">Show the 3 that plug in</button>
+              <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:lamps/all" data-testid="none-clear">Clear both filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main data-proto-state="loading" data-testid="lamps-loading" aria-busy="true">
+    <div class="wrap">
+      <div class="shop-head"><h1 class="display">Lamps</h1><p class="lead">Eight of them, each made in Leith and sold with its spare parts.</p></div>
+      <div class="shop">
+        <div class="filters"><div class="bone" aria-hidden="true" style="min-block-size: 2.75rem"></div></div>
+        <div>
+          <div class="shop-bar"><p role="status">Loading the lamps</p></div>
+          <div class="lamp-grid" aria-hidden="true">
+            <div data-proto-use="s-lamp-card-loading"></div><div data-proto-use="s-lamp-card-loading"></div><div data-proto-use="s-lamp-card-loading"></div>
+            <div data-proto-use="s-lamp-card-loading"></div><div data-proto-use="s-lamp-card-loading"></div><div data-proto-use="s-lamp-card-loading"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main data-proto-state="failed" data-testid="lamps-failed">
+    <div class="wrap">
+      <div class="shop-head"><h1 class="display">Lamps</h1><p class="lead">Eight of them, each made in Leith and sold with its spare parts.</p></div>
+      <div class="empty" role="alert">
+        <h2>The lamps did not load</h2>
+        <p>The fault is ours, not your phone or computer. Your cart is as you left it. Try again in a moment, or call <span class="nowrap" data-proto-text="shop.phone"></span> and we take the order by phone.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:lamps/loading" data-testid="failed-retry">Try again</button>
+          <a class="link" href="#top" data-proto-go="problem/closed" data-testid="failed-status">Is the shop shut?</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="lamps"></div>
+</section>
+
+<section data-proto-screen="product" data-proto-title="One lamp" data-proto-parent="lamps" data-proto-source="lamps" data-proto-initial="ready">
+  <div data-proto-state="ready" data-testid="product-ready">
+    <div data-proto-use="s-header" data-proto-arg-at="product" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div data-proto-use="s-crumb" data-proto-arg-at="product" data-proto-arg-go="shop:lamps/all" data-proto-arg-to="All lamps"></div>
+      <div class="product">
+        <div data-proto-use="s-product-picture"></div>
+        <div class="product-words">
+          <div data-proto-use="s-product-name"></div>
+          <div data-proto-use="s-product-buy" data-proto-arg-at="product"></div>
+        </div>
+      </div>
+      <div data-proto-use="s-product-facts" data-proto-arg-at="product"></div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="product"></div>
+  </div>
+
+  <!-- The sheet is a dialog, so the page behind it is inert. -->
+  <div data-proto-state="added" data-testid="product-added">
+    <div inert><div data-proto-use="s-header" data-proto-arg-at="added" data-proto-arg-count="3" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div></div>
+      <main><div class="wrap">
+        <div inert><div data-proto-use="s-crumb" data-proto-arg-at="added" data-proto-arg-go="shop:lamps/all" data-proto-arg-to="All lamps"></div></div>
+      <div class="product">
+          <div data-proto-use="s-product-picture"></div>
+          <div class="product-words">
+            <div data-proto-use="s-product-name"></div>
+            <div inert><div data-proto-use="s-product-buy" data-proto-arg-at="added"></div></div>
+          </div>
+        </div>
+        <div inert><div data-proto-use="s-product-facts" data-proto-arg-at="added"></div></div>
+      </div></main>
+      <div inert><div data-proto-use="s-footer" data-proto-arg-at="added"></div></div>
+    <div class="scrim">
+      <dialog open class="sheet" aria-modal="true" aria-labelledby="added-title">
+        <div class="sheet-head">
+          <h2 id="added-title"><span data-proto-field="name"></span> is in your cart</h2>
+          <button type="button" class="icon-btn" aria-label="Close" data-proto-go="shop:product/ready" data-testid="added-close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="sheet-line">
+          <div class="glow"><img data-proto-image="picture" alt="" width="400" height="400"></div>
+          <div><p>1 × <span data-proto-field="name"></span></p><p class="muted" data-proto-field="what"></p><p class="price" data-proto-field="price"></p></div>
+        </div>
+        <p>Your cart holds 3 things now. Delivery is free from £150.</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:cart/items" data-testid="added-to-cart">Go to your cart</button>
+          <button type="button" class="btn btn-secondary btn-large" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:product/ready" data-testid="added-stay">Keep looking</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+
+  <!-- Klokke: few are left, and the count is useful, because more come on a known day. -->
+  <div data-proto-state="low" data-testid="product-low">
+    <div data-proto-use="s-header" data-proto-arg-at="low" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap" data-proto-list="few"><template data-proto-item>
+      <div data-proto-use="s-crumb" data-proto-arg-at="low" data-proto-arg-go="shop:lamps/all" data-proto-arg-to="All lamps"></div>
+      <div class="product">
+        <div data-proto-use="s-product-picture"></div>
+        <div class="product-words">
+          <div data-proto-use="s-product-name"></div>
+          <div class="buy">
+            <div class="stack">
+              <p class="status status-warning" data-proto-component="status" data-proto-variant="warning"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>11 left</p>
+              <p>The next batch comes out of the kiln on 9 Nov 2026. The price stays the same.</p>
+            </div>
+            <div class="buy-row">
+              <div class="field"><label for="low-quantity">Quantity</label><select id="low-quantity" class="input" data-testid="low-quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+              <button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="checkout:cart/changed" data-testid="low-add">Add to cart</button>
+            </div>
+            <div data-proto-use="s-product-promises"></div>
+          </div>
+        </div>
+      </div>
+      <div data-proto-use="s-product-facts" data-proto-arg-at="low"></div>
+    </template></div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="low"></div>
+  </div>
+
+  <div data-proto-state="sold-out" data-testid="product-sold-out">
+    <div data-proto-use="s-header" data-proto-arg-at="out" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap" data-proto-list="out"><template data-proto-item>
+      <div data-proto-use="s-crumb" data-proto-arg-at="out" data-proto-arg-go="shop:lamps/all" data-proto-arg-to="All lamps"></div>
+      <div class="product">
+        <div data-proto-use="s-product-picture"></div>
+        <div class="product-words">
+          <div data-proto-use="s-product-name"></div>
+          <div class="notify">
+            <p class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>Sold out until 2 Nov 2026</p>
+            <div data-proto-use="s-field-hint" data-proto-arg-id="out-email" data-proto-arg-label="Your email address" data-proto-arg-hint="One email, on the day it is back. Then we delete the address." data-proto-arg-type="email" data-proto-arg-autocomplete="email" data-proto-arg-value="" data-proto-arg-class=""></div>
+            <button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:product/notify-sent" data-testid="out-notify">Email me when it is back</button>
+          </div>
+          <p>Need one sooner? <a class="link" href="#top" data-proto-go="shop:lamps/all" data-testid="out-others">Papir and Klokke hang from the same rose</a></p>
+        </div>
+      </div>
+      <div data-proto-use="s-product-facts" data-proto-arg-at="out"></div>
+    </template></div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="out"></div>
+  </div>
+
+  <div data-proto-state="notify-sent" data-testid="product-notify-sent">
+    <div data-proto-use="s-header" data-proto-arg-at="notified" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap" data-proto-list="out"><template data-proto-item>
+      <div data-proto-use="s-crumb" data-proto-arg-at="notified" data-proto-arg-go="shop:lamps/all" data-proto-arg-to="All lamps"></div>
+      <div class="product">
+        <div data-proto-use="s-product-picture"></div>
+        <div class="product-words">
+          <div data-proto-use="s-product-name"></div>
+          <div class="notice notice-success" role="status" data-proto-component="notice" data-proto-variant="success">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+            <div>
+              <p class="notice-title">We will write to ines@example.com once</p>
+              <p>Måne is due back on 2 Nov 2026. This does not hold one for you, and there is nothing to pay.</p>
+              <button type="button" class="btn btn-quiet" data-proto-component="button" data-proto-variant="quiet" data-proto-go="shop:product/sold-out" data-testid="notified-cancel">Cancel this email</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:lamps/all" data-testid="notified-lamps">See the other lamps</button>
+        </div>
+      </div>
+      <div data-proto-use="s-product-facts" data-proto-arg-at="notified"></div>
+    </template></div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="notified"></div>
+  </div>
+</section>
+
+<section data-proto-screen="parts" data-proto-title="Spare parts" data-proto-parent="home" data-proto-initial="bue">
+  <div data-proto-state="bue" data-testid="parts-bue">
+    <div data-proto-use="s-header" data-proto-arg-at="parts" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap"><div data-proto-use="s-parts" data-proto-arg-at="parts"></div></div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="parts"></div>
+  </div>
+  <div data-proto-state="added" data-testid="parts-added">
+    <div data-proto-use="s-header" data-proto-arg-at="parts-added" data-proto-arg-count="3" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <main><div class="wrap">
+      <div class="notice notice-success after-notice" role="status" data-proto-component="notice" data-proto-variant="success">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+        <div><p class="notice-title">The part is in your cart</p><p>You have 3 things in it now.</p><a class="link" href="#top" data-proto-go="checkout:cart/items" data-testid="parts-added-open-cart">Go to your cart</a></div>
+      </div>
+      <div data-proto-use="s-parts" data-proto-arg-at="parts-added"></div>
+    </div></main>
+    <div data-proto-use="s-footer" data-proto-arg-at="parts-added"></div>
+  </div>
+</section>
+
+<section data-proto-screen="search" data-proto-title="Search" data-proto-parent="home" data-proto-initial="results">
+  <div data-proto-use="s-header" data-proto-arg-at="search" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+  <main data-proto-state="results" data-testid="search-results">
+    <div class="wrap">
+      <div data-proto-use="s-search-form" data-proto-arg-at="results" data-proto-arg-title="Search" data-proto-arg-value="shade" data-proto-arg-go="shop:search/no-results"></div>
+      <div class="results">
+        <p role="status">4 results for “shade”</p>
+        <section aria-labelledby="results-parts">
+          <h2 id="results-parts" class="title">Spare parts</h2>
+          <ul class="rows">
+            <li class="row"><div class="glow"><img data-proto-image="pictures.shade" alt="" width="400" height="400"></div><div class="row-words"><h3>Bue shade</h3><p class="muted">Pressed steel, enamelled red. In stock</p></div><p class="price">£38</p><button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:parts/added" data-testid="results-add-shade"><span>Add<span class="sr-only"> the Bue shade</span> to cart</span></button></li>
+          </ul>
+        </section>
+        <section aria-labelledby="results-lamps">
+          <h2 id="results-lamps" class="title">Lamps</h2>
+          <ul class="rows">
+            <li class="row"><div class="glow"><img data-proto-image="pictures.bue" alt="" width="400" height="400"></div><div class="row-words"><h3><a href="#top" data-proto-go="shop:product/ready" data-testid="results-bue">Bue</a></h3><p class="muted">Floor lamp with a red enamel shade</p></div><p class="price">£248</p></li>
+            <li class="row"><div class="glow"><img data-proto-image="pictures.klokke" alt="" width="400" height="400"></div><div class="row-words"><h3><a href="#top" data-proto-go="shop:product/low" data-testid="results-klokke">Klokke</a></h3><p class="muted">Pendant with a green enamel shade</p></div><p class="price">£164</p></li>
+          </ul>
+        </section>
+        <section aria-labelledby="results-help">
+          <h2 id="results-help" class="title">Help</h2>
+          <ul class="rows">
+            <li class="row row-help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-page"></use></svg><div class="row-words"><h3><a href="#top" data-proto-go="promise/ready" data-testid="results-repair">Is a dented shade a repair?</a></h3><p class="muted">What the 10-year promise covers, and what a new shade costs</p></div></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="no-results" data-testid="search-no-results">
+    <div class="wrap">
+      <div data-proto-use="s-search-form" data-proto-arg-at="nothing" data-proto-arg-title="Search" data-proto-arg-value="chandelier" data-proto-arg-go="shop:search/results"></div>
+      <div class="empty">
+        <div role="status"><h2>Nothing for “chandelier”</h2></div>
+        <p>We make no chandeliers. Strek is our widest light, 120 cm across, and four of our lamps hang from a ceiling.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:lamps/all" data-testid="nothing-lamps">See the lamps</button>
+          <a class="link" href="#top" data-proto-go="problem/not-found" data-testid="nothing-old-link">I followed an old link</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="offline" data-testid="search-offline">
+    <div class="wrap">
+      <div data-proto-use="s-search-form" data-proto-arg-at="cut" data-proto-arg-title="Search" data-proto-arg-value="spring" data-proto-arg-go="shop:search/results"></div>
+      <div class="empty" role="alert">
+        <h2>Search needs a connection</h2>
+        <p>You went offline while we looked for “spring”. We kept the word, so press Search again when you are back.</p>
+        <a class="link" href="#top" data-proto-go="problem/offline" data-testid="cut-offline">What still works offline</a>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="search"></div>
+</section>

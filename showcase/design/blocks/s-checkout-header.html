@@ -1,0 +1,15 @@
+<header role="banner" class="site-header checkout-header" data-proto-component="site-header" data-proto-variant="checkout">
+  <a class="skip" href="#{{at}}-content" data-testid="{{at}}-skip">Skip to the content</a>
+  <div class="wrap site-bar">
+    <a class="brand" href="#top" data-proto-go="home/ready" data-testid="{{at}}-brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brand"></use></svg><span data-proto-text="product"></span></a>
+    <nav class="steps" aria-label="Checkout">
+      <ol>
+        <li><a href="#top" data-proto-go="checkout:details/blank" data-testid="{{at}}-step-details">Details</a></li>
+        <li><a href="#top" data-proto-go="checkout:delivery/ready" data-testid="{{at}}-step-delivery">Delivery</a></li>
+        <li><a href="#top" data-proto-go="checkout:payment/ready" data-testid="{{at}}-step-payment">Payment</a></li>
+      </ol>
+    </nav>
+    <a class="link checkout-back" href="#top" data-proto-go="checkout:cart/items" data-testid="{{at}}-back-to-cart">Back to cart</a>
+  </div>
+  <span id="{{at}}-content" class="skip-target" tabindex="-1"></span>
+</header>

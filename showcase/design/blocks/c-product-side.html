@@ -1,0 +1,20 @@
+<div class="stack">
+  <section class="panel panel-pad" aria-labelledby="stock-{{at}}">
+    <h2 id="stock-{{at}}">Stock</h2>
+    <dl class="facts">
+      <div><dt>Leith</dt><dd data-proto-field="leith"></dd></div>
+      <div><dt>Bristol</dt><dd data-proto-field="bristol"></dd></div>
+      <div class="sum"><dt>Left</dt><dd data-proto-field="total"></dd></div>
+      <div><dt>Promised to orders</dt><dd data-proto-field="promised"></dd></div>
+      <div><dt>Free to sell</dt><dd data-proto-field="free"></dd></div>
+      <div><dt>Reorder point</dt><dd data-proto-field="reorder"></dd></div>
+      <div><dt>Sold, 1 to 14 Oct</dt><dd data-proto-field="sold"></dd></div>
+    </dl>
+    <button type="button" class="link" data-proto-go="catalog:stock" data-testid="to-stock-{{at}}">Stock by place</button>
+  </section>
+  <section class="panel panel-pad" aria-labelledby="last-{{at}}">
+    <h2 id="last-{{at}}">Last change</h2>
+    <p class="only-saved"><b>Noor Haddad</b> 15 Oct 2026, 11:42<br>Changed the price from <span data-proto-field="price"></span> to <span data-proto-field="price_new_shown"></span>.</p>
+    <p><b data-proto-field="changed_by"></b> <span data-proto-field="changed_on"></span><br><span data-proto-field="changed_what"></span>.</p>
+  </section>
+</div>

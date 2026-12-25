@@ -1,0 +1,84 @@
+<!-- Customers. An auditor meets the same page without personal data; erasing says what the law makes the shop keep. -->
+<section data-proto-screen="list" data-proto-title="Customers" data-proto-initial="all">
+  <div data-proto-state="all" class="page" data-testid="customers-all">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Customers</h1><p>7 people have an open order, a return, or an order since 1 Oct 2026</p></div></div>
+    <div class="tools"><div class="field"><label for="find-customer">Find by name, email, or postcode</label><input id="find-customer" class="input" type="search" autocomplete="off" data-testid="find-customer"></div></div>
+    <div class="panel">
+      <table class="data" data-proto-component="data-table">
+        <caption class="sr">Customers, by name</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Town</th><th scope="col">Last order</th><th scope="col" class="fig">Orders</th><th scope="col" class="end">Paid after refunds</th></tr></thead>
+        <tbody data-proto-list="customers.items"><template data-proto-item><tr>
+          <th scope="row" class="key"><button type="button" class="link" data-proto-go="customers:customer" data-proto-field="name" data-testid="customer-open"></button></th>
+          <td class="muted" data-proto-field="email"></td><td data-proto-field="town"></td>
+          <td class="nowrap" data-label="Last order"><span data-proto-field="last_id"></span></td>
+          <td class="fig" data-label="Orders"><span data-proto-field="orders"></span></td><td class="end" data-proto-field="spent"></td>
+        </tr></template></tbody>
+      </table>
+    </div>
+  </div>
+  <div data-proto-state="none-match" class="page" data-testid="customers-none">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Customers</h1><p>7 people have an open order, a return, or an order since 1 Oct 2026</p></div></div>
+    <div class="tools"><div class="field"><label for="find-nobody">Find by name, email, or postcode</label><input id="find-nobody" class="input" type="search" value="EH3 8BA" autocomplete="off" data-testid="find-nobody"></div></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="status" data-proto-arg-icon="person" data-proto-arg-title="Nobody has the postcode EH3 8BA" data-proto-arg-body="Check the letters at its end. A person whose data was erased cannot be found by name, email, or postcode, only by an order number." data-proto-arg-go="customers:list/all" data-proto-arg-testid="customers-clear" data-proto-arg-action="Show all customers"></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="customers-loading" aria-busy="true">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Customers</h1><p>7 people have an open order, a return, or an order since 1 Oct 2026</p></div></div>
+    <div data-proto-use="c-loading" data-proto-arg-label="Loading the customers"></div>
+  </div>
+  <div data-proto-state="failed" class="page" data-testid="customers-failed">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Customers</h1><p>7 people have an open order, a return, or an order since 1 Oct 2026</p></div></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="alert" data-proto-arg-icon="alert" data-proto-arg-title="The customers did not load" data-proto-arg-body="The console could not reach the customer service at 11:40. Orders still show who they go to." data-proto-arg-go="customers:list/loading" data-proto-arg-testid="customers-again" data-proto-arg-action="Load the customers again"></div>
+  </div>
+</section>
+
+<section data-proto-screen="customer" data-proto-title="Customer" data-proto-parent="list" data-proto-initial="full" data-proto-source="customers.items">
+  <div data-proto-state="full" data-testid="customer-full">
+    <div data-proto-use="c-customer" data-proto-arg-at="full"></div>
+  </div>
+  <div data-proto-state="data-hidden" class="page" data-as="sofia" data-testid="customer-hidden">
+    <div class="head"><div class="tight"><button type="button" class="back" data-proto-go="customers:list" data-testid="back-hidden"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Customers</button><h1>Customer of <span data-proto-field="last_id"></span></h1><p>Customer since <span data-proto-field="since"></span></p></div></div>
+    <div data-proto-use="c-notice" data-proto-arg-tone="info" data-proto-arg-icon="hidden" data-proto-arg-role="note" data-proto-arg-title="Personal data is hidden from your role" data-proto-arg-body="You are signed in as Sofia Lund, an auditor. An auditor sees every order and sum, and no name, address, or contact. Noor Haddad can open one record to you, with a reason, for 1 hour."></div>
+    <div class="cols">
+      <div data-proto-use="c-customer-orders" data-proto-arg-at="hidden"></div>
+      <section class="panel panel-pad" aria-labelledby="who-hidden">
+        <h2 id="who-hidden">Contact</h2>
+        <dl class="facts facts-left">
+          <div><dt>Name</dt><dd><span class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>Hidden</span></dd></div>
+          <div><dt>Email</dt><dd><span class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>Hidden</span></dd></div>
+          <div><dt>Phone</dt><dd><span class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>Hidden</span></dd></div>
+          <div><dt>Address</dt><dd><span class="status status-neutral" data-proto-component="status" data-proto-variant="neutral"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>Hidden</span> <span data-proto-field="town"></span></dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+  <div data-proto-state="erase" data-testid="customer-erase">
+    <div inert><div data-proto-use="c-customer" data-proto-arg-at="behind"></div></div>
+    <div class="over"><h1 class="sr">Customer</h1><dialog open aria-labelledby="erase-title"><div class="form">
+      <h2 id="erase-title">Erase the data of <span data-proto-field="name"></span>?</h2>
+      <p>What we hold only to serve them goes. What the law makes us keep stays, without their contact.</p>
+      <div class="compare">
+        <div><h3>Goes for good</h3><ul class="stack tight"><li>Email and phone</li><li>Address book</li><li>Account and saved lamps</li><li>The team’s notes</li></ul></div>
+        <div><h3>Stays for 6 years</h3><ul class="stack tight"><li>Each order’s name, address, items, and sum</li><li>Refunds and returns</li></ul><p class="muted small">Why: UK tax law asks a shop to keep its VAT records for 6 years. Only an owner can open them.</p></div>
+      </div>
+      <p>It cannot be taken back. An open order or return is finished first.</p>
+      <div class="field"><label for="erase-why">Who asked, and how</label><input id="erase-why" class="input" type="text" value="The customer, by email on 15 Oct 2026" data-testid="erase-why"></div>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="customers:customer/full" data-testid="erase-no">Keep their data</button><button type="button" class="btn btn-danger" data-proto-component="button" data-proto-variant="danger" data-proto-go="customers:customer/erase-planned" data-testid="erase-go">Erase their data</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="erase-planned" class="page is-planned" data-testid="customer-planned">
+    <div class="notice notice-info" role="status" data-proto-component="notice" data-proto-variant="info"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><p><b>The data of <span data-proto-field="name"></span> is erased when <span data-proto-field="last_id"></span> is closed</b></p><p>That is when its 30 days for a return are over, by 17 Nov 2026 at the latest. The customer has an email with this date and with what stays.</p><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="customers:customer/full" data-testid="planned-stop">Stop the erasing</button></div></div>
+    <div data-proto-use="c-customer" data-proto-arg-at="planned"></div>
+  </div>
+  <div data-proto-state="erased" class="page" data-testid="customer-erased">
+    <div class="head"><div class="tight"><button type="button" class="back" data-proto-go="customers:list" data-testid="back-erased"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Customers</button><h1>Erased customer</h1><p>Erased on 17 Nov 2026 at 02:00, as asked on 15 Oct 2026</p></div></div>
+    <div class="cols is-erased">
+      <div data-proto-use="c-customer-orders" data-proto-arg-at="erased"></div>
+      <section class="panel panel-pad" aria-labelledby="kept-title">
+        <h2 id="kept-title">What is left, and why</h2>
+        <p>The orders, with the name and address on each invoice. UK tax law asks for them for 6 years.</p>
+        <dl class="facts"><div><dt>Erased by</dt><dd>Noor Haddad</dd></div><div><dt>The last one goes on</dt><dd>16 Oct 2032</dd></div></dl>
+        <button type="button" class="link" data-proto-go="settings:audit" data-testid="erased-log">See it in the audit log</button>
+      </section>
+    </div>
+  </div>
+</section>

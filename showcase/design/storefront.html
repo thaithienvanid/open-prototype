@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en-GB" data-proto-format="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="platforms" content="web">
+<meta name="themes" content="light dark">
+<title>Halden: the shop</title>
+<style>
+  /* Phone first: what stands outside every query is the 320 px layout. The frame is a container, so a breakpoint in
+     rem also answers a person's larger text: 40rem is a tablet, 60rem a laptop, 76rem a wide screen. */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root { background: var(--color-surface-sunken); }
+  body {
+    margin: 0;
+    font: var(--typography-body);
+    background: var(--color-surface);
+    color: var(--color-text);
+    container: frame / inline-size;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+  fieldset { border: 0; min-inline-size: 0; }
+  legend { padding: 0; }
+  ul, ol { list-style: none; }
+  img { display: block; max-inline-size: 100%; block-size: auto; }
+  h1 { font: var(--typography-title); letter-spacing: var(--tracking-title); text-wrap: balance; }
+  h2 { font: var(--typography-heading); text-wrap: balance; }
+  h3 { font: var(--typography-heading); }
+  p { max-inline-size: var(--spacing-measure); text-wrap: pretty; }
+  b { font-weight: 600; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+  .wrap { max-inline-size: 84rem; margin-inline: auto; padding-inline: min(var(--spacing-4), 5.5cqi); }
+  /* A large heading stops growing where one of its words would no longer fit a phone. */
+  .display, .product-name h1 { font: var(--typography-display); font-size: min(var(--text-display), 19cqi); letter-spacing: var(--tracking-display); }
+  .title { font: var(--typography-title); letter-spacing: var(--tracking-title); }
+  .lead { font: var(--typography-heading); font-weight: 400; }
+  .muted { color: var(--color-text-muted); }
+  .nowrap { white-space: nowrap; }
+  .price { font: var(--typography-heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .icon { inline-size: 1.5rem; block-size: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  [dir="rtl"] .flips { transform: scaleX(-1); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4) var(--spacing-5); }
+  .stack { display: grid; gap: var(--spacing-5); }
+  main { padding-block: var(--spacing-6) var(--spacing-8); }
+
+  /* Light. The glow stands behind a lamp and nowhere else: a lamp's light source is at 50% 38% of its picture. */
+  .glow {
+    background: radial-gradient(circle at 50% 38%, var(--color-lamplight) 0, var(--color-lamplight-soft) 28%, transparent 62%), var(--color-surface-sunken);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+  }
+  .glow img { inline-size: 100%; }
+
+  /* Links and buttons. */
+  .link, .text a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link { display: inline-flex; align-items: center; gap: var(--spacing-1); min-block-size: var(--spacing-target); font-weight: 500; }
+  p > .link { display: inline; }
+  .link:hover, .text a:hover { text-decoration-thickness: 2px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    min-block-size: var(--spacing-target);
+    padding: var(--spacing-2) var(--spacing-5);
+    border: 1px solid transparent;
+    border-radius: var(--component-button-rounded);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--motion-state-change-duration) var(--motion-state-change-timing-function), border-color var(--motion-state-change-duration) var(--motion-state-change-timing-function);
+  }
+  .btn-primary { background: var(--color-action); color: var(--color-on-action); }
+  .btn-primary:hover { background: var(--color-action-hover); }
+  .btn-secondary { background: var(--color-surface-raised); border-color: var(--color-border-strong); }
+  .btn-secondary:hover { border-color: var(--color-text); }
+  .btn-quiet { padding-inline: 0; background: transparent; text-decoration: underline; text-underline-offset: 0.25em; font-weight: 500; }
+  .btn-quiet:hover { text-decoration-thickness: 2px; }
+  .btn-danger { background: var(--color-danger); color: var(--color-surface-raised); }
+  .btn-danger:hover { background: var(--color-danger-subtle); border-color: var(--color-danger); color: var(--color-danger); }
+  .btn-large { inline-size: 100%; min-block-size: 3.25rem; }
+  .btn[disabled] { background: var(--color-surface-sunken); border-color: var(--color-border); color: var(--color-text-muted); cursor: default; }
+
+  /* Header. */
+  .skip { position: absolute; inset-block-start: var(--spacing-2); inset-inline-start: var(--spacing-2); padding: var(--spacing-3) var(--spacing-4); background: var(--color-action); color: var(--color-on-action); border-radius: var(--radius-control); }
+  .skip:not(:focus) { inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .site-header { position: relative; background: var(--color-surface); border-block-end: 1px solid var(--color-border); }
+  .skip-target:focus { outline: none; }
+  .site-bar { display: flex; flex-wrap: wrap; align-items: center; min-block-size: 4rem; }
+  .brand { display: inline-flex; align-items: center; gap: var(--spacing-1); min-block-size: var(--spacing-target); font: var(--typography-heading); letter-spacing: var(--tracking-title); text-decoration: none; }
+  .brand-mark { inline-size: 1.5rem; block-size: 1.5rem; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--spacing-target); min-block-size: var(--spacing-target); padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; text-decoration: none; cursor: pointer; }
+  .icon-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--color-surface-sunken); }
+  .menu-btn { margin-inline-start: calc(-1 * var(--spacing-3)); }
+  .site-tools { display: flex; margin-inline: auto calc(-1 * var(--spacing-2)); }
+  .cart-count { font: var(--typography-caption); font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: 2px; }
+  .cart-btn { padding-inline: var(--spacing-2); }
+  .site-nav { order: 1; flex: 1 0 100%; display: grid; padding-block-end: var(--spacing-4); }
+  .site-nav a { display: flex; align-items: center; min-block-size: 3.25rem; border-block-start: 1px solid var(--color-border); font: var(--typography-heading); text-decoration: none; }
+  .site-nav a[aria-current] { color: var(--color-accent); }
+
+  .steps { order: 1; flex: 1 0 100%; border-block-start: 1px solid var(--color-border); }
+  .steps ol { display: flex; flex-wrap: wrap; column-gap: var(--spacing-5); counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps a { display: flex; align-items: center; gap: var(--spacing-2); min-block-size: var(--spacing-target); border-block-end: 3px solid transparent; color: var(--color-text-muted); text-decoration: none; }
+  .steps a::before { content: counter(step); font-weight: 600; }
+  .steps a:hover { color: var(--color-text); }
+  .steps a[aria-current="page"] { border-color: var(--color-accent); color: var(--color-text); font-weight: 600; }
+  .checkout-back { margin-inline-start: auto; }
+
+  /* Footer. */
+  .site-footer { background: var(--color-surface-sunken); }
+  .site-footer > .wrap { display: grid; gap: var(--spacing-6); padding-block: var(--spacing-7) var(--spacing-6); }
+  .footer-top { display: grid; gap: var(--spacing-6); }
+  .footer-promise { display: grid; gap: var(--spacing-2); align-content: start; }
+  .footer-line { font: var(--typography-title); letter-spacing: var(--tracking-title); max-inline-size: 18ch; }
+  .footer-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--spacing-5) var(--spacing-4); }
+  .footer-heading { font: var(--typography-body); font-weight: 600; margin-block-end: var(--spacing-1); }
+  .footer-nav a { display: flex; align-items: center; min-block-size: var(--spacing-target); inline-size: fit-content; color: var(--color-text-muted); text-decoration: none; }
+  .footer-nav a:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.25em; }
+  .footer-end, .checkout-footer .wrap { display: grid; gap: var(--spacing-2); color: var(--color-text-muted); }
+  .footer-end { padding-block-start: var(--spacing-5); border-block-start: 1px solid var(--color-border); }
+  .footer-end a, .checkout-footer a { display: inline-flex; align-items: center; min-block-size: var(--spacing-target); margin-inline-end: var(--spacing-4); }
+  .checkout-footer { background: var(--color-surface-sunken); padding-block: var(--spacing-5); }
+
+  /* A lamp in a grid: one lift of the whole card, one link in it. */
+  .lamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: var(--spacing-3); }
+  .lamp-group { display: contents; }
+  .lamp-card { position: relative; display: flex; flex-direction: column; background: var(--component-product-card-background-color); border: 1px solid var(--color-border); border-radius: var(--component-product-card-rounded); overflow: hidden; transition: border-color var(--motion-state-change-duration) var(--motion-state-change-timing-function); }
+  .lamp-card:hover { border-color: var(--color-border-strong); }
+  .lamp-card .glow { border-radius: 0; }
+  .lamp-card-words { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-1) var(--spacing-3); padding: var(--spacing-3); }
+  .lamp-card-words > .muted { inline-size: 100%; }
+  .lamp-card-words > .status { margin-block-start: var(--spacing-2); }
+  .lamp-card h3 a { text-decoration: none; }
+  .lamp-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .lamp-card h3 a:focus-visible { outline: none; }
+  .lamp-card:focus-within { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+  .status { display: inline-flex; align-items: start; gap: var(--spacing-2); inline-size: fit-content; padding: var(--spacing-1) var(--spacing-3) var(--spacing-1) var(--spacing-2); border-radius: var(--component-status-rounded); background: var(--color-surface-sunken); color: var(--color-text-muted); font: var(--typography-dense); font-weight: 600; }
+  .status .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+  .status-progress { background: var(--color-accent-subtle); color: var(--color-accent); }
+  .status-success { background: var(--color-success-subtle); color: var(--color-success); }
+  .status-warning { background: var(--color-warning-subtle); color: var(--color-warning); }
+  .status-danger { background: var(--color-danger-subtle); color: var(--color-danger); }
+
+  .notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-3); max-inline-size: 48rem; padding: var(--spacing-4); border: 1px solid; border-radius: var(--component-notice-rounded); }
+  .notice > div { display: grid; gap: var(--spacing-1); justify-items: start; color: var(--color-text); }
+  .notice-title { font-weight: 600; }
+  .notice-info { background: var(--color-accent-subtle); color: var(--color-accent); }
+  .notice-success { background: var(--color-success-subtle); color: var(--color-success); }
+  .notice-warning { background: var(--color-warning-subtle); color: var(--color-warning); }
+  .notice-danger { background: var(--color-danger-subtle); color: var(--color-danger); }
+
+  /* Forms. */
+  .field { display: grid; gap: var(--spacing-1); align-content: start; min-inline-size: 0; }
+  .field label, .field-label { font-weight: 600; }
+  .hint { color: var(--color-text-muted); font: var(--typography-dense); }
+  .input { inline-size: 100%; min-block-size: 3rem; padding: var(--spacing-2) var(--spacing-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-control); background: var(--color-surface-raised); }
+  textarea.input { min-block-size: 7rem; resize: vertical; }
+  .input:hover { border-color: var(--color-text); }
+  .field-wrong .input { border: 2px solid var(--color-danger); }
+  .field-error { display: flex; gap: var(--spacing-2); color: var(--color-danger); font: var(--typography-dense); font-weight: 600; }
+  .field-error .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+  .form { display: grid; gap: var(--spacing-6); max-inline-size: 38rem; }
+  .form-group { display: grid; gap: var(--spacing-4); }
+  .form-group > legend, .form-group > h2 { font: var(--typography-heading); margin-block-end: var(--spacing-3); }
+  .form-grid { display: grid; gap: var(--spacing-4); }
+  .code-input { max-inline-size: 12rem; font: var(--typography-title); letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+  .choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--spacing-3); align-items: start; padding: var(--spacing-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-surface); background: var(--color-surface-raised); cursor: pointer; }
+  .choice:hover { border-color: var(--color-text); }
+  .choice:has(input:checked) { border-color: var(--color-accent); outline: 1px solid var(--color-accent); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .choice b { display: block; }
+  .choices { display: grid; gap: var(--spacing-3); }
+  input[type="radio"], input[type="checkbox"] { inline-size: 1.375rem; block-size: 1.375rem; margin: 1px 0 0; accent-color: var(--color-accent); flex: none; }
+  .check { display: flex; align-items: center; gap: var(--spacing-3); min-block-size: var(--spacing-target); cursor: pointer; }
+  .check .muted { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .error-list { display: grid; }
+  .error-list a { display: inline-flex; align-items: center; min-block-size: var(--spacing-target); }
+
+  .facts { display: grid; }
+  .facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--spacing-3); padding-block: var(--spacing-3); border-block-start: 1px solid var(--color-border); }
+  .facts dt { color: var(--color-text-muted); }
+  .facts-prices > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .facts-prices dt { color: inherit; }
+  .facts-prices dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .sums { display: grid; gap: var(--spacing-2); font-variant-numeric: tabular-nums; }
+  .sums > div { display: flex; justify-content: space-between; gap: var(--spacing-4); }
+  .sums .sum-total { padding-block-start: var(--spacing-3); border-block-start: 1px solid var(--color-border-strong); font: var(--typography-title); letter-spacing: var(--tracking-title); }
+  .sums .sum-vat { color: var(--color-text-muted); }
+  .mini-lines { display: grid; gap: var(--spacing-4); }
+  .mini-lines li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: var(--spacing-3); align-items: center; }
+  .mini-picture { display: block; align-self: start; inline-size: 4rem; border-radius: var(--radius-control); flex: none; }
+
+  /* Home. The room is drawn to scale: --cm is one centimetre, so a lamp's size is its own. */
+  .home { padding-block: 0; }
+  .hero { background: var(--color-surface-sunken); overflow: hidden; }
+  .hero-words { display: grid; gap: var(--spacing-4); justify-items: start; padding-block: var(--spacing-6) var(--spacing-5); }
+  .room { --cm: 1.95px; --wide: 150; direction: ltr; position: relative; block-size: calc(186 * var(--cm)); inline-size: calc(var(--wide) * var(--cm)); margin-inline: auto; }
+  .room::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: -100vw; block-size: 1px; background: var(--color-border-strong); }
+  .room img { position: absolute; max-inline-size: none; }
+  .room-glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--color-lamplight) 0, var(--color-lamplight-soft) 42%, transparent); }
+  .room-bue { inline-size: calc(176.7 * var(--cm)); inset-block-end: calc(-11 * var(--cm)); inset-inline-start: calc(-18 * var(--cm)); }
+  .room-bue-glow { inline-size: calc(130 * var(--cm)); block-size: calc(130 * var(--cm)); inset-block-start: calc(21 * var(--cm)); inset-inline-start: calc(5 * var(--cm)); }
+  .room-klokke { inline-size: calc(78.3 * var(--cm)); inset-block-start: 0; inset-inline-start: calc(88 * var(--cm)); }
+  .room-klokke-glow { inline-size: calc(90 * var(--cm)); block-size: calc(90 * var(--cm)); inset-block-start: calc(-8 * var(--cm)); inset-inline-start: calc(82 * var(--cm)); }
+  .room-wide { display: none; }
+  .room-floor { block-size: 1px; background: var(--color-border-strong); }
+  .hero-note { padding-block: var(--spacing-3); color: var(--color-text-muted); font: var(--typography-dense); }
+  .band { padding-block: var(--spacing-7); }
+  .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--spacing-2) var(--spacing-5); margin-block-end: var(--spacing-5); }
+  .band-raised { background: var(--color-surface-raised); border-block: 1px solid var(--color-border); }
+  .anatomy { display: grid; gap: var(--spacing-6); }
+  .anatomy-words { display: grid; gap: var(--spacing-4); align-content: start; }
+  .anatomy-words .btn { justify-self: start; }
+  .drawing { inline-size: 100%; max-inline-size: 30rem; margin-inline: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .drawing .solid { fill: var(--color-surface); }
+  .drawing .thin { stroke-width: 1.25; }
+  .drawing .axis { stroke: var(--color-border-strong); stroke-width: 1.25; stroke-dasharray: 2 6; }
+  .drawing .lead { stroke: var(--color-border-strong); stroke-width: 1.25; }
+  .drawing .tube-edge { stroke-width: 12; stroke-linecap: butt; }
+  .drawing .tube { stroke: var(--color-surface); stroke-width: 8; stroke-linecap: butt; }
+  .drawing .wire { stroke-width: 3; }
+  .drawing .bulb { fill: var(--color-lamplight); }
+  .drawing .numbers circle { fill: var(--color-surface-raised); stroke-width: 1.5; }
+  .drawing .numbers text { fill: currentColor; stroke: none; text-anchor: middle; font: var(--typography-dense); font-weight: 700; }
+  .part-list { display: grid; }
+  .part-list li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: var(--spacing-3); align-items: baseline; padding-block: var(--spacing-3); border-block-start: 1px solid var(--color-border); }
+  .part-number { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+  .part-list p { color: var(--color-text-muted); }
+  .part-list h3 { font: var(--typography-body); font-weight: 600; }
+  .costs { inline-size: 100%; border-collapse: collapse; }
+  .costs caption { text-align: start; font: var(--typography-title); letter-spacing: var(--tracking-title); padding-block-end: var(--spacing-4); }
+  .costs th, .costs td { padding: var(--spacing-4) var(--spacing-3) var(--spacing-4) 0; border-block-start: 1px solid var(--color-border); text-align: start; vertical-align: top; }
+  .costs thead th { border: 0; padding-block: 0 var(--spacing-3); color: var(--color-text-muted); font-weight: 500; }
+  .costs tbody th { font-weight: 600; }
+  .costs-note { display: none; }
+  .costs :is(th, td):last-child { padding-inline-end: 0; }
+  .cookies { background: var(--color-surface-raised); border-block-end: 1px solid var(--color-border-strong); }
+  .cookies .wrap { display: grid; gap: var(--spacing-4); padding-block: var(--spacing-5); }
+  .cookies .words { display: grid; gap: var(--spacing-1); }
+
+  /* Text pages: the promise, and help. */
+  .page-head { display: grid; gap: var(--spacing-3); margin-block-end: var(--spacing-6); }
+  .text { display: grid; gap: var(--spacing-7); }
+  .text section { display: grid; gap: var(--spacing-3); align-content: start; justify-items: start; }
+  .text section > .facts, .text section > .steps-list { inline-size: 100%; }
+  .steps-list { display: grid; gap: var(--spacing-5); counter-reset: step; }
+  .steps-list li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--spacing-1) var(--spacing-3); }
+  .steps-list li::before { content: counter(step); font: var(--typography-title); color: var(--color-text-muted); grid-row: span 2; }
+  .side-nav { display: flex; flex-wrap: wrap; column-gap: var(--spacing-5); border-block-end: 1px solid var(--color-border); margin-block-end: var(--spacing-6); }
+
+  /* The list of lamps, its filters, and the search. */
+  .shop-head { display: grid; gap: var(--spacing-2); margin-block-end: var(--spacing-5); }
+  .shop { display: grid; gap: var(--spacing-5); }
+  .shop-bar { display: grid; gap: var(--spacing-3); margin-block-end: var(--spacing-5); }
+  .sort { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1) var(--spacing-3); }
+  .sort .input { flex: 1 1 9rem; inline-size: auto; }
+  .sort label { white-space: nowrap; }
+  .filters-btn { inline-size: 100%; }
+  .filter-panel { display: grid; gap: var(--spacing-5); padding-block-start: var(--spacing-4); }
+  .filter-panel legend { font-weight: 600; margin-block-end: var(--spacing-1); }
+  .picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-3); }
+  .btn-picked { padding-inline: var(--spacing-3); background: var(--color-accent-subtle); border-color: var(--color-accent); color: var(--color-accent); }
+  .empty { display: grid; gap: var(--spacing-4); justify-items: start; padding: var(--spacing-6) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-surface-raised); }
+  .bone { background: var(--color-surface-sunken); border-radius: var(--radius-control); min-block-size: 1.25rem; }
+  .bone-picture { aspect-ratio: 1; border-radius: 0; }
+  .bone-short { inline-size: 45%; }
+  .search-form { display: grid; gap: var(--spacing-2); max-inline-size: 44rem; margin-block-end: var(--spacing-6); }
+  .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-2); }
+  .results { display: grid; gap: var(--spacing-7); }
+  .results > section { display: grid; gap: var(--spacing-3); }
+  .rows { display: grid; }
+  .row { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: var(--spacing-1) var(--spacing-4); align-items: center; padding-block: var(--spacing-4); border-block-start: 1px solid var(--color-border); }
+  .row > .glow { border-radius: var(--radius-control); }
+  .row > .btn { grid-column: 2 / -1; justify-self: start; margin-block-start: var(--spacing-2); }
+  .row h3 { font: var(--typography-body); font-weight: 600; }
+  .row-words { display: grid; gap: var(--spacing-1); }
+  .row-help { grid-template-columns: auto minmax(0, 1fr); }
+  .parts-pick { display: grid; gap: var(--spacing-2); max-inline-size: 24rem; }
+  .parts { display: grid; gap: var(--spacing-6); }
+  .parts .part-list li { grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
+  .parts .part-list .btn { grid-column: 2 / -1; justify-self: start; }
+
+  /* One lamp. */
+  .product { display: grid; gap: var(--spacing-5); }
+  .product-picture { border-radius: var(--radius-surface); }
+  .product-picture img { inline-size: 100%; max-inline-size: 44rem; margin-inline: auto; }
+  .product-words { display: grid; gap: var(--spacing-5); align-content: start; }
+  .crumb { margin-block-end: var(--spacing-3); }
+  .account-body > :is(.crumb, .crumb-inert) { margin-block-end: calc(-1 * var(--spacing-5)); }
+  .crumb-inert .crumb { margin: 0; }
+  main:has(.crumb) { padding-block-start: var(--spacing-3); }
+  .product-name { display: grid; gap: var(--spacing-2); justify-items: start; }
+  .product-price { font: var(--typography-body); margin-block-start: var(--spacing-2); }
+  .product-price .price { font: var(--typography-title); letter-spacing: var(--tracking-title); }
+  .buy { display: grid; gap: var(--spacing-4); }
+  .buy-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--spacing-3); align-items: end; }
+  .buy-row .input { min-block-size: 3.25rem; }
+  .promises { display: grid; border-block-end: 1px solid var(--color-border); }
+  .promises li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-3); padding-block: var(--spacing-3); border-block-start: 1px solid var(--color-border); }
+  .promises b { display: block; }
+  .product-facts { display: grid; gap: var(--spacing-7); margin-block-start: var(--spacing-7); }
+  .product-facts h2 { font: var(--typography-title); letter-spacing: var(--tracking-title); margin-block-end: var(--spacing-4); }
+  .product-facts section { min-inline-size: 0; }
+  .plain-list li { padding-block: var(--spacing-3); border-block-start: 1px solid var(--color-border); }
+  .energy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-4); align-items: center; margin-block-end: var(--spacing-4); }
+  .energy-class { display: grid; place-items: center; inline-size: 4rem; block-size: 3.25rem; border: 2px solid var(--color-text); border-radius: var(--radius-control); font: var(--typography-title); }
+  .notify { display: grid; gap: var(--spacing-4); padding: var(--spacing-5) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-surface-raised); }
+
+  .scrim { position: fixed; inset: 0; background: var(--color-scrim); display: flex; align-items: flex-start; justify-content: center; }
+  .sheet { position: relative; margin: 0; inline-size: 100%; max-inline-size: 30rem; padding: var(--spacing-5) var(--spacing-4); border: 1px solid var(--color-border); border-radius: 0 0 var(--radius-sheet) var(--radius-sheet); background: var(--color-surface-raised); color: var(--color-text); display: grid; gap: var(--spacing-5); }
+  .sheet-head { display: flex; align-items: start; justify-content: space-between; gap: var(--spacing-3); }
+  .sheet-head h2 { font: var(--typography-title); letter-spacing: var(--tracking-title); }
+  .sheet-line { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--spacing-4); align-items: center; }
+  .sheet-actions { display: grid; gap: var(--spacing-3); }
+
+  /* Cart and checkout. */
+  .cart, .checkout { display: grid; gap: var(--spacing-6); }
+  .cart > *, .checkout > * { min-inline-size: 0; }
+  .cart-lines { display: grid; }
+  .cart-line { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--spacing-3) var(--spacing-4); padding-block: var(--spacing-5); border-block-start: 1px solid var(--color-border); }
+  .cart-picture { align-self: start; }
+  .cart-words { display: grid; gap: var(--spacing-1); align-content: start; }
+  .cart-tools { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-3); margin-block-start: var(--spacing-2); }
+  .cart-tools .input { inline-size: 4.5rem; min-block-size: var(--spacing-target); padding-block: 0; }
+  .cart-price { grid-column: 2; }
+  .cart-gone .cart-picture img { opacity: 0.45; }
+  .cart-end, .order-summary-panel { display: grid; gap: var(--spacing-5); padding: var(--spacing-5) var(--spacing-4); border-radius: var(--radius-surface); background: var(--component-summary-background-color); }
+  .order-summary-btn { display: flex; align-items: center; gap: var(--spacing-3); inline-size: 100%; min-block-size: 3.25rem; padding: var(--spacing-2) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--component-summary-background-color); text-align: start; cursor: pointer; }
+  .order-summary-btn .price { margin-inline-start: auto; }
+  .order-summary-btn[aria-expanded="true"] { border-end-start-radius: 0; border-end-end-radius: 0; }
+  .order-summary-btn[aria-expanded="true"] + .order-summary-panel { border-start-start-radius: 0; border-start-end-radius: 0; }
+  .order-summary-btn[aria-expanded="true"] .icon { transform: scaleY(-1); }
+  .checkout-form { display: grid; gap: var(--spacing-6); max-inline-size: 38rem; }
+  .sent-to { display: grid; border-block-end: 1px solid var(--color-border); }
+  .sent-to > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--spacing-3); align-items: center; padding-block: var(--spacing-2); border-block-start: 1px solid var(--color-border); }
+  .sent-to dt { color: var(--color-text-muted); grid-column: 1; }
+  .sent-to dd:last-child { grid-column: 2; grid-row: 1 / span 2; }
+  .card-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); padding: var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-surface-raised); }
+  .waiting { display: grid; gap: var(--spacing-5); max-inline-size: 38rem; }
+  .bank-card { display: grid; gap: var(--spacing-4); padding: var(--spacing-5) var(--spacing-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-surface); background: var(--color-surface-raised); }
+  .done { display: grid; gap: var(--spacing-6); }
+
+  .stack-tight { display: grid; gap: var(--spacing-2); }
+  .stack-loose { display: grid; gap: var(--spacing-6); align-content: start; }
+  .page-head-tight { display: grid; gap: var(--spacing-2); }
+  .after-notice { margin-block-end: var(--spacing-6); }
+  .hint a { display: inline; }
+  .sums-boxed { padding: var(--spacing-4); border-radius: var(--radius-surface); background: var(--component-summary-background-color); }
+  .sums-boxed .sum-total { border: 0; padding: 0; }
+  .parts-title { margin-block-end: var(--spacing-4); }
+  .parts-note { margin-block-start: var(--spacing-4); }
+
+  /* Account. */
+  .account { display: grid; gap: var(--spacing-6); grid-template-columns: minmax(0, 1fr); }
+  .account-nav { display: flex; flex-wrap: wrap; column-gap: var(--spacing-5); border-block-end: 1px solid var(--color-border); }
+  .account-nav a, .side-nav button { display: flex; align-items: center; min-block-size: var(--spacing-target); border-block-end: 3px solid transparent; color: var(--color-text-muted); text-decoration: none; }
+  .side-nav button { padding: 0; border: 0; border-block-end: 3px solid transparent; background: transparent; cursor: pointer; }
+  .account-nav a:hover, .side-nav button:hover { color: var(--color-text); }
+  .account-nav a[aria-current], .side-nav button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-text); font-weight: 600; }
+  .account-body { display: grid; gap: var(--spacing-6); align-content: start; }
+  .order-rows { display: grid; }
+  .order-row { position: relative; display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--spacing-2) var(--spacing-4); padding-block: var(--spacing-5); border-block-start: 1px solid var(--color-border); }
+  .order-row > .status, .order-row > .price { grid-column: 2; }
+  .order-row h2 a { text-decoration: none; }
+  .order-row h2 a::after { content: ""; position: absolute; inset: 0; }
+  .order-row:hover h2 a { text-decoration: underline; text-underline-offset: 0.25em; }
+  .order-head { display: grid; gap: var(--spacing-1); justify-items: start; }
+  .order-steps { display: grid; gap: var(--spacing-5); }
+  .order-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-3); }
+  .step-done .icon { color: var(--color-success); }
+  .step-now .icon { color: var(--color-accent); }
+  .step-later { color: var(--color-text-muted); }
+  .panel { display: grid; gap: var(--spacing-4); padding: var(--spacing-5) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-surface-raised); justify-items: start; align-content: start; }
+  .panel > :is(.sums, .mini-lines, .facts, .order-steps, .form-group, .choices) { inline-size: 100%; }
+  .order-parts { display: grid; gap: var(--spacing-5); }
+  .sign-in { display: grid; gap: var(--spacing-6); }
+  .sign-in-picture { display: none; }
+
+  .problem { display: grid; gap: var(--spacing-5); justify-items: center; text-align: center; padding-block: var(--spacing-5) var(--spacing-7); }
+  .problem-picture { inline-size: 15rem; }
+  .problem-words { display: grid; gap: var(--spacing-4); justify-items: center; }
+  .problem .actions { justify-content: center; }
+
+  /* Text at 200% on a phone: what stood side by side stands in one column, so no word breaks and nothing is cut. */
+  @container frame (max-width: 16rem) {
+    .facts > div, .facts-prices > div, .notice, .sent-to > div, .cart-line, .order-row, .row, .row-help, .mini-lines li, .buy-row, .energy, .sheet-line, .search-row { grid-template-columns: minmax(0, 1fr); }
+    .sent-to dd:last-child, .cart-price, .order-row > :is(.status, .price), .row > .btn { grid-column: 1; grid-row: auto; }
+    .row > .glow, .cart-picture, .sheet-line > .glow { inline-size: 5.5rem; }
+    .choice { grid-template-columns: auto minmax(0, 1fr); }
+    .choice > .icon { display: none; }
+    .choice > .price { grid-column: 2; }
+    .part-list li, .parts .part-list li { grid-template-columns: 1.25rem minmax(0, 1fr); }
+    .part-list .price, .parts .part-list .btn { grid-column: 2; justify-self: start; }
+    .order-summary-btn { flex-wrap: wrap; }
+    .sums > div { flex-wrap: wrap; justify-content: space-between; column-gap: var(--spacing-3); }
+    .steps-list li { grid-template-columns: minmax(0, 1fr); }
+    .costs, .costs :is(tbody, tr, th, td, caption) { display: block; }
+    .costs thead { display: none; }
+    .costs td { border: 0; padding-block: 0 var(--spacing-2); }
+    .costs td::before { color: var(--color-text-muted); }
+    .costs td:nth-of-type(1)::before { content: "First 10 years: "; }
+    .costs td:nth-of-type(2)::before { content: "After that: "; }
+    .btn:not(.btn-quiet) { padding-inline: var(--spacing-3); }
+    .shop, .shop-bar, .problem, .problem-words, .lamp-group { grid-template-columns: minmax(0, 1fr); }
+    .shop > *, .sort .input { min-inline-size: 0; }
+    .sort { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .sort .input { inline-size: 100%; }
+    .problem-picture { inline-size: 100%; }
+    .code-input { max-inline-size: none; padding-inline: var(--spacing-2); letter-spacing: 0.05em; }
+  }
+
+  @container frame (min-width: 40rem) {
+    .wrap { padding-inline: var(--spacing-6); }
+    .lamp-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--spacing-5); }
+    .lamp-card-words { padding: var(--spacing-4); }
+    .brand { gap: var(--spacing-2); font: var(--typography-title); letter-spacing: var(--tracking-title); }
+    .brand-mark { inline-size: 1.75rem; block-size: 1.75rem; }
+    .btn-large { inline-size: auto; }
+    .stack-tight > .btn { justify-self: start; }
+    .form-grid, .card-fields { align-items: end; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-grid .wide, .card-fields .wide { grid-column: 1 / -1; }
+    .hero-words { padding-block: var(--spacing-7) var(--spacing-6); max-inline-size: 38rem; }
+    .room { --cm: 2.4px; --wide: 274; }
+    .room-wide { display: block; }
+    .room-bue { inset-inline-start: calc(130 * var(--cm)); }
+    .room-bue-glow { inset-inline-start: calc(153 * var(--cm)); }
+    /* The table: 160 cm long, 72 cm high. Strek hangs over it, and Sopp stands at its end. */
+    .room-table { position: absolute; inset-block-end: 0; inset-inline-start: 0; inline-size: calc(160 * var(--cm)); block-size: calc(72 * var(--cm)); border: solid var(--color-border-strong); border-width: calc(3 * var(--cm)) 0 0; }
+    .room-table::before, .room-table::after { content: ""; position: absolute; inset-block: 0; inline-size: calc(3 * var(--cm)); background: var(--color-border-strong); }
+    .room-table::before { inset-inline-start: calc(12 * var(--cm)); }
+    .room-table::after { inset-inline-end: calc(12 * var(--cm)); }
+    .room-strek { inline-size: calc(153.8 * var(--cm)); inset-block-start: 0; inset-inline-start: calc(3 * var(--cm)); }
+    .room-strek-glow { inline-size: calc(190 * var(--cm)); block-size: calc(96 * var(--cm)); inset-block-start: calc(14 * var(--cm)); inset-inline-start: calc(-15 * var(--cm)); }
+    .room-sopp { inline-size: calc(47.6 * var(--cm)); inset-block-end: calc(67 * var(--cm)); inset-inline-start: calc(14 * var(--cm)); }
+    .room-sopp-glow { inline-size: calc(64 * var(--cm)); block-size: calc(64 * var(--cm)); inset-block-end: calc(63 * var(--cm)); inset-inline-start: calc(6 * var(--cm)); }
+    .room-klokke, .room-klokke-glow { display: none; }
+    .band { padding-block: var(--spacing-8); }
+    .costs-note { display: block; font-weight: 400; color: var(--color-text-muted); }
+    .cookies .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+    .checkout-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+    .shop-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+    .filters-btn { inline-size: auto; }
+    .filter-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .filter-panel .btn { justify-self: start; grid-column: 1 / -1; }
+    .row > .btn { grid-column: auto; margin: 0; }
+    .row { grid-template-columns: 5.5rem minmax(0, 1fr) auto auto; }
+    .row-help { grid-template-columns: auto minmax(0, 1fr); }
+    .parts .part-list li { grid-template-columns: 1.75rem minmax(0, 1fr) auto auto; align-items: center; }
+    .parts .part-list .btn { grid-column: auto; }
+    .sheet { padding: var(--spacing-5); }
+    .cart-line { grid-template-columns: 8rem minmax(0, 1fr) auto; }
+    .cart-price { grid-column: 3; grid-row: 1; }
+    .cart-end, .order-summary-panel, .panel, .notify, .bank-card, .empty { padding: var(--spacing-5); }
+    .order-row { grid-template-columns: 5.5rem minmax(0, 1fr) auto; }
+    .order-row .mini-picture { inline-size: 5.5rem; }
+    .order-row > .mini-picture, .order-row > .order-row-words { grid-row: 1 / span 2; }
+    .order-row > .status, .order-row > .price { grid-column: 3; justify-self: end; }
+    .order-row > .status { align-self: start; }
+    .order-row > .price { align-self: end; }
+    .order-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .steps { order: 0; flex: 0 1 auto; border: 0; margin-inline-start: var(--spacing-6); }
+    .problem-picture { inline-size: 20rem; }
+  }
+
+  @container frame (min-width: 60rem) {
+    main { padding-block: var(--spacing-7) var(--spacing-8); }
+    .home { padding-block: 0; }
+    .site-bar { min-block-size: 5rem; }
+    .menu-btn { display: none; }
+    .site-nav, .site-nav[hidden] { display: flex !important; order: 0; flex: 0 1 auto; gap: var(--spacing-5); padding: 0; margin-inline-start: var(--spacing-7); }
+    .site-nav a { min-block-size: var(--spacing-target); border: 0; font: var(--typography-body); font-weight: 500; }
+    .site-nav a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+    .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+    .hero > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; }
+    .hero-words { padding-inline-end: var(--spacing-5); }
+    .room { --cm: 2.1px; margin-inline: auto 0; }
+    .room::before { display: none; }
+    .lamp-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-top { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .anatomy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--spacing-8); align-items: center; }
+    .shop { grid-template-columns: 15rem minmax(0, 1fr); gap: var(--spacing-7); }
+    .filters-btn { display: none; }
+    .filter-panel, .filter-panel[hidden] { display: grid !important; grid-template-columns: minmax(0, 1fr); padding: 0; }
+    .shop-bar .sort { margin-inline-start: auto; }
+    .product { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--spacing-7); align-items: start; }
+    .product-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8) var(--spacing-7); margin-block-start: var(--spacing-8); }
+    .fact-size { grid-column: 1 / -1; }
+    .facts-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spacing-7); }
+    .parts { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--spacing-8); align-items: start; }
+    .scrim { justify-content: flex-end; padding: var(--spacing-4) var(--spacing-6); }
+    .scrim-middle { justify-content: center; padding-block-start: var(--spacing-8); }
+    .sheet { border-radius: var(--radius-sheet); }
+    .cart, .checkout { grid-template-columns: minmax(0, 1fr) 23rem; gap: var(--spacing-8); align-items: start; }
+    .order-summary { order: 1; }
+    .order-summary-btn { display: none; }
+    .order-summary-panel, .order-summary-panel[hidden] { display: grid !important; }
+    .cart-end { padding: var(--spacing-5); }
+    .done { grid-template-columns: minmax(0, 1fr) 25rem; gap: var(--spacing-8); align-items: start; }
+    .account { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--spacing-8); }
+    .account-nav { display: grid; align-content: start; border: 0; }
+    .account-nav a { border: 0; padding-inline-start: var(--spacing-3); border-inline-start: 3px solid var(--color-border); }
+    .sign-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); align-items: center; }
+    .sign-in-picture { display: block; }
+    .text-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-7) var(--spacing-8); }
+    .problem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: start; align-items: center; min-block-size: 32rem; }
+    .problem-picture { inline-size: 26rem; }
+    .problem-words, .problem .actions { justify-items: start; justify-content: start; }
+  }
+
+  @container frame (min-width: 76rem) {
+    .room { --cm: 2.95px; }
+    .lamp-grid { gap: var(--spacing-6); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- The icons, one set: 24 units square, drawn with the text's colour. -->
+<svg hidden aria-hidden="true">
+  <symbol id="i-brand" viewBox="0 0 32 32"><path d="M16 2v5M5 21a11 13 0 0 1 22 0z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 25a4 4 0 0 0 8 0z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M5 8.500h14l1 11.500H4z"/><path d="M8.500 11V7.500a3.500 3.500 0 0 1 7 0V11"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10.500v4M12 17.200v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11.500v4.500M12 8v.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><path d="M3 6.500h11v10H3zM14 10h4l3 3.500v3h-7"/><circle cx="7.500" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4"/><path d="M4 9h10.500a5 5 0 0 1 0 10H8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M15.500 4a5 5 0 0 0-5.200 6.700L4 17v3h3l6.300-6.300A5 5 0 0 0 20 8.500l-3 2.500-3-1-1-3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.500" cy="8" r="2.500"/><circle cx="8.500" cy="16" r="2.500"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5.500 11h13v9h-13zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.500 3h9v18h-9zM11 18h2"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3.500h8l4 4v13H6zM9 11h6M9 15h6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol>
+</svg>
+
+<section data-proto-screen="home" data-proto-title="Home" data-proto-initial="ready">
+  <div data-proto-state="ready" data-testid="home-ready">
+    <div data-proto-use="s-header" data-proto-arg-at="home" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <div data-proto-use="s-home" data-proto-arg-at="home"></div>
+    <div data-proto-use="s-footer" data-proto-arg-at="home"></div>
+  </div>
+  <!-- The choice stands in the page, above everything and over nothing, and both answers weigh the same. -->
+  <div data-proto-state="cookies" data-testid="home-cookies">
+    <section class="cookies" aria-labelledby="cookies-title">
+      <div class="wrap">
+        <div class="words">
+          <h2 id="cookies-title">May we count your visit?</h2>
+          <p>We would keep one number for 30 days, to see which pages help. The shop works the same either way, and the cookies your cart needs are always on.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="home/ready" data-testid="cookies-refuse">Refuse counting</button>
+          <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="home/ready" data-testid="cookies-allow">Allow counting</button>
+          <a class="link" href="#top" data-proto-go="help/privacy" data-testid="cookies-more">What we keep</a>
+        </div>
+      </div>
+    </section>
+    <div data-proto-use="s-header" data-proto-arg-at="home-cookies" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+    <div data-proto-use="s-home" data-proto-arg-at="home-cookies"></div>
+    <div data-proto-use="s-footer" data-proto-arg-at="home-cookies"></div>
+  </div>
+</section>
+
+<section data-proto-screen="promise" data-proto-title="Repairs" data-proto-parent="home">
+  <div data-proto-use="s-header" data-proto-arg-at="repair" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+  <main data-proto-state="ready" data-testid="promise-ready">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 class="display">Repaired free for 10&nbsp;years</h1>
+        <p class="lead">If a Halden lamp stops working in its first 10 years, we mend it. You pay nothing for the part, the work, or the post.</p>
+      </div>
+      <div class="text">
+        <div data-proto-use="s-costs"></div>
+        <div class="text text-two">
+          <section>
+            <h2 class="title">How a repair goes</h2>
+            <ol class="steps-list">
+              <li><h3>Tell us what is wrong</h3><p>Pick the lamp from your orders, or type the number under its base. Most faults are a bulb, a switch, or a spring.</p></li>
+              <li><h3>We send the part, or a label</h3><p>If you can do it with the key from the box, the part comes with a drawing. If not, a paid label comes, and the lamp goes to Leith.</p></li>
+              <li><h3>It is back in 7 working days</h3><p>We test it for 8 hours before it leaves. The repair card lists what we changed, and who did it.</p></li>
+            </ol>
+            <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:repair/request" data-testid="repair-ask">Ask for a repair</button>
+          </section>
+          <section>
+            <h2 class="title">What the promise covers</h2>
+            <dl class="facts">
+              <div><dt>Covered</dt><dd>Switches, cables, lamp holders, springs, joints, and paint that lifts by itself</dd></div>
+              <div><dt>Not covered</dt><dd>Bulbs, and a lamp that was dropped. We still mend it, and you pay for the part.</dd></div>
+              <div><dt>Bought second-hand</dt><dd>Covered. The promise goes with the lamp, not with the person.</dd></div>
+              <div><dt>Older than 10 years</dt><dd>We mend it for the part and £24 for the work.</dd></div>
+              <div><dt>Your legal rights</dt><dd>They stand beside this promise, and it takes nothing from them.</dd></div>
+            </dl>
+            <a class="link" href="#top" data-proto-go="shop:parts/bue" data-testid="repair-parts">Find a spare part</a>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="repair"></div>
+</section>
+
+<section data-proto-screen="help" data-proto-title="Help" data-proto-parent="home">
+  <div data-proto-use="s-header" data-proto-arg-at="help" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+  <main data-proto-state="delivery" data-testid="help-delivery">
+    <div class="wrap">
+      <div data-proto-use="s-help-nav" data-proto-arg-at="help-delivery" data-proto-arg-delivery="true" data-proto-arg-contact="false" data-proto-arg-privacy="false" data-proto-arg-terms="false"></div>
+      <div class="page-head"><h1>Delivery and returns</h1><p class="lead">Order by 14:00 on a working day and it leaves Leith the same day.</p></div>
+      <div class="text text-two">
+        <section>
+          <h2>Delivery</h2>
+          <dl class="facts">
+            <div><dt>Standard</dt><dd>£6.90, free from £150. 2 working days, Saturdays too.</dd></div>
+            <div><dt>A day you choose</dt><dd>£12.50. You get a 2-hour slot by text that morning.</dd></div>
+            <div><dt>Collect</dt><dd>Free, from Leith or Bristol, ready in 1 working day.</dd></div>
+            <div><dt>Highlands and islands</dt><dd>The same price, and 4 working days.</dd></div>
+            <div><dt>Outside the UK</dt><dd>We do not send there yet.</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>Returns</h2>
+          <dl class="facts">
+            <div><dt>How long</dt><dd>30 days from the day it arrives, for any reason.</dd></div>
+            <div><dt>What it costs</dt><dd>Nothing. We pay for the label.</dd></div>
+            <div><dt>Used lamps</dt><dd>You may light it and see. We take a lamp back if it can be sold again.</dd></div>
+            <div><dt>Your refund</dt><dd>To the card you paid with, within 3 working days of the lamp reaching us.</dd></div>
+          </dl>
+          <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:return/choose" data-testid="help-return">Return something</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="contact" data-testid="help-contact">
+    <div class="wrap">
+      <div data-proto-use="s-help-nav" data-proto-arg-at="help-contact" data-proto-arg-delivery="false" data-proto-arg-contact="true" data-proto-arg-privacy="false" data-proto-arg-terms="false"></div>
+      <div class="page-head"><h1>Contact</h1><p class="lead">A person answers, Monday to Friday, 9:00 to 17:00.</p></div>
+      <div class="text text-two">
+        <section>
+          <h2>Write or call</h2>
+          <dl class="facts">
+            <div><dt>Phone</dt><dd data-proto-text="shop.phone"></dd></div>
+            <div><dt>Email</dt><dd data-proto-text="shop.email"></dd></div>
+            <div><dt>Answered</dt><dd>Within 1 working day. Have your order number to hand if you have one.</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>Come in</h2>
+          <dl class="facts">
+            <div><dt>Leith workshop</dt><dd><span data-proto-text="shop.address"></span>. Tuesday to Saturday, 10:00 to 17:00.</dd></div>
+            <div><dt>Bristol studio</dt><dd><span data-proto-text="shop.studio"></span>. Thursday to Saturday, 11:00 to 17:00.</dd></div>
+            <div><dt>Getting in</dt><dd>Both have a level door. Bristol has a quiet hour from 11:00 to 12:00.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="privacy" data-testid="help-privacy">
+    <div class="wrap">
+      <div data-proto-use="s-help-nav" data-proto-arg-at="help-privacy" data-proto-arg-delivery="false" data-proto-arg-contact="false" data-proto-arg-privacy="true" data-proto-arg-terms="false"></div>
+      <div class="page-head"><h1>Privacy</h1><p class="lead">We keep what an order and a repair need, and we sell none of it.</p></div>
+      <div class="text text-two">
+        <section>
+          <h2>What we keep, and for how long</h2>
+          <dl class="facts">
+            <div><dt>Orders</dt><dd>6 years, because tax law asks for it</dd></div>
+            <div><dt>Repairs</dt><dd>As long as the lamp's promise runs</dd></div>
+            <div><dt>Your address</dt><dd>With the order, for the courier</dd></div>
+            <div><dt>Card numbers</dt><dd>Never. Our bank holds them, and we see the last 4 digits.</dd></div>
+            <div><dt>Counting cookie</dt><dd>30 days, and only if you allow it</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>What you can do</h2>
+          <p>Take a copy of everything, or have it deleted. Both are in your account and neither needs an email to us.</p>
+          <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:data/ready" data-testid="help-your-data">See your data</button>
+          <p>If we get it wrong, you can complain to the Information Commissioner's Office.</p>
+          <a class="link" href="#top" data-proto-go="home/cookies" data-testid="help-cookies">Change your cookie choice</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="terms" data-testid="help-terms">
+    <div class="wrap">
+      <div data-proto-use="s-help-nav" data-proto-arg-at="help-terms" data-proto-arg-delivery="false" data-proto-arg-contact="false" data-proto-arg-privacy="false" data-proto-arg-terms="true"></div>
+      <div class="page-head"><h1>Terms of sale</h1><p class="lead">In force from 1 Sep 2026. Five points, and each one is the whole of it.</p></div>
+      <div class="text">
+        <ol class="steps-list">
+          <li><h2>The price is the price</h2><p>Prices are in pounds, with VAT at 20%. You pay the price shown when you press Pay.</p></li>
+          <li><h2>When the sale is made</h2><p>When we send the lamp. If we cannot send it, we tell you and give your money back.</p></li>
+          <li><h2>Until it reaches you, it is ours</h2><p>A lamp broken or lost on the way is ours to replace.</p></li>
+          <li><h2>You can change your mind</h2><p>For 30 days from the day it arrives. The law gives you 14.</p></li>
+          <li><h2>If something goes wrong</h2><p>These terms follow the law of Scotland, and a buyer elsewhere in the UK keeps the rights of home.</p></li>
+        </ol>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="help"></div>
+</section>
+
+<section data-proto-screen="problem" data-proto-title="Something is wrong" data-proto-parent="home">
+  <div data-proto-use="s-header" data-proto-arg-at="problem" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+  <main data-proto-state="not-found" data-testid="problem-not-found">
+    <div class="wrap">
+      <div data-proto-use="s-problem" data-proto-arg-at="not-found" data-proto-arg-image="pictures.vinge" data-proto-arg-title="No page has this address" data-proto-arg-body="It may have moved, or the link lost a letter. All the lamps are one step away." data-proto-arg-action="See all lamps" data-proto-arg-go="shop:lamps/all" data-proto-arg-other="Search the shop" data-proto-arg-other-go="shop:search/results"></div>
+    </div>
+  </main>
+  <main data-proto-state="offline" data-testid="problem-offline">
+    <div class="wrap">
+      <div data-proto-use="s-problem" data-proto-arg-at="offline" data-proto-arg-image="pictures.maane" data-proto-arg-title="You are offline" data-proto-arg-body="This page needs a connection. What is in your cart is safe on this phone or computer." data-proto-arg-action="Try again" data-proto-arg-go="home/ready" data-proto-arg-other="Look in your cart" data-proto-arg-other-go="checkout:cart/items"></div>
+    </div>
+  </main>
+  <main data-proto-state="closed" data-testid="problem-closed">
+    <div class="wrap">
+      <div data-proto-use="s-problem" data-proto-arg-at="closed" data-proto-arg-image="pictures.strek" data-proto-arg-title="The shop is shut until 07:00" data-proto-arg-body="We are moving it to a new server tonight. Orders already placed go out as planned." data-proto-arg-action="Try again" data-proto-arg-go="home/ready" data-proto-arg-other="Call us about an order" data-proto-arg-other-go="help/contact"></div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="problem"></div>
+</section>
+
+<div data-proto-flow="shop" data-proto-title="Shop"></div>
+<div data-proto-flow="checkout" data-proto-title="Checkout"></div>
+<div data-proto-flow="account" data-proto-title="Account"></div>
+<script type="application/json" data-proto-fixtures>
+{
+  "product": "Halden",
+  "shop": {
+    "company": "Halden Lamps Ltd",
+    "address": "22 Salamander Yard, Leith, Edinburgh EH6 7AB",
+    "studio": "5 Cooper's Row, Bristol BS1 4AB",
+    "phone": "020 7946 0118",
+    "email": "help@example.com"
+  },
+  "promise": {
+    "line": "Buy it once. Mend it as often as it takes.",
+    "short": "Repaired free for 10 years, and every part sold on its own.",
+    "long": "Every Halden lamp comes apart with one key. Each part has its own price, and we repair the whole lamp free for 10 years."
+  },
+  "delivery": {
+    "when": "At your door on Sat 17 Oct 2026.",
+    "cutoff": "Order by 14:00 today. £6.90, or free from £150."
+  },
+  "ines": {
+    "name": "Ines Okafor",
+    "email": "ines@example.com",
+    "address": "14 Tobago Street, Edinburgh EH3 8AB"
+  },
+  "pictures": {
+    "bue": "products/bue.svg",
+    "sopp": "products/sopp.svg",
+    "klokke": "products/klokke.svg",
+    "arm": "products/arm.svg",
+    "maane": "products/maane.svg",
+    "vinge": "products/vinge.svg",
+    "papir": "products/papir.svg",
+    "strek": "products/strek.svg",
+    "bulb": "products/bulb.svg",
+    "shade": "products/shade.svg"
+  },
+  "lamps": [
+    {
+      "id": "bue",
+      "name": "Bue",
+      "what": "Floor lamp, steel and enamel",
+      "price": "£248",
+      "picture": "products/bue.svg",
+      "picture_alt": "Bue: a red dome shade hanging from a tall bowed steel stem on a round base.",
+      "line": "A red enamel shade on a bowed steel stem. It leans over the arm of a chair and leaves the seat clear.",
+      "height": "148 cm",
+      "width": "95 cm, base to shade",
+      "foot_label": "Base",
+      "foot": "46 cm across",
+      "weight": "6.2 kg",
+      "cable": "2.5 m, black cotton",
+      "shade": "Pressed steel, enamelled red, white inside",
+      "frame": "Steel tube, zinc plated",
+      "fitting": "Plugs in. The switch is on the cable.",
+      "box_1": "The lamp, in three pieces",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A 4 mm key, the only tool you need",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Shade",
+      "part_1_price": "£38",
+      "part_2": "E27 bulb, 7 W",
+      "part_2_price": "£9",
+      "part_3": "Cable with switch",
+      "part_3_price": "£14",
+      "part_4": "Base",
+      "part_4_price": "£46",
+      "stock": ""
+    },
+    {
+      "id": "sopp",
+      "name": "Sopp",
+      "what": "Table lamp, spun aluminium",
+      "price": "£129",
+      "picture": "products/sopp.svg",
+      "picture_alt": "Sopp: a wide blue mushroom cap on a tapered blue foot.",
+      "line": "A wide blue cap that throws its light down and out. Low enough to talk over, and no bulb in your eye.",
+      "height": "34 cm",
+      "width": "26 cm",
+      "foot_label": "Base",
+      "foot": "15 cm across",
+      "weight": "1.8 kg",
+      "cable": "2 m, blue cotton",
+      "shade": "Spun aluminium, painted blue",
+      "frame": "Aluminium, painted blue",
+      "fitting": "Plugs in. The switch is on the cable.",
+      "box_1": "The lamp, in two pieces",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A 4 mm key, the only tool you need",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Shade",
+      "part_1_price": "£32",
+      "part_2": "E27 bulb, 7 W",
+      "part_2_price": "£9",
+      "part_3": "Cable with switch",
+      "part_3_price": "£14",
+      "part_4": "Foot",
+      "part_4_price": "£36",
+      "stock": ""
+    },
+    {
+      "id": "arm",
+      "name": "Arm",
+      "what": "Task lamp, sprung arm",
+      "price": "£139",
+      "picture": "products/arm.svg",
+      "picture_alt": "Arm: an ochre shade on a jointed steel arm with a round base.",
+      "line": "It stays where you put it. The spring sits outside the arm, so you can change it in a minute.",
+      "height": "48 cm",
+      "width": "37 cm",
+      "foot_label": "Base",
+      "foot": "23 cm across",
+      "weight": "2.9 kg",
+      "cable": "2 m, black cotton",
+      "shade": "Pressed steel, painted ochre",
+      "frame": "Steel tube, zinc plated",
+      "fitting": "Plugs in. The switch is on the cable.",
+      "box_1": "The lamp, in two pieces",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A 4 mm key, the only tool you need",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Spring",
+      "part_1_price": "£7",
+      "part_2": "Shade",
+      "part_2_price": "£28",
+      "part_3": "Cable with switch",
+      "part_3_price": "£14",
+      "part_4": "Joint",
+      "part_4_price": "£16",
+      "stock": ""
+    },
+    {
+      "id": "vinge",
+      "name": "Vinge",
+      "what": "Wall light, folded steel",
+      "price": "£98",
+      "picture": "products/vinge.svg",
+      "picture_alt": "Vinge: a lilac steel sheet folded into two wings around a light on the wall.",
+      "line": "One sheet of steel, folded twice. Light goes up the wall and down it, and none goes in your eyes.",
+      "height": "23 cm",
+      "width": "32 cm",
+      "foot_label": "Depth",
+      "foot": "11 cm from the wall",
+      "weight": "1.1 kg",
+      "cable": "None. It joins the cable in the wall.",
+      "shade": "Folded steel, painted lilac",
+      "frame": "Steel wall plate",
+      "fitting": "Wired in by an electrician. Works with a wall dimmer.",
+      "box_1": "The light and its wall plate",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A 4 mm key, screws, and wall plugs",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Shade",
+      "part_1_price": "£26",
+      "part_2": "E27 bulb, 7 W",
+      "part_2_price": "£9",
+      "part_3": "Lamp holder",
+      "part_3_price": "£11",
+      "part_4": "Wall plate",
+      "part_4_price": "£13",
+      "stock": ""
+    },
+    {
+      "id": "papir",
+      "name": "Papir",
+      "what": "Pendant, paper and ash",
+      "price": "£72",
+      "picture": "products/papir.svg",
+      "picture_alt": "Papir: a round ribbed paper lantern on a cord.",
+      "line": "Washi paper on ash hoops. It folds flat, so it comes in an envelope, and a new paper takes five minutes.",
+      "height": "38 cm",
+      "width": "45 cm",
+      "foot_label": "Ceiling rose",
+      "foot": "10 cm across",
+      "weight": "0.6 kg",
+      "cable": "2 m, white cotton. Cut it to length.",
+      "shade": "Washi paper, uncoated",
+      "frame": "Ash hoops, steel wire",
+      "fitting": "Wired in by an electrician. Works with a wall dimmer.",
+      "box_1": "The shade, folded flat",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A ceiling rose with its cable",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Paper",
+      "part_1_price": "£18",
+      "part_2": "E27 bulb, 7 W",
+      "part_2_price": "£9",
+      "part_3": "Ash hoops",
+      "part_3_price": "£22",
+      "part_4": "Ceiling rose with cable",
+      "part_4_price": "£19",
+      "stock": ""
+    },
+    {
+      "id": "strek",
+      "name": "Strek",
+      "what": "Linear pendant, aluminium",
+      "price": "£312",
+      "picture": "products/strek.svg",
+      "picture_alt": "Strek: a long slim petrol-blue bar hanging from two cables.",
+      "line": "A metre and a fifth of even light, for a table that seats six. The light source slides out from one end.",
+      "height": "14 cm",
+      "width": "120 cm",
+      "foot_label": "Ceiling rose",
+      "foot": "35 cm long",
+      "weight": "3.4 kg",
+      "cable": "Two of 1.8 m, steel. Adjust them by hand.",
+      "shade": "Drawn aluminium, painted petrol",
+      "frame": "Drawn aluminium",
+      "fitting": "Wired in by an electrician. Works with a wall dimmer.",
+      "box_1": "The lamp and its two cables",
+      "box_2": "One LED strip, 24 W, fitted",
+      "box_3": "A 4 mm key, and a ceiling rose",
+      "energy_class": "E",
+      "source": "LED strip, 24 W, slides out",
+      "energy": "24 kWh",
+      "light": "2,900 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "LED strip, 24 W",
+      "part_1_price": "£44",
+      "part_2": "Driver",
+      "part_2_price": "£31",
+      "part_3": "Cable, one side",
+      "part_3_price": "£12",
+      "part_4": "Ceiling rose",
+      "part_4_price": "£24",
+      "stock": ""
+    }
+  ],
+  "few": [
+    {
+      "id": "klokke",
+      "name": "Klokke",
+      "what": "Pendant, enamelled steel",
+      "price": "£164",
+      "picture": "products/klokke.svg",
+      "picture_alt": "Klokke: a green bell-shaped shade with a brass cap, on a cord.",
+      "line": "A green enamel bell on a brass cap. It lights the table under it and leaves the ceiling dark.",
+      "height": "25 cm",
+      "width": "36 cm",
+      "foot_label": "Ceiling rose",
+      "foot": "10 cm across",
+      "weight": "1.9 kg",
+      "cable": "2 m, black cotton. Cut it to length.",
+      "shade": "Pressed steel, enamelled green, white inside",
+      "frame": "Brass cap",
+      "fitting": "Wired in by an electrician. Works with a wall dimmer.",
+      "box_1": "The lamp, in one piece",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A ceiling rose with its cable",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Shade",
+      "part_1_price": "£42",
+      "part_2": "E27 bulb, 7 W",
+      "part_2_price": "£9",
+      "part_3": "Brass cap",
+      "part_3_price": "£12",
+      "part_4": "Ceiling rose with cable",
+      "part_4_price": "£19",
+      "stock": "11 left, more on 9 Nov 2026"
+    }
+  ],
+  "out": [
+    {
+      "id": "maane",
+      "name": "Måne",
+      "what": "Pendant, opal glass",
+      "price": "£189",
+      "picture": "products/maane.svg",
+      "picture_alt": "Måne: a round opal glass globe hanging in a brass bow.",
+      "line": "A plain moon of opal glass in a brass bow. Even light all round, and no bright spot to look away from.",
+      "height": "27 cm",
+      "width": "33 cm",
+      "foot_label": "Ceiling rose",
+      "foot": "10 cm across",
+      "weight": "2.4 kg",
+      "cable": "2 m, black cotton. Cut it to length.",
+      "shade": "Mouth-blown opal glass",
+      "frame": "Brass",
+      "fitting": "Wired in by an electrician. Works with a wall dimmer.",
+      "box_1": "The lamp, in two pieces",
+      "box_2": "One E27 bulb, 7 W",
+      "box_3": "A ceiling rose with its cable",
+      "energy_class": "E",
+      "source": "E27 bulb, 7 W, in the box",
+      "energy": "7 kWh",
+      "light": "806 lumens",
+      "warmth": "2,700 K, warm white",
+      "part_1": "Glass",
+      "part_1_price": "£58",
+      "part_2": "E27 bulb, 7 W",
+      "part_2_price": "£9",
+      "part_3": "Brass bow",
+      "part_3_price": "£27",
+      "part_4": "Ceiling rose with cable",
+      "part_4_price": "£19",
+      "stock": "Sold out, back 2 Nov 2026"
+    }
+  ],
+  "bue_parts": [
+    {
+      "number": "1",
+      "name": "Shade",
+      "note": "Pressed steel, enamelled red",
+      "price": "£38"
+    },
+    {
+      "number": "2",
+      "name": "E27 bulb, 7 W",
+      "note": "806 lumens, warm white. Fits every lamp but Strek",
+      "price": "£9"
+    },
+    {
+      "number": "3",
+      "name": "Lamp holder",
+      "note": "E27, with its collar",
+      "price": "£11"
+    },
+    {
+      "number": "4",
+      "name": "Upper stem",
+      "note": "The bow, zinc plated",
+      "price": "£34"
+    },
+    {
+      "number": "5",
+      "name": "Lower stem",
+      "note": "With its joining pin",
+      "price": "£29"
+    },
+    {
+      "number": "6",
+      "name": "Base",
+      "note": "Cast iron in a steel cover, 4.1 kg",
+      "price": "£46"
+    },
+    {
+      "number": "7",
+      "name": "Cable with switch",
+      "note": "2.5 m, black cotton, with the plug",
+      "price": "£14"
+    }
+  ]
+}
+</script>
+</body>
+</html>

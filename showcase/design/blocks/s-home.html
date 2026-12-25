@@ -1,0 +1,54 @@
+<main class="home">
+  <section class="hero" aria-labelledby="{{at}}-title">
+    <div class="wrap">
+      <div class="hero-words">
+        <h1 id="{{at}}-title" class="display">Lamps made to be taken apart</h1>
+        <p class="lead" data-proto-text="promise.long"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:lamps/all" data-testid="{{at}}-see-lamps">See the lamps</button>
+          <a class="link" href="#top" data-proto-go="promise/ready" data-testid="{{at}}-see-promise">How repairs work</a>
+        </div>
+      </div>
+      <!-- One room, drawn to scale: a lamp's picture is as large as the lamp. -->
+      <div class="room" aria-hidden="true">
+        <span class="room-glow room-strek-glow room-wide"></span><span class="room-glow room-sopp-glow room-wide"></span><span class="room-glow room-klokke-glow"></span><span class="room-glow room-bue-glow"></span>
+        <span class="room-table room-wide"></span>
+        <img class="room-strek room-wide" data-proto-image="pictures.strek" alt="" width="400" height="400">
+        <img class="room-sopp room-wide" data-proto-image="pictures.sopp" alt="" width="400" height="400">
+        <img class="room-klokke" data-proto-image="pictures.klokke" alt="" width="400" height="400">
+        <img class="room-bue" data-proto-image="pictures.bue" alt="" width="400" height="400">
+      </div>
+    </div>
+    <div class="room-floor"></div>
+    <p class="wrap hero-note">Drawn to scale. Bue, the red floor lamp, stands 148 cm tall.</p>
+  </section>
+
+  <section class="band wrap" aria-labelledby="{{at}}-range">
+    <div class="band-head">
+      <h2 id="{{at}}-range" class="title">Six you can have by Saturday</h2>
+      <a class="link" href="#top" data-proto-go="shop:lamps/all" data-testid="{{at}}-range-all">All eight lamps</a>
+    </div>
+    <ul class="lamp-grid lamp-grid-three" data-proto-list="lamps">
+      <template data-proto-item><li data-proto-use="s-lamp-card" data-proto-arg-at="{{at}}-range" data-proto-arg-go="shop:product/ready"></li></template>
+    </ul>
+  </section>
+
+  <section class="band band-raised" aria-labelledby="{{at}}-parts">
+    <div class="wrap anatomy">
+      <div data-proto-use="s-bue-drawing" data-proto-arg-at="{{at}}"></div>
+      <div class="anatomy-words">
+        <h2 id="{{at}}-parts" class="title">Bue is seven parts, and we sell all seven</h2>
+        <p>Dent the shade, and you buy a shade. One 4 mm key takes the whole lamp apart, and it is in the box.</p>
+        <ol class="part-list" data-proto-list="bue_parts">
+          <template data-proto-item><li><span class="part-number" data-proto-field="number" aria-hidden="true"></span><h3 data-proto-field="name"></h3><span class="price" data-proto-field="price"></span></li></template>
+        </ol>
+        <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:parts/bue" data-testid="{{at}}-all-parts">Find a part for your lamp</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" aria-label="Repairs">
+    <div data-proto-use="s-costs"></div>
+    <a class="link" href="#top" data-proto-go="promise/ready" data-testid="{{at}}-promise-more">Read the whole promise</a>
+  </section>
+</main>

@@ -1,0 +1,7 @@
+<section class="panel" aria-labelledby="returns-{{at}}">
+  <div class="panel-head"><h2 id="returns-{{at}}">2 returns to check</h2><button type="button" class="link" data-proto-go="orders:returns" data-testid="returns-all-{{at}}">All returns</button></div>
+  <div data-proto-list="returns.arrived"><template data-proto-item><div class="job">
+    <div class="item"><img class="thumb" data-proto-image="image" alt=""><div><p><b data-proto-field="item"></b> from <span data-proto-field="customer"></span></p><p class="muted" data-proto-field="reason"></p></div></div>
+    <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="orders:return" data-testid="returns-check-{{at}}"><span>Check <span data-proto-field="id"></span></span></button>
+  </div></template></div>
+</section>

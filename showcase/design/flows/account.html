@@ -1,0 +1,371 @@
+<!-- The account: a code by email opens it, so there is no password to lose. -->
+<section data-proto-screen="sign-in" data-proto-title="Sign in" data-proto-parent="home" data-proto-initial="ready">
+  <div data-proto-use="s-header" data-proto-arg-at="sign-in" data-proto-arg-count="2" data-proto-arg-cart="checkout:cart/items" data-proto-arg-account="account:sign-in/ready"></div>
+  <main data-proto-state="ready" data-testid="sign-in-ready">
+    <div class="wrap sign-in">
+      <div class="form">
+        <div class="page-head-tight"><h1>Sign in</h1><p>With the email you bought with. We send a code there, so there is no password to remember.</p></div>
+        <div data-proto-use="s-field" data-proto-arg-id="sign-in-email" data-proto-arg-label="Email address" data-proto-arg-type="email" data-proto-arg-autocomplete="email" data-proto-arg-value="ines@example.com" data-proto-arg-class=""></div>
+        <div class="actions"><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:sign-in/code-sent" data-testid="sign-in-send">Email me a code</button></div>
+        <p class="muted">Never bought here? You do not need an account to buy. The first order makes one.</p>
+      </div>
+      <div class="glow sign-in-picture"><img data-proto-image="pictures.sopp" alt="" width="400" height="400"></div>
+    </div>
+  </main>
+  <main data-proto-state="code-sent" data-testid="sign-in-code-sent">
+    <div class="wrap sign-in">
+      <div class="form">
+        <div class="page-head-tight"><h1>Type the code</h1><p role="status">If ines@example.com has bought here, six digits are on their way. They work for 10 minutes.</p></div>
+        <div class="field"><label for="code-now">Code from the email</label><input id="code-now" class="input code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-testid="code-now"></div>
+        <div class="actions"><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:orders/list" data-testid="code-sign-in">Sign in</button><a class="link" href="#top" data-proto-go="account:sign-in/wrong" data-testid="code-wrong">Send a new code</a></div>
+        <div><a class="link" href="#top" data-proto-go="account:sign-in/ready" data-testid="code-other-email">Use another email</a></div>
+      </div>
+      <div class="glow sign-in-picture"><img data-proto-image="pictures.sopp" alt="" width="400" height="400"></div>
+    </div>
+  </main>
+  <main data-proto-state="wrong" data-testid="sign-in-wrong">
+    <div class="wrap sign-in">
+      <div class="form">
+        <div class="page-head-tight"><h1>Type the code</h1><p>We sent six digits to ines@example.com at 09:20.</p></div>
+        <div class="field field-wrong"><label for="code-again">Code from the email</label><p class="field-error" id="code-again-error" role="alert"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>This is not the code we sent. You have 3 tries left.</p><input id="code-again" class="input code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="481920" aria-invalid="true" aria-describedby="code-again-error" data-testid="code-again"></div>
+        <div class="actions"><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:orders/list" data-testid="wrong-sign-in">Sign in</button><a class="link" href="#top" data-proto-go="account:sign-in/code-sent" data-testid="wrong-new-code">Send a new code</a></div>
+        <p class="muted">A new code stops the old one. If none comes, look in the spam folder, or call <span class="nowrap" data-proto-text="shop.phone"></span>.</p>
+      </div>
+      <div class="glow sign-in-picture"><img data-proto-image="pictures.sopp" alt="" width="400" height="400"></div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="sign-in"></div>
+</section>
+
+<section data-proto-screen="orders" data-proto-title="Your orders" data-proto-parent="home" data-proto-initial="list">
+  <div data-proto-use="s-header" data-proto-arg-at="orders" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+  <main data-proto-state="list" data-testid="orders-list">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="orders"></div>
+      <div class="account-body">
+        <h1>Your orders</h1>
+        <ul class="order-rows">
+          <li data-proto-use="s-order-row" data-proto-arg-testid="orders-open-20418" data-proto-arg-number="HL-20418" data-proto-arg-image="pictures.bue" data-proto-arg-items="Bue and 2 bulbs" data-proto-arg-date="15 Oct 2026" data-proto-arg-tone="progress" data-proto-arg-icon="clock" data-proto-arg-status="Being packed" data-proto-arg-total="£266.00" data-proto-arg-go="account:order/being-packed"></li>
+          <li data-proto-use="s-order-row" data-proto-arg-testid="orders-open-20371" data-proto-arg-number="HL-20371" data-proto-arg-image="pictures.vinge" data-proto-arg-items="2 × Vinge" data-proto-arg-date="13 Oct 2026" data-proto-arg-tone="progress" data-proto-arg-icon="van" data-proto-arg-status="On the way" data-proto-arg-total="£196.00" data-proto-arg-go="account:order/on-the-way"></li>
+          <li data-proto-use="s-order-row" data-proto-arg-testid="orders-open-20216" data-proto-arg-number="HL-20216" data-proto-arg-image="pictures.arm" data-proto-arg-items="Arm and 1 bulb" data-proto-arg-date="30 Sep 2026" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-status="Delivered" data-proto-arg-total="£154.90" data-proto-arg-go="account:order/delivered"></li>
+          <li data-proto-use="s-order-row" data-proto-arg-testid="orders-open-19874" data-proto-arg-number="HL-19874" data-proto-arg-image="pictures.maane" data-proto-arg-items="Måne" data-proto-arg-date="28 Aug 2026" data-proto-arg-tone="neutral" data-proto-arg-icon="close" data-proto-arg-status="Cancelled" data-proto-arg-total="£189.00" data-proto-arg-go="account:order/cancelled"></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="empty" data-testid="orders-empty">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="orders-empty"></div>
+      <div class="account-body">
+        <h1>Your orders</h1>
+        <div class="empty">
+          <h2>No orders with this email</h2>
+          <p>You signed in as ines@example.com. If you bought with another email, sign in with that one. Lamps from a shop can be repaired too.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="shop:lamps/all" data-testid="orders-empty-lamps">See the lamps</button>
+            <a class="link" href="#top" data-proto-go="account:sign-in/ready" data-testid="orders-empty-other">Use another email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="orders"></div>
+</section>
+
+<section data-proto-screen="order" data-proto-title="One order" data-proto-parent="orders" data-proto-initial="being-packed">
+  <div data-proto-state="being-packed" data-testid="order-being-packed">
+    <div data-proto-use="s-header" data-proto-arg-at="order-being-packed" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="packed"></div>
+      <div class="account-body">
+        <div data-proto-use="s-crumb" data-proto-arg-at="packed" data-proto-arg-go="account:orders/list" data-proto-arg-to="All orders"></div>
+        <div data-proto-use="s-order-head" data-proto-arg-number="HL-20418" data-proto-arg-date="15 Oct 2026, 09:12"></div>
+        <div data-proto-use="s-order-packed" data-proto-arg-at="packed"></div>
+      </div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="order-being-packed"></div>
+  </div>
+
+  <div data-proto-state="cancel-asked" data-testid="order-cancel-asked">
+    <div inert><div data-proto-use="s-header" data-proto-arg-at="order-cancel-asked" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div></div>
+    <main>
+      <div class="wrap account">
+        <div inert><div data-proto-use="s-account-nav" data-proto-arg-at="ask"></div></div>
+        <div class="account-body">
+          <div inert class="crumb-inert"><div data-proto-use="s-crumb" data-proto-arg-at="ask" data-proto-arg-go="account:orders/list" data-proto-arg-to="All orders"></div></div>
+          <div data-proto-use="s-order-head" data-proto-arg-number="HL-20418" data-proto-arg-date="15 Oct 2026, 09:12"></div>
+          <div inert><div data-proto-use="s-order-packed" data-proto-arg-at="ask"></div></div>
+        </div>
+      </div>
+    </main>
+    <div inert><div data-proto-use="s-footer" data-proto-arg-at="order-cancel-asked"></div></div>
+    <div class="scrim scrim-middle">
+      <dialog open class="sheet" aria-modal="true" aria-labelledby="ask-title" aria-describedby="ask-body">
+        <div class="sheet-head"><h2 id="ask-title">Cancel order HL-20418?</h2></div>
+        <p id="ask-body">Bue and the 2 bulbs go back on the shelf. £266.00 goes back to the card ending 4242 within 3 working days. You cannot undo this, but you can order again.</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-danger btn-large" data-proto-component="button" data-proto-variant="danger" data-proto-go="account:order/cancelled" data-testid="ask-cancel">Cancel the order</button>
+          <button type="button" class="btn btn-secondary btn-large" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:order/being-packed" data-testid="ask-keep">Keep the order</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+
+  <div data-proto-state="on-the-way" data-testid="order-on-the-way">
+    <div data-proto-use="s-header" data-proto-arg-at="order-on-the-way" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="way"></div>
+      <div class="account-body">
+        <div data-proto-use="s-crumb" data-proto-arg-at="way" data-proto-arg-go="account:orders/list" data-proto-arg-to="All orders"></div>
+        <div data-proto-use="s-order-head" data-proto-arg-number="HL-20371" data-proto-arg-date="13 Oct 2026, 20:44"></div>
+        <div class="order-parts">
+          <section class="panel" aria-labelledby="way-where">
+            <h2 id="way-where">At your door today, 13:10 to 15:10</h2>
+            <p>The courier texts you 30 minutes before. If nobody is in, it comes back on Fri 16 Oct.</p>
+            <ol class="order-steps">
+              <li data-proto-use="s-step-done" data-proto-arg-what="Paid" data-proto-arg-when="13 Oct, 20:44"></li>
+              <li data-proto-use="s-step-done" data-proto-arg-what="Packed" data-proto-arg-when="14 Oct, 11:20"></li>
+              <li data-proto-use="s-step-now" data-proto-arg-what="With the courier" data-proto-arg-when="In the van since 15 Oct, 08:02"></li>
+              <li data-proto-use="s-step-later" data-proto-arg-what="At your door" data-proto-arg-when="Due today, 13:10 to 15:10"></li>
+            </ol>
+            <dl class="facts"><div><dt>Parcel number</dt><dd>LT 4471 0862 GB</dd></div></dl>
+          </section>
+          <section class="panel" aria-labelledby="way-what">
+            <h2 id="way-what">What you bought</h2>
+            <ul class="mini-lines"><li data-proto-use="s-order-line" data-proto-arg-image="pictures.vinge" data-proto-arg-name="2 × Vinge" data-proto-arg-what="£98.00 each" data-proto-arg-price="£196.00"></li></ul>
+            <div data-proto-use="s-sums" data-proto-arg-subtotal="£196.00" data-proto-arg-delivery-label="Delivery" data-proto-arg-delivery="Free" data-proto-arg-total="£196.00" data-proto-arg-vat="£32.67"></div>
+            <div data-proto-use="s-order-to" data-proto-arg-card="Card ending 4242"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="order-on-the-way"></div>
+  </div>
+
+  <div data-proto-state="delivered" data-testid="order-delivered">
+    <div data-proto-use="s-header" data-proto-arg-at="order-delivered" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="delivered"></div>
+      <div class="account-body">
+        <div data-proto-use="s-crumb" data-proto-arg-at="delivered" data-proto-arg-go="account:orders/list" data-proto-arg-to="All orders"></div>
+        <div data-proto-use="s-order-head" data-proto-arg-number="HL-20216" data-proto-arg-date="30 Sep 2026, 18:27"></div>
+        <div class="order-parts">
+          <section class="panel" aria-labelledby="delivered-where">
+            <h2 id="delivered-where">Delivered on 2 Oct 2026</h2>
+            <p>Handed to you at 11:48.</p>
+            <dl class="facts">
+              <div><dt>Send it back until</dt><dd>1 Nov 2026</dd></div>
+              <div><dt>Arm is repaired free until</dt><dd>2 Oct 2036</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:repair/request" data-testid="delivered-repair">Ask for a repair</button>
+              <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:return/choose" data-testid="delivered-return">Return something</button>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="delivered-what">
+            <h2 id="delivered-what">What you bought</h2>
+            <ul class="mini-lines">
+              <li data-proto-use="s-order-line" data-proto-arg-image="pictures.arm" data-proto-arg-name="1 × Arm" data-proto-arg-what="Task lamp" data-proto-arg-price="£139.00"></li>
+              <li data-proto-use="s-order-line" data-proto-arg-image="pictures.bulb" data-proto-arg-name="1 × E27 bulb, 7 W" data-proto-arg-what="Spare part" data-proto-arg-price="£9.00"></li>
+            </ul>
+            <div data-proto-use="s-sums" data-proto-arg-subtotal="£148.00" data-proto-arg-delivery-label="Delivery" data-proto-arg-delivery="£6.90" data-proto-arg-total="£154.90" data-proto-arg-vat="£25.82"></div>
+            <div data-proto-use="s-order-to" data-proto-arg-card="Card ending 4242"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="order-delivered"></div>
+  </div>
+
+  <div data-proto-state="cancelled" data-testid="order-cancelled">
+    <div data-proto-use="s-header" data-proto-arg-at="order-cancelled" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="cancelled"></div>
+      <div class="account-body">
+        <div data-proto-use="s-crumb" data-proto-arg-at="cancelled" data-proto-arg-go="account:orders/list" data-proto-arg-to="All orders"></div>
+        <div data-proto-use="s-order-head" data-proto-arg-number="HL-19874" data-proto-arg-date="28 Aug 2026, 21:03"></div>
+        <div class="order-parts">
+          <section class="panel" aria-labelledby="cancelled-where">
+            <h2 id="cancelled-where">You cancelled this on 29 Aug 2026</h2>
+            <p>£189.00 went back to the card ending 4242 on 31 Aug 2026. If it is not on your statement, give your bank the refund number.</p>
+            <dl class="facts"><div><dt>Refund number</dt><dd>RF-19874-1</dd></div></dl>
+            <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:product/sold-out" data-testid="cancelled-again">See Måne again</button>
+          </section>
+          <section class="panel" aria-labelledby="cancelled-what">
+            <h2 id="cancelled-what">What was in it</h2>
+            <ul class="mini-lines"><li data-proto-use="s-order-line" data-proto-arg-image="pictures.maane" data-proto-arg-name="1 × Måne" data-proto-arg-what="Pendant" data-proto-arg-price="£189.00"></li></ul>
+            <dl class="sums"><div><dt>Paid</dt><dd>£189.00</dd></div><div><dt>Refunded</dt><dd>£189.00</dd></div><div class="sum-total"><dt>You paid in the end</dt><dd>£0.00</dd></div></dl>
+          </section>
+        </div>
+      </div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="order-cancelled"></div>
+  </div>
+</section>
+
+<section data-proto-screen="return" data-proto-title="Return" data-proto-parent="order" data-proto-initial="choose">
+  <div data-proto-use="s-header" data-proto-arg-at="return" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+  <main data-proto-state="choose" data-testid="return-choose">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="choose"></div>
+      <div class="account-body form">
+        <div class="page-head-tight"><h1>What are you sending back?</h1><p>From order HL-20216, delivered on 2 Oct 2026. You have until 1 Nov 2026.</p></div>
+        <fieldset class="form-group">
+          <legend>Tick each thing</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" checked data-testid="choose-arm"><span><b>Arm</b><span class="muted">Task lamp, sprung arm</span></span><span class="price">£139.00</span></label>
+            <label class="choice"><input type="checkbox" data-testid="choose-bulb"><span><b>E27 bulb, 7 W</b><span class="muted">Spare part</span></span><span class="price">£9.00</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="choose-why">Why is Arm going back?</label><p class="hint" id="choose-why-hint">Any answer gets the same refund.</p><select id="choose-why" class="input" aria-describedby="choose-why-hint" data-testid="choose-why"><option>Too large for the desk</option><option>Not as I pictured it</option><option>It is faulty</option><option>It came broken</option><option>I would rather not say</option></select></div>
+        <dl class="sums sums-boxed"><div class="sum-total"><dt>Your refund</dt><dd>£139.00</dd></div><div class="sum-vat"><dt>Send everything back, and the £6.90 delivery comes back too.</dt></div></dl>
+        <div class="actions"><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:return/sent" data-testid="choose-send">Get the return label</button><a class="link" href="#top" data-proto-go="account:repair/request" data-testid="choose-repair">Is it broken? Have it repaired</a></div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="nothing-chosen" data-testid="return-nothing-chosen">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="nothing-chosen"></div>
+      <div class="account-body form">
+        <div class="page-head-tight"><h1>What are you sending back?</h1><p>From order HL-20216, delivered on 2 Oct 2026. You have until 1 Nov 2026.</p></div>
+        <fieldset class="form-group field-wrong" aria-describedby="nothing-error">
+          <legend>Tick each thing</legend>
+          <p class="field-error" id="nothing-error" role="alert"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>Nothing is ticked, so there is nothing to send back yet.</p>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" aria-invalid="true" aria-describedby="nothing-error" data-testid="nothing-arm"><span><b>Arm</b><span class="muted">Task lamp, sprung arm</span></span><span class="price">£139.00</span></label>
+            <label class="choice"><input type="checkbox" aria-invalid="true" aria-describedby="nothing-error" data-testid="nothing-bulb"><span><b>E27 bulb, 7 W</b><span class="muted">Spare part</span></span><span class="price">£9.00</span></label>
+          </div>
+        </fieldset>
+        <div class="actions"><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:return/sent" data-testid="nothing-send">Get the return label</button><a class="link" href="#top" data-proto-go="account:order/delivered" data-testid="nothing-back">Keep everything</a></div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="sent" data-testid="return-sent">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="sent"></div>
+      <div class="account-body form">
+        <div class="page-head-tight"><h1>Your label is on its way</h1><p role="status">Return R-1047 is open. We emailed the label to ines@example.com.</p></div>
+        <ol class="steps-list">
+          <li><h2>Pack Arm in its box</h2><p>Any strong box will do. Take the bulb out and wrap it by itself.</p></li>
+          <li><h2>Hand it in by 1 Nov 2026</h2><p>At any Post Office. They scan the label from your phone, so you need no printer.</p></li>
+          <li><h2>£139.00 comes back to you</h2><p>To the card ending 4242, within 3 working days of the lamp reaching Leith. We email you when it does.</p></li>
+        </ol>
+        <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:orders/list" data-testid="sent-orders">Back to your orders</button><a class="link" href="#top" data-proto-go="account:order/delivered" data-testid="sent-stop">I changed my mind, stop the return</a></div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="return"></div>
+</section>
+
+<section data-proto-screen="repair" data-proto-title="Ask for a repair" data-proto-parent="orders" data-proto-initial="request">
+  <div data-proto-use="s-header" data-proto-arg-at="mend" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+  <main data-proto-state="request" data-testid="repair-request">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="request"></div>
+      <div class="account-body form">
+        <div class="page-head-tight"><h1>What needs mending?</h1><p>Tell us in your own words. A person in Leith reads it and answers within 1 working day.</p></div>
+        <div class="field"><label for="request-lamp">The lamp</label><select id="request-lamp" class="input" data-testid="request-lamp"><option>Arm, from order HL-20216</option><option>Vinge, from order HL-20371</option><option>One that is not in my orders</option></select></div>
+        <fieldset class="form-group">
+          <legend>What it does</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="request-fault" data-testid="request-dark"><span><b>It does not light</b><span class="muted">Try another bulb first, if you have one</span></span></label>
+            <label class="choice"><input type="radio" name="request-fault" data-testid="request-flicker"><span><b>It flickers or buzzes</b><span class="muted">Unplug it until you hear from us</span></span></label>
+            <label class="choice"><input type="radio" name="request-fault" checked data-testid="request-sinks"><span><b>It will not stay where I put it</b><span class="muted">Nearly always the spring, a 5-minute job</span></span></label>
+            <label class="choice"><input type="radio" name="request-fault" data-testid="request-bent"><span><b>It is dented, bent, or chipped</b></span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="request-words">Anything else we should know (optional)</label><textarea id="request-words" class="input" rows="4" data-testid="request-words">The arm sinks a little every hour. It started last week.</textarea></div>
+        <fieldset class="form-group">
+          <legend>Who does it</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="request-who" checked data-testid="request-me"><span><b>I will, send me the part</b><span class="muted">With a drawing. You have the key.</span></span><span class="price">Free</span></label>
+            <label class="choice"><input type="radio" name="request-who" data-testid="request-you"><span><b>You do, send me a label</b><span class="muted">Back in 7 working days</span></span><span class="price">Free</span></label>
+          </div>
+        </fieldset>
+        <p>Arm is under the 10-year promise until 2 Oct 2036, so this costs you nothing.</p>
+        <div><button type="button" class="btn btn-primary btn-large" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:repair/sent" data-testid="request-send">Send the request</button></div>
+      </div>
+    </div>
+  </main>
+  <main data-proto-state="sent" data-testid="repair-sent">
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="mend-sent"></div>
+      <div class="account-body form">
+        <div class="page-head-tight"><h1>We have your request</h1><p role="status">Repair RP-0931 is open. Someone in Leith answers by Fri 16 Oct 2026.</p></div>
+        <dl class="facts">
+          <div><dt>Lamp</dt><dd>Arm, from order HL-20216</dd></div>
+          <div><dt>Fault</dt><dd>It will not stay where you put it</dd></div>
+          <div><dt>Likely part</dt><dd>Spring, HL-SP-ARM. In stock</dd></div>
+          <div><dt>Cost to you</dt><dd>Nothing</dd></div>
+          <div><dt>Answer to</dt><dd data-proto-text="ines.email"></dd></div>
+        </dl>
+        <p>The lamp is safe to use as it is. It only sinks.</p>
+        <div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:orders/list" data-testid="mend-sent-orders">Back to your orders</button><a class="link" href="#top" data-proto-go="account:repair/request" data-testid="mend-sent-change">Change what I wrote</a></div>
+      </div>
+    </div>
+  </main>
+  <div data-proto-use="s-footer" data-proto-arg-at="mend"></div>
+</section>
+
+<section data-proto-screen="data" data-proto-title="Your data" data-proto-parent="orders" data-proto-initial="ready">
+  <div data-proto-state="ready" data-testid="data-ready">
+    <div data-proto-use="s-header" data-proto-arg-at="data-ready" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="data"></div>
+      <div class="account-body"><div class="page-head-tight"><h1>Your data</h1><p>All we hold about you, and what you can do with it.</p></div><div data-proto-use="s-data" data-proto-arg-at="data"></div></div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="data-ready"></div>
+  </div>
+  <div data-proto-state="copy-ready" data-testid="data-copy-ready">
+    <div data-proto-use="s-header" data-proto-arg-at="data-copy-ready" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap account">
+      <div data-proto-use="s-account-nav" data-proto-arg-at="copy"></div>
+      <div class="account-body">
+        <div data-proto-use="s-notice" data-proto-arg-tone="success" data-proto-arg-role="status" data-proto-arg-icon="check" data-proto-arg-title="Your copy is on its way to ines@example.com" data-proto-arg-body="One file, 84 KB. The link in the email works until 22 Oct 2026, and only after you sign in."></div>
+        <div class="page-head-tight"><h1>Your data</h1><p>All we hold about you, and what you can do with it.</p></div><div data-proto-use="s-data" data-proto-arg-at="copy"></div>
+      </div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="data-copy-ready"></div>
+  </div>
+  <div data-proto-state="delete-asked" data-testid="data-delete-asked">
+    <div inert><div data-proto-use="s-header" data-proto-arg-at="data-delete-asked" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div></div>
+    <main><div class="wrap account"><div inert><div data-proto-use="s-account-nav" data-proto-arg-at="behind"></div></div><div class="account-body"><div class="page-head-tight"><h1>Your data</h1><p>All we hold about you, and what you can do with it.</p></div><div inert><div data-proto-use="s-data" data-proto-arg-at="behind"></div></div></div></div></main>
+    <div inert><div data-proto-use="s-footer" data-proto-arg-at="data-delete-asked"></div></div>
+    <div class="scrim scrim-middle">
+      <dialog open class="sheet" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-body">
+        <div class="sheet-head"><h2 id="delete-title">Delete your data?</h2></div>
+        <div id="delete-body" class="stack-tight">
+          <p><b>Gone today:</b> your name, email, addresses, and repair notes.</p>
+          <p><b>Kept until 16 Oct 2032:</b> what each order cost, because tax law asks for it. Your name comes off after that too.</p>
+          <p>Order HL-20418 still arrives on Sat 17 Oct. The 10-year promise stays with your lamps: the number under the base is enough.</p>
+        </div>
+        <div class="field"><label for="delete-email">Type your email to confirm</label><input id="delete-email" class="input" type="email" autocomplete="off" data-testid="delete-email"></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-danger btn-large" data-proto-component="button" data-proto-variant="danger" data-proto-go="account:data/deleted" data-testid="delete-now">Delete my data</button>
+          <button type="button" class="btn btn-secondary btn-large" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:data/ready" data-testid="delete-keep">Keep it</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+  <div data-proto-state="deleted" data-testid="data-deleted">
+    <div data-proto-use="s-header" data-proto-arg-at="data-deleted" data-proto-arg-count="0" data-proto-arg-cart="checkout:cart/empty" data-proto-arg-account="account:orders/list"></div>
+    <main>
+    <div class="wrap">
+      <div data-proto-use="s-problem" data-proto-arg-at="deleted" data-proto-arg-image="pictures.papir" data-proto-arg-title="Your data is deleted" data-proto-arg-body="We sent one last email to say so, and you are signed out. Your lamps keep their promise." data-proto-arg-action="Back to the shop" data-proto-arg-go="home/ready" data-proto-arg-other="What we still keep" data-proto-arg-other-go="help/privacy"></div>
+    </div>
+    </main>
+    <div data-proto-use="s-footer" data-proto-arg-at="data-deleted"></div>
+  </div>
+</section>

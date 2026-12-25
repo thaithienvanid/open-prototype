@@ -1,0 +1,65 @@
+<div class="cols order {{mode}}">
+  <div>
+    <section class="panel" aria-labelledby="items-{{at}}">
+      <div class="panel-head"><h2 id="items-{{at}}">Items</h2><span class="muted">Ships from Leith, <span data-proto-field="weight"></span> packed</span></div>
+      <table class="data lines" data-proto-component="data-table">
+        <caption class="sr">What was ordered, and where it stands</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col" class="end">Quantity</th><th scope="col">Stands at</th><th scope="col" class="fig">Price</th><th scope="col" class="fig">Sum</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="key"><div class="item"><img class="thumb" data-proto-image="l1_image" alt=""><div><b class="row-key" data-proto-field="l1_name"></b><p class="muted small" data-proto-field="l1_sku"></p></div></div></td>
+        <td class="end"><span class="qty" data-proto-field="l1_qty"></span></td>
+        <td data-label="Stands at" data-proto-field="l1_shelf"></td>
+        <td class="fig wide-only" data-proto-field="l1_price"></td>
+        <td class="fig wide-only" data-proto-field="l1_sum"></td>
+      </tr>
+      <tr>
+        <td class="key"><div class="item"><img class="thumb" data-proto-image="l2_image" alt=""><div><b class="row-key" data-proto-field="l2_name"></b><p class="muted small" data-proto-field="l2_sku"></p></div></div></td>
+        <td class="end"><span class="qty" data-proto-field="l2_qty"></span></td>
+        <td data-label="Stands at" data-proto-field="l2_shelf"></td>
+        <td class="fig wide-only" data-proto-field="l2_price"></td>
+        <td class="fig wide-only" data-proto-field="l2_sum"></td>
+      </tr>
+        </tbody>
+      </table>
+      <dl class="facts panel-foot" data-proto-component="summary">
+        <div><dt>Items</dt><dd data-proto-field="subtotal"></dd></div>
+        <div><dt>Delivery</dt><dd data-proto-field="delivery"></dd></div>
+        <div class="sum"><dt>Total</dt><dd data-proto-field="total"></dd></div>
+        <div class="only-refunded"><dt>Refunded, 1 × <span data-proto-field="refund_what"></span></dt><dd>−<span data-proto-field="refund"></span></dd></div>
+        <div class="sum only-refunded"><dt>Paid after the refund</dt><dd data-proto-field="kept"></dd></div>
+        <div class="not-refunded"><dt>Of it VAT at 20%</dt><dd data-proto-field="vat"></dd></div>
+        <div class="only-refunded"><dt>Of it VAT at 20%</dt><dd data-proto-field="kept_vat"></dd></div>
+      </dl>
+    </section>
+  </div>
+  <div class="stack order-side">
+    <section class="panel panel-pad" aria-labelledby="to-{{at}}">
+      <h2 id="to-{{at}}">Deliver to</h2>
+      <address><b data-proto-field="customer"></b><br><span data-proto-field="address"></span><br><span data-proto-field="town"></span> <span data-proto-field="postcode"></span></address>
+      <dl class="facts facts-left">
+        <div><dt>Email</dt><dd data-proto-field="email"></dd></div>
+        <div><dt>Phone</dt><dd data-proto-field="phone"></dd></div>
+      </dl>
+    </section>
+    <section class="panel panel-pad" aria-labelledby="pay-{{at}}">
+      <h2 id="pay-{{at}}">Payment</h2>
+      <p>{{payment}}</p>
+      <dl class="facts">
+        <div><dt>Card ending</dt><dd data-proto-field="card"></dd></div>
+        <div><dt>On</dt><dd data-proto-field="placed"></dd></div>
+      </dl>
+    </section>
+  </div>
+    <section class="panel" aria-labelledby="history-{{at}}">
+      <div class="panel-head"><h2 id="history-{{at}}">What happened</h2></div>
+      <ol class="log panel-pad">
+        <li class="only-accepted"><time>15 Oct 2026, 11:43</time><span><b>Noor Haddad</b> accepted the payment. The card was charged <span data-proto-field="total"></span>.</span></li>
+        <li class="only-refused"><time>15 Oct 2026, 11:43</time><span><b>Noor Haddad</b> refused the payment, which cancelled the order. No money was taken.</span></li>
+        <li class="only-refunded"><time>15 Oct 2026, 11:44</time><span><b>Noor Haddad</b> refunded <span data-proto-field="refund"></span> to the card for 1 × <span data-proto-field="refund_what"></span>.</span></li>
+        <li class="only-sent"><time data-proto-field="sent"></time><span><b data-proto-field="sent_by"></b> shipped it from Leith. Tracking number <span data-proto-field="tracking"></span>.</span></li>
+        <li class="only-held"><time data-proto-field="placed"></time><span><b>Halden</b> held the payment by itself, as the card’s bank did not match the address.</span></li>
+        <li><time data-proto-field="placed"></time><span><b data-proto-field="customer"></b> placed the order in the shop. The confirmation went to <span data-proto-field="email"></span>.</span></li>
+      </ol>
+    </section>
+</div>

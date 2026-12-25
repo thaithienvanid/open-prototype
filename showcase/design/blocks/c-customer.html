@@ -1,0 +1,29 @@
+<div class="stack">
+  <div class="head"><div class="tight"><button type="button" class="back" data-proto-go="customers:list" data-testid="back-{{at}}"><svg class="icon icon-way" aria-hidden="true"><use href="#i-back"/></svg>Customers</button><h1 data-proto-field="name"></h1><p>Customer since <span data-proto-field="since"></span></p></div></div>
+  <div class="cols">
+    <div class="stack">
+      <div data-proto-use="c-customer-orders" data-proto-arg-at="{{at}}"></div>
+      <section class="panel panel-pad" aria-labelledby="note-{{at}}">
+        <h2 id="note-{{at}}">Notes for the team</h2>
+        <p class="muted">Nobody has written a note. The customer can ask to read what you write here.</p>
+        <div class="field"><label for="write-{{at}}">Write a note</label><textarea id="write-{{at}}" class="input input-area" data-testid="write-{{at}}"></textarea></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="panel panel-pad" aria-labelledby="who-{{at}}">
+        <h2 id="who-{{at}}">Contact</h2>
+        <dl class="facts facts-left">
+          <div><dt>Email</dt><dd data-proto-field="email"></dd></div>
+          <div><dt>Phone</dt><dd data-proto-field="phone"></dd></div>
+          <div><dt>Address</dt><dd><address><span data-proto-field="address"></span><br><span data-proto-field="town"></span> <span data-proto-field="postcode"></span></address></dd></div>
+        </dl>
+        <p class="muted small">The audit log records who opens this page, and when.</p>
+      </section>
+      <section class="panel panel-pad only-kept" aria-labelledby="data-{{at}}">
+        <h2 id="data-{{at}}">Their data</h2>
+        <p class="muted">A customer can ask us to erase what we hold. We must answer within a month.</p>
+        <button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="customers:customer/erase" data-testid="erase-{{at}}">Erase their data</button>
+      </section>
+    </div>
+  </div>
+</div>

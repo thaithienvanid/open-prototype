@@ -1,0 +1,18 @@
+<div class="parts">
+  <div class="stack">
+    <div class="shop-head"><h1 class="display">Spare parts</h1><p class="lead">For every lamp we have made since 2011, sold one at a time.</p></div>
+    <div class="parts-pick field">
+      <label for="{{at}}-lamp">Your lamp</label>
+      <p class="hint" id="{{at}}-lamp-hint">The name is stamped under the base, with the year.</p>
+      <select id="{{at}}-lamp" class="input" aria-describedby="{{at}}-lamp-hint" data-testid="{{at}}-lamp"><option>Bue, 2011 to today</option><option>Sopp, 2014 to today</option><option>Klokke, 2013 to today</option><option>Arm, 2016 to today</option><option>Måne, 2019 to today</option><option>Vinge, 2020 to today</option><option>Papir, 2012 to today</option><option>Strek, 2022 to today</option></select>
+    </div>
+    <div data-proto-use="s-bue-drawing" data-proto-arg-at="{{at}}"></div>
+  </div>
+  <section aria-labelledby="{{at}}-list">
+    <h2 id="{{at}}-list" class="title parts-title">The seven parts of Bue</h2>
+    <ol class="part-list" data-proto-list="bue_parts">
+      <template data-proto-item><li><span class="part-number" data-proto-field="number" aria-hidden="true"></span><div><h3 data-proto-field="name"></h3><p data-proto-field="note"></p></div><span class="price" data-proto-field="price"></span><button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="shop:parts/added" data-testid="{{at}}-add"><span>Add<span class="sr-only"> <span data-proto-field="name"></span></span> to cart</span></button></li></template>
+    </ol>
+    <p class="muted parts-note">All seven are in stock in Leith. Each comes with a drawing that shows how it goes on. Under 10 years old? <a class="link" href="#top" data-proto-go="account:repair/request" data-testid="{{at}}-free">Ask for the part free</a></p>
+  </section>
+</div>

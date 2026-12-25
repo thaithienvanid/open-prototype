@@ -1,0 +1,16 @@
+<div class="panel">
+  <table class="data" data-proto-component="data-table">
+    <caption class="sr">Stock by place, on 15 Oct 2026 at 11:40</caption>
+    <thead><tr><th scope="col">Product</th><th scope="col">State</th><th scope="col" class="fig">Leith</th><th scope="col" class="fig">Bristol</th><th scope="col" class="end">Left</th><th scope="col" class="fig">Promised</th><th scope="col" class="fig">Free to sell</th><th scope="col" class="fig">Reorder point</th></tr></thead>
+    <tbody data-proto-list="catalog.items"><template data-proto-item><tr>
+      <th scope="row" class="key"><button type="button" class="link" data-proto-go="catalog:product" data-proto-field="name" data-testid="stock-open-{{at}}"></button></th>
+      <td><span data-proto-use="c-stock-status"></span> <span class="muted whole" data-proto-field="due"></span></td>
+      <td class="fig half" data-label="Leith"><span data-proto-field="leith"></span></td>
+      <td class="fig half" data-label="Bristol"><span data-proto-field="bristol"></span></td>
+      <td class="end"><b data-proto-field="total"></b> <span class="muted phone-only">left</span></td>
+      <td class="fig half" data-label="Promised"><span data-proto-field="promised"></span></td>
+      <td class="fig half" data-label="Free to sell"><span data-proto-field="free"></span></td>
+      <td class="fig" data-label="Reorder point"><span data-proto-field="reorder"></span></td>
+    </tr></template></tbody>
+  </table>
+</div>

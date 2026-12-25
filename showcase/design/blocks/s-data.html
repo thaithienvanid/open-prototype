@@ -1,0 +1,22 @@
+<div class="account-body">
+  <dl class="facts">
+    <div><dt>Name</dt><dd data-proto-text="ines.name"></dd></div>
+    <div><dt>Email</dt><dd data-proto-text="ines.email"></dd></div>
+    <div><dt>Address</dt><dd data-proto-text="ines.address"></dd></div>
+    <div><dt>Orders</dt><dd>4, since 28 Aug 2026</dd></div>
+    <div><dt>Repairs</dt><dd>1, RP-0931</dd></div>
+    <div><dt>Counting cookie</dt><dd>Refused. <a href="#top" data-proto-go="home/cookies" data-testid="{{at}}-cookies">Change it</a></dd></div>
+  </dl>
+  <div class="order-parts">
+    <section class="panel" aria-labelledby="{{at}}-take">
+      <h2 id="{{at}}-take">Take a copy</h2>
+      <p>One file with everything above, that a person or another shop can read.</p>
+      <button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="account:data/copy-ready" data-testid="{{at}}-copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"></use></svg>Email me a copy</button>
+    </section>
+    <section class="panel" aria-labelledby="{{at}}-remove">
+      <h2 id="{{at}}-remove">Have it deleted</h2>
+      <p>We ask once more before anything goes, and say what the law makes us keep.</p>
+      <button type="button" class="btn btn-secondary" data-proto-component="button" data-proto-variant="secondary" data-proto-go="account:data/delete-asked" data-testid="{{at}}-delete">Delete my data</button>
+    </section>
+  </div>
+</div>

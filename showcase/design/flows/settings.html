@@ -1,0 +1,191 @@
+<!-- Settings: who may do what, how they sign in, what they did, and where the money goes. -->
+<section data-proto-screen="team" data-proto-title="Team" data-proto-initial="ready">
+  <div data-proto-state="ready" class="page" data-testid="team-ready">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Team</h1><p>5 people. Each sees only what their role needs.</p></div><div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:team/invite" data-testid="invite-ready"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Invite a person</button></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-team">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-team">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-team">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-team">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-team">Payouts and tax</a></nav>
+    <div data-proto-use="c-team-table"></div>
+  </div>
+  <div data-proto-state="invite" data-testid="team-invite">
+    <div class="page" inert>
+      <div class="head"><div class="tight"><h1>Team</h1><p>5 people. Each sees only what their role needs.</p></div><div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:team/invite" data-testid="invite-behind-invite"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Invite a person</button></div></div>
+      <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-behind-invite">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-behind-invite">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-behind-invite">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-behind-invite">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-behind-invite">Payouts and tax</a></nav>
+      <div data-proto-use="c-team-table"></div>
+    </div>
+    <div class="over"><h1 class="sr">Team</h1><dialog open aria-labelledby="invite-title-invite"><div class="form">
+      <h2 id="invite-title-invite">Invite a person</h2>
+      <div class="field"><label for="email-invite">Work email</label><input id="email-invite" class="input" type="email" autocomplete="off" aria-describedby="invite-hint" data-testid="email-invite"><p id="invite-hint" class="hint">They sign in with it, through single sign-on.</p></div>
+        <fieldset class="field"><legend>Role</legend>
+          <label class="option"><input type="radio" name="role-invite" data-testid="role-fulfilment-invite"><span><b>Fulfilment</b><br><span class="muted">Ships orders, checks returns, moves stock</span></span></label>
+          <label class="option"><input type="radio" name="role-invite" data-testid="role-support-invite"><span><b>Support</b><br><span class="muted">Helps customers and refunds orders</span></span></label>
+          <label class="option"><input type="radio" name="role-invite" data-testid="role-catalogue-invite"><span><b>Catalogue</b><br><span class="muted">Changes products and prices</span></span></label>
+          <label class="option"><input type="radio" name="role-invite" data-testid="role-auditor-invite"><span><b>Auditor</b><br><span class="muted">Reads sums and the audit log, and no personal data</span></span></label>
+        </fieldset>
+      <p class="muted">The invitation is good for 7 days. They set up two-step sign-in before they see anything.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:team" data-testid="invite-no-invite">Close</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:team/invited" data-testid="invite-go-invite">Send the invitation</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="already-in-team" data-testid="team-already">
+    <div class="page" inert>
+      <div class="head"><div class="tight"><h1>Team</h1><p>5 people. Each sees only what their role needs.</p></div><div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:team/invite" data-testid="invite-behind-already"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Invite a person</button></div></div>
+      <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-behind-already">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-behind-already">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-behind-already">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-behind-already">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-behind-already">Payouts and tax</a></nav>
+      <div data-proto-use="c-team-table"></div>
+    </div>
+    <div class="over"><h1 class="sr">Team</h1><dialog open aria-labelledby="invite-title-already"><div class="form">
+      <h2 id="invite-title-already">Invite a person</h2>
+      <div class="field"><label for="email-already">Work email</label><input id="email-already" class="input" type="email" autocomplete="off" value="mei@example.com" aria-invalid="true" aria-describedby="invite-fault" data-testid="email-already"><p id="invite-fault" class="fault"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Mei Tanaka is in the team already, in Support. Change her role instead.</span></p></div>
+        <fieldset class="field"><legend>Role</legend>
+          <label class="option"><input type="radio" name="role-already" data-testid="role-fulfilment-already"><span><b>Fulfilment</b><br><span class="muted">Ships orders, checks returns, moves stock</span></span></label>
+          <label class="option"><input type="radio" name="role-already" checked data-testid="role-support-already"><span><b>Support</b><br><span class="muted">Helps customers and refunds orders</span></span></label>
+          <label class="option"><input type="radio" name="role-already" data-testid="role-catalogue-already"><span><b>Catalogue</b><br><span class="muted">Changes products and prices</span></span></label>
+          <label class="option"><input type="radio" name="role-already" data-testid="role-auditor-already"><span><b>Auditor</b><br><span class="muted">Reads sums and the audit log, and no personal data</span></span></label>
+        </fieldset>
+      <p class="muted">The invitation is good for 7 days. They set up two-step sign-in before they see anything.</p>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:team" data-testid="invite-no-already">Close</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:team/already-in-team" data-testid="invite-go-already">Send the invitation</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="invited" class="page" data-testid="team-invited">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Team</h1><p>5 people. Each sees only what their role needs.</p></div><div class="actions"><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:team/invite" data-testid="invite-invited"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Invite a person</button></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-invited">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-invited">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-invited">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-invited">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-invited">Payouts and tax</a></nav>
+    <div data-proto-use="c-notice-go" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="An invitation is on its way to elin@example.com" data-proto-arg-body="She joins Fulfilment when she accepts it, by 22 Oct 2026. Until then she sees nothing." data-proto-arg-go="settings:team" data-proto-arg-testid="invited-stop" data-proto-arg-action="Take the invitation back"></div>
+    <div data-proto-use="c-team-table"></div>
+  </div>
+</section>
+
+<section data-proto-screen="roles" data-proto-title="Roles" data-proto-parent="team" data-proto-initial="ready">
+  <div data-proto-state="ready" class="page" data-testid="roles-ready">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Roles</h1><p>A role holds the least a job needs. An owner changes it, and the audit log keeps the change.</p></div><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="not-allowed" data-testid="as-support-ready">See what Support meets</button><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:roles/change" data-testid="change-ready">Change Support</button></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-roles">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-roles">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-roles">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-roles">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-roles">Payouts and tax</a></nav>
+    <div data-proto-use="c-roles" data-proto-arg-sales="No"></div>
+  </div>
+  <div data-proto-state="change" data-testid="roles-change">
+    <div class="page" inert>
+      <div class="head"><div class="tight"><h1>Roles</h1><p>A role holds the least a job needs. An owner changes it, and the audit log keeps the change.</p></div><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="not-allowed" data-testid="as-support-behind">See what Support meets</button><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:roles/change" data-testid="change-behind">Change Support</button></div></div>
+      <div data-proto-use="c-roles" data-proto-arg-sales="No"></div>
+    </div>
+    <div class="over"><h1 class="sr">Roles</h1><dialog open aria-labelledby="change-title"><div class="form">
+      <h2 id="change-title">What Support may do</h2>
+      <p>Mei Tanaka asked at 11:40 to see sales reports. A change holds for everybody in Support, now 1 person, from their next page.</p>
+      <fieldset class="field"><legend>Rights that Support can have</legend>
+        <label class="option"><input type="checkbox" checked data-testid="right-refund"><span><b>Refund an order that has not come back</b><br><span class="muted">To £300. Above it, an owner refunds.</span></span></label>
+        <label class="option"><input type="checkbox" data-testid="right-sales"><span><b>See sales reports</b><br><span class="muted">Sums only, and no payouts</span></span></label>
+        <label class="option"><input type="checkbox" data-testid="right-ship"><span><b>Ship an order</b></span></label>
+      </fieldset>
+      <div class="dialog-foot"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:roles" data-testid="change-no">Change nothing</button><button type="button" class="btn btn-primary" data-proto-component="button" data-proto-variant="primary" data-proto-go="settings:roles/changed" data-testid="change-go">Save for Support</button></div>
+    </div></dialog></div>
+  </div>
+  <div data-proto-state="changed" class="page" data-testid="roles-changed">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Roles</h1><p>A role holds the least a job needs. An owner changes it, and the audit log keeps the change.</p></div><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="not-allowed" data-testid="as-support-changed">See what Support meets</button><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:roles/change" data-testid="change-changed">Change Support</button></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-changed">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-changed">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-changed">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-changed">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-changed">Payouts and tax</a></nav>
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="Support can now see sales reports" data-proto-arg-body="You changed it at 11:47. Mei Tanaka has an email that says so, and the audit log has the change."></div>
+    <div data-proto-use="c-roles" data-proto-arg-sales="Yes, since 11:47"></div>
+  </div>
+</section>
+
+<section data-proto-screen="security" data-proto-title="Sign-in" data-proto-parent="team" data-proto-initial="ready">
+  <div data-proto-state="ready" class="page" data-testid="security-ready">
+    <h1 data-proto-slot="title">Sign-in</h1>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-security">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-security">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-security">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-security">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-security">Payouts and tax</a></nav>
+    <div class="cols cols-even"><div class="stack"><section class="panel panel-pad" aria-labelledby="sso-ready"><div class="title-line"><h2 id="sso-ready">Single sign-on</h2><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="On"></span></div>
+        <p>Everybody at example.com signs in through the company’s identity provider. A person who leaves it loses the console at once.</p>
+        <dl class="facts"><div><dt>Provider</dt><dd>login.example.com</dd></div><div><dt>Certificate is good until</dt><dd>1 Mar 2027</dd></div><div><dt>Last sign-in through it</dt><dd>15 Oct 2026, 09:31, Joe Eze</dd></div></dl></section>
+      <section class="panel panel-pad" aria-labelledby="step-ready"><div class="title-line"><h2 id="step-ready">Two-step sign-in</h2><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="Asked of everybody"></span></div>
+        <p>All 5 people have it: 2 with a security key, 3 with an authenticator app. A code by text message is not offered, as a number can be stolen.</p></section></div>
+      <section class="panel" aria-labelledby="sessions-ready"><div class="panel-head"><h2 id="sessions-ready">Where you are signed in</h2><span class="muted">Each ends after 12 hours without use, or 30 days</span></div>
+        <div class="job"><div><b>Chrome on a Mac, Leith</b><p class="muted">Last used: Now, this browser</p></div></div>
+        <div class="job"><div><b>Safari on an iPhone, Edinburgh</b><p class="muted">Last used: 08:12 today</p></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:security/session-ended" data-testid="end-1-ready">End it<span class="sr">: Safari on an iPhone, Edinburgh</span></button></div>
+        <div class="job"><div><b>Firefox on Windows, Bristol</b><p class="muted">Last used: 2 Oct 2026</p></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:security/session-ended" data-testid="end-2-ready">End it<span class="sr">: Firefox on Windows, Bristol</span></button></div>
+        </section></div>
+  </div>
+  <div data-proto-state="session-ended" class="page" data-testid="security-ended">
+    <h1 data-proto-slot="title">Sign-in</h1>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-ended">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-ended">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-ended">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-ended">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-ended">Payouts and tax</a></nav>
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="Firefox on Windows, Bristol, is signed out" data-proto-arg-body="If you did not know that browser, change your password at login.example.com now, and tell the team."></div>
+    <div class="cols cols-even"><div class="stack"><section class="panel panel-pad" aria-labelledby="sso-ended"><div class="title-line"><h2 id="sso-ended">Single sign-on</h2><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="On"></span></div>
+        <p>Everybody at example.com signs in through the company’s identity provider. A person who leaves it loses the console at once.</p>
+        <dl class="facts"><div><dt>Provider</dt><dd>login.example.com</dd></div><div><dt>Certificate is good until</dt><dd>1 Mar 2027</dd></div><div><dt>Last sign-in through it</dt><dd>15 Oct 2026, 09:31, Joe Eze</dd></div></dl></section>
+      <section class="panel panel-pad" aria-labelledby="step-ended"><div class="title-line"><h2 id="step-ended">Two-step sign-in</h2><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="Asked of everybody"></span></div>
+        <p>All 5 people have it: 2 with a security key, 3 with an authenticator app. A code by text message is not offered, as a number can be stolen.</p></section></div>
+      <section class="panel" aria-labelledby="sessions-ended"><div class="panel-head"><h2 id="sessions-ended">Where you are signed in</h2><span class="muted">Each ends after 12 hours without use, or 30 days</span></div>
+        <div class="job"><div><b>Chrome on a Mac, Leith</b><p class="muted">Last used: Now, this browser</p></div></div>
+        <div class="job"><div><b>Safari on an iPhone, Edinburgh</b><p class="muted">Last used: 08:12 today</p></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:security/session-ended" data-testid="end-1-ended">End it<span class="sr">: Safari on an iPhone, Edinburgh</span></button></div>
+        </section></div>
+  </div>
+  <div data-proto-state="sign-on-failing" class="page" data-testid="security-failing">
+    <h1 data-proto-slot="title">Sign-in</h1>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-failing">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-failing">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-failing">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-failing">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-failing">Payouts and tax</a></nav>
+    <div data-proto-use="c-notice" data-proto-arg-tone="danger" data-proto-arg-icon="alert" data-proto-arg-role="alert" data-proto-arg-title="Nobody new can sign in since 08:55" data-proto-arg-body="login.example.com does not answer. A person who is signed in stays so for up to 12 hours. An owner can still come in with a security key."></div>
+    <div class="cols cols-even"><div class="stack"><section class="panel panel-pad" aria-labelledby="sso-failing"><div class="title-line"><h2 id="sso-failing">Single sign-on</h2><span data-proto-use="c-status" data-proto-arg-tone="danger" data-proto-arg-icon="alert" data-proto-arg-word="Not answering"></span></div>
+        <p>Everybody at example.com signs in through the company’s identity provider. A person who leaves it loses the console at once.</p>
+        <dl class="facts"><div><dt>Provider</dt><dd>login.example.com</dd></div><div><dt>Certificate is good until</dt><dd>1 Mar 2027</dd></div><div><dt>Last sign-in through it</dt><dd>15 Oct 2026, 08:41, Callum Reid</dd></div></dl></section>
+      <section class="panel panel-pad" aria-labelledby="step-failing"><div class="title-line"><h2 id="step-failing">Two-step sign-in</h2><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="Asked of everybody"></span></div>
+        <p>All 5 people have it: 2 with a security key, 3 with an authenticator app. A code by text message is not offered, as a number can be stolen.</p></section></div>
+      <section class="panel" aria-labelledby="sessions-failing"><div class="panel-head"><h2 id="sessions-failing">Where you are signed in</h2><span class="muted">Each ends after 12 hours without use, or 30 days</span></div>
+        <div class="job"><div><b>Chrome on a Mac, Leith</b><p class="muted">Last used: Now, this browser</p></div></div>
+        <div class="job"><div><b>Safari on an iPhone, Edinburgh</b><p class="muted">Last used: 08:12 today</p></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:security/session-ended" data-testid="end-1-failing">End it<span class="sr">: Safari on an iPhone, Edinburgh</span></button></div>
+        <div class="job"><div><b>Firefox on Windows, Bristol</b><p class="muted">Last used: 2 Oct 2026</p></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:security/session-ended" data-testid="end-2-failing">End it<span class="sr">: Firefox on Windows, Bristol</span></button></div>
+        </section></div>
+  </div>
+</section>
+
+<section data-proto-screen="audit" data-proto-title="Audit log" data-proto-parent="team" data-proto-initial="entries">
+  <div data-proto-state="entries" class="page" data-testid="audit-entries">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Audit log</h1><p>Each change to money, stock, rights, or a person’s data. Nobody can change or delete an entry. Kept for 6 years.</p></div><div class="actions"><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:audit/exported" data-testid="audit-export"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export these entries</button></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-audit">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-audit">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-audit">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-audit">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-audit">Payouts and tax</a></nav>
+    <div class="tools"><div class="field"><label for="who-entries">Who</label><select id="who-entries" class="input" data-testid="who-entries"><option selected>Everybody</option><option>Noor Haddad</option><option>Callum Reid</option><option>Mei Tanaka</option><option>Joe Eze</option><option>Sofia Lund</option><option>Halden, by itself</option></select></div><div class="field"><label for="did-entries">Did what</label><select id="did-entries" class="input" data-testid="did-entries"><option selected>Anything</option><option>Money</option><option>Stock and products</option><option>Personal data</option><option>Team and sign-in</option></select></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:audit/none-match" data-testid="audit-show-entries">Show these entries</button></div>
+    <div data-proto-use="c-audit-table"></div>
+  </div>
+  <div data-proto-state="none-match" class="page" data-testid="audit-none">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Audit log</h1><p>Each change to money, stock, rights, or a person’s data. Nobody can change or delete an entry. Kept for 6 years.</p></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-audit-none">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-audit-none">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-audit-none">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-audit-none">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-audit-none">Payouts and tax</a></nav>
+    <div class="tools"><div class="field"><label for="who-none">Who</label><select id="who-none" class="input" data-testid="who-none"><option>Everybody</option><option>Noor Haddad</option><option>Callum Reid</option><option>Mei Tanaka</option><option>Joe Eze</option><option selected>Sofia Lund</option><option>Halden, by itself</option></select></div><div class="field"><label for="did-none">Did what</label><select id="did-none" class="input" data-testid="did-none"><option>Anything</option><option selected>Money</option><option>Stock and products</option><option>Personal data</option><option>Team and sign-in</option></select></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:audit/entries" data-testid="audit-show-none">Show these entries</button></div>
+    <div data-proto-use="c-empty" data-proto-arg-role="status" data-proto-arg-icon="search" data-proto-arg-title="Sofia Lund has moved no money" data-proto-arg-body="Her role is Auditor, which reads and changes nothing, so this is as it should be. Her own entry of 13 Oct is under Anything." data-proto-arg-go="settings:audit/entries" data-proto-arg-testid="audit-clear" data-proto-arg-action="Show every entry"></div>
+  </div>
+  <div data-proto-state="exported" class="page" data-testid="audit-exported">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Audit log</h1><p>Each change to money, stock, rights, or a person’s data. Nobody can change or delete an entry. Kept for 6 years.</p></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-audit-exported">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-audit-exported">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-audit-exported">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-audit-exported">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-audit-exported">Payouts and tax</a></nav>
+    <div data-proto-use="c-notice" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-role="status" data-proto-arg-title="halden-audit-2026-10-14-to-15.csv is ready" data-proto-arg-body="10 entries, signed so that a later change to the file shows. This export is itself in the log, under your name."></div>
+    <div class="tools"><div class="field"><label for="who-exported">Who</label><select id="who-exported" class="input" data-testid="who-exported"><option selected>Everybody</option><option>Noor Haddad</option><option>Callum Reid</option><option>Mei Tanaka</option><option>Joe Eze</option><option>Sofia Lund</option><option>Halden, by itself</option></select></div><div class="field"><label for="did-exported">Did what</label><select id="did-exported" class="input" data-testid="did-exported"><option selected>Anything</option><option>Money</option><option>Stock and products</option><option>Personal data</option><option>Team and sign-in</option></select></div><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:audit/none-match" data-testid="audit-show-exported">Show these entries</button></div>
+    <div data-proto-use="c-audit-table"></div>
+  </div>
+  <div data-proto-state="loading" class="page" data-testid="audit-loading" aria-busy="true">
+    <div class="head"><div class="tight"><h1 data-proto-slot="title">Audit log</h1><p>Each change to money, stock, rights, or a person’s data. Nobody can change or delete an entry. Kept for 6 years.</p></div></div>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-audit-loading">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-audit-loading">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-audit-loading">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-audit-loading">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-audit-loading">Payouts and tax</a></nav>
+    <div data-proto-use="c-loading" data-proto-arg-label="Loading the audit log"></div>
+  </div>
+</section>
+
+<section data-proto-screen="payouts" data-proto-title="Payouts and tax" data-proto-parent="team" data-proto-initial="ready">
+  <div data-proto-state="ready" class="page" data-testid="payouts-ready">
+    <h1 data-proto-slot="title">Payouts and tax</h1>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-payouts">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-payouts">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-payouts">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-payouts">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-payouts">Payouts and tax</a></nav>
+    <div class="cols">
+      <section class="panel" aria-labelledby="payouts-ready"><div class="panel-head"><h2 id="payouts-ready">Payouts</h2><span class="muted">One a week, on the Thursday after</span></div>
+        <table class="data" data-proto-component="data-table"><caption class="sr">Payouts to the shop’s bank account</caption>
+          <thead><tr><th scope="col">Week</th><th scope="col">Paid on</th><th scope="col" class="fig">Sales</th><th scope="col" class="fig">Refunds</th><th scope="col" class="fig">Card fees, 1.5%</th><th scope="col" class="end">Paid out</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="key">12 to 18 Oct, so far</th><td data-label="Paid on">Due 22 Oct 2026</td><td class="fig" data-label="Sales">£4,030.50</td><td class="fig" data-label="Refunds">−£176.90</td><td class="fig" data-label="Card fees, 1.5%">−£60.46</td><td class="end" data-label="Paid">£3,793.14</td></tr>
+            <tr><th scope="row" class="key">5 to 11 Oct</th><td data-label="Paid on">15 Oct 2026</td><td class="fig" data-label="Sales">£6,702.60</td><td class="fig" data-label="Refunds">−£135.90</td><td class="fig" data-label="Card fees, 1.5%">−£100.54</td><td class="end" data-label="Paid">£6,466.16</td></tr>
+            <tr><th scope="row" class="key">28 Sep to 4 Oct</th><td data-label="Paid on">8 Oct 2026</td><td class="fig" data-label="Sales">£6,918.20</td><td class="fig" data-label="Refunds">£0.00</td><td class="fig" data-label="Card fees, 1.5%">−£103.77</td><td class="end" data-label="Paid">£6,814.43</td></tr>
+          </tbody></table></section>
+      <div class="stack"><section class="panel panel-pad" aria-labelledby="bank-ready"><div class="title-line"><h2 id="bank-ready">Bank account</h2><span data-proto-use="c-status" data-proto-arg-tone="success" data-proto-arg-icon="check" data-proto-arg-word="Confirmed"></span></div><dl class="facts"><div><dt>Account ending</dt><dd>0093</dd></div><div><dt>In the name of</dt><dd>Halden Lamps</dd></div></dl><button type="button" class="btn" data-proto-component="button" data-proto-variant="secondary" data-proto-go="settings:payouts/account-changed" data-testid="bank-change">Use another account</button></section>
+      <section class="panel panel-pad" aria-labelledby="tax-ready"><h2 id="tax-ready">Tax</h2><dl class="facts"><div><dt>VAT number</dt><dd>GB 000 0000 00</dd></div><div><dt>VAT rate</dt><dd>20%, in every price</dd></div><div><dt>Return</dt><dd>Each quarter</dd></div></dl><button type="button" class="link" data-proto-go="reports:vat" data-testid="to-vat-ready">VAT report</button></section></div>
+    </div>
+  </div>
+  <div data-proto-state="account-changed" class="page" data-testid="payouts-changed">
+    <h1 data-proto-slot="title">Payouts and tax</h1>
+    <nav class="views" aria-label="Settings"><a href="#main" data-proto-go="settings:team" data-testid="tab-team-payouts-changed">Team</a><a href="#main" data-proto-go="settings:roles" data-testid="tab-roles-payouts-changed">Roles</a><a href="#main" data-proto-go="settings:security" data-testid="tab-security-payouts-changed">Sign-in</a><a href="#main" data-proto-go="settings:audit" data-testid="tab-audit-payouts-changed">Audit log</a><a href="#main" data-proto-go="settings:payouts" data-testid="tab-payouts-payouts-changed">Payouts and tax</a></nav>
+    <div data-proto-use="c-notice-go" data-proto-arg-tone="warning" data-proto-arg-icon="clock" data-proto-arg-role="status" data-proto-arg-title="The new account waits 24 hours before it is used" data-proto-arg-body="Noor Haddad named the account ending 5120 on 15 Oct 2026 at 11:50. Every owner has an email, so a change nobody meant can be stopped. The payout of 22 Oct goes to it." data-proto-arg-go="settings:payouts" data-proto-arg-testid="bank-stop" data-proto-arg-action="Keep the account ending 0093"></div>
+    <div class="cols">
+      <section class="panel" aria-labelledby="payouts-changed"><div class="panel-head"><h2 id="payouts-changed">Payouts</h2><span class="muted">One a week, on the Thursday after</span></div>
+        <table class="data" data-proto-component="data-table"><caption class="sr">Payouts to the shop’s bank account</caption>
+          <thead><tr><th scope="col">Week</th><th scope="col">Paid on</th><th scope="col" class="fig">Sales</th><th scope="col" class="fig">Refunds</th><th scope="col" class="fig">Card fees, 1.5%</th><th scope="col" class="end">Paid out</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="key">12 to 18 Oct, so far</th><td data-label="Paid on">Due 22 Oct 2026</td><td class="fig" data-label="Sales">£4,030.50</td><td class="fig" data-label="Refunds">−£176.90</td><td class="fig" data-label="Card fees, 1.5%">−£60.46</td><td class="end" data-label="Paid">£3,793.14</td></tr>
+            <tr><th scope="row" class="key">5 to 11 Oct</th><td data-label="Paid on">15 Oct 2026</td><td class="fig" data-label="Sales">£6,702.60</td><td class="fig" data-label="Refunds">−£135.90</td><td class="fig" data-label="Card fees, 1.5%">−£100.54</td><td class="end" data-label="Paid">£6,466.16</td></tr>
+            <tr><th scope="row" class="key">28 Sep to 4 Oct</th><td data-label="Paid on">8 Oct 2026</td><td class="fig" data-label="Sales">£6,918.20</td><td class="fig" data-label="Refunds">£0.00</td><td class="fig" data-label="Card fees, 1.5%">−£103.77</td><td class="end" data-label="Paid">£6,814.43</td></tr>
+          </tbody></table></section>
+      <div class="stack"><section class="panel panel-pad" aria-labelledby="bank-changed"><div class="title-line"><h2 id="bank-changed">Bank account</h2><span data-proto-use="c-status" data-proto-arg-tone="warning" data-proto-arg-icon="clock" data-proto-arg-word="Waiting"></span></div><dl class="facts"><div><dt>In use until 16 Oct, 11:50</dt><dd>Ending 0093</dd></div><div><dt>After that</dt><dd>Ending 5120</dd></div></dl></section>
+      <section class="panel panel-pad" aria-labelledby="tax-changed"><h2 id="tax-changed">Tax</h2><dl class="facts"><div><dt>VAT number</dt><dd>GB 000 0000 00</dd></div><div><dt>VAT rate</dt><dd>20%, in every price</dd></div><div><dt>Return</dt><dd>Each quarter</dd></div></dl><button type="button" class="link" data-proto-go="reports:vat" data-testid="to-vat-changed">VAT report</button></section></div>
+    </div>
+  </div>
+</section>
