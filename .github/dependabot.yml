@@ -1,0 +1,25 @@
+# Dependabot proposes an update once a week, in one pull request for the pinned actions of the workflows and one for the
+# three development dependencies. An action stays pinned by its full commit SHA, and Dependabot moves the SHA and the
+# release in the comment beside it together. The tool has no runtime dependency, so nothing else is watched. Bun
+# itself is raised by hand, in one change: engines and @types/bun in package.json, both workflows, and the image. The Bun
+# image of `tools/check-linux.sh` is named in a shell script, which Dependabot does not read; raise it by hand with Bun.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      development:
+        dependency-type: development
+        patterns: ["*"]
+    # The types match the oldest Bun the tool takes, engines.bun, so the type check refuses a call that Bun lacks.
+    ignore:
+      - dependency-name: "@types/bun"
